@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARUDHRA JOBS | కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for crisp icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Inter + Noto Sans Telugu -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Telugu', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .line-clamp-3 {
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+
+    <!-- Top Safety Banner in Telugu -->
+    <div class="bg-amber-50 border-b border-amber-200 text-amber-950 text-xs sm:text-sm py-2 px-4">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 font-medium">
+                <i class="fa-solid fa-shield-halved text-amber-600 shrink-0"></i>
+                <span>
+                    <strong>భద్రతా సూచన:</strong> ఏ ఉద్యోగానికైనా రిజిస్ట్రేషన్ లేదా ఇంటర్వ్యూ పేరుతో ఎవరికీ డబ్బులు చెల్లించవద్దు.
+                </span>
+            </div>
+            <button type="button" onclick="document.getElementById('safety-section').scrollIntoView({ behavior: 'smooth' })" class="underline font-semibold text-amber-800 hover:text-amber-950 shrink-0">
+                మరిన్ని సూచనలు
+            </button>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4 flex flex-col items-center text-center gap-3">
+            <!-- Centered Brand Logo & Tagline -->
+            <div class="flex flex-col items-center cursor-pointer" onclick="resetAllFilters()">
+                <div class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-900 flex items-center justify-center text-white shadow-md">
+                    <span class="text-2xl sm:text-4xl font-black tracking-tighter leading-none">ARUDHRA</span>
+                </div>
+                <div class="mt-2">
+                    <div class="flex items-center justify-center gap-2 flex-wrap">
+                        <span class="text-xl sm:text-3xl font-extrabold text-slate-900 tracking-tight leading-none">ARUDHRA JOBS</span>
+                        <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800">Local Portal</span>
+                        <span id="adminBadge" class="hidden text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-600 text-white animate-pulse">Owner Mode</span>
+                        <span id="maintBadge" class="hidden text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-600 text-white">Maintenance ON</span>
+                    </div>
+                    <p class="text-xs sm:text-base font-bold text-blue-700 mt-1 leading-snug">
+                        కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు
+                    </p>
+                    <p class="text-[11px] sm:text-xs font-medium text-slate-500 mt-0.5 flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-envelope text-blue-600"></i>
+                        <a href="mailto:amarsivapersonal@gmail.com" class="hover:text-blue-700 underline">amarsivapersonal@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                <button type="button" onclick="switchTab('saved')" class="relative inline-flex items-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                    <i class="fa-regular fa-bookmark text-blue-600"></i>
+                    <span class="hidden sm:inline">Saved</span>
+                    <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.2 text-[11px] font-bold rounded-full bg-blue-100 text-blue-800">0</span>
+                </button>
+                <button type="button" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-3 py-2 sm:py-2.5 rounded-xl border border-slate-300 bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold transition cursor-pointer">
+                    <i class="fa-solid fa-user-shield text-blue-700"></i>
+                    <span id="headerLoginLabel">Owner Login</span>
+                </button>
+                <button type="button" onclick="openPostModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>Post a Job</span>
+                    <span class="hidden md:inline font-normal text-emerald-100">(Free)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Owner Control Toolbar (Visible only when logged in as Owner) -->
+        <div id="ownerToolbar" class="hidden bg-slate-900 text-white border-t border-slate-800">
+            <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 flex-wrap text-xs sm:text-sm">
+                <div class="flex items-center gap-2 font-semibold text-emerald-300">
+                    <i class="fa-solid fa-lock-open"></i>
+                    <span>Owner Control Panel Active (Only You Can Edit / Delete / Export)</span>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="openSponsorModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-bullhorn"></i>
+                        <span>Sponsor Ads</span>
+                    </button>
+                    <button type="button" id="maintenanceToggleBtn" onclick="toggleMaintenanceMode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span id="maintenanceBtnText">Maintenance Mode: OFF</span>
+                    </button>
+                    <button type="button" onclick="exportJobsToExcel()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-file-excel"></i>
+                        <span>Download Excel (CSV)</span>
+                    </button>
+                    <button type="button" onclick="openChangePasswordModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-key"></i>
+                        <span>Change Password</span>
+                    </button>
+                    <button type="button" onclick="logoutOwner()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold transition cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="publicMainContainer" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+
+        <!-- Search & Filter Box -->
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+            <div class="mb-4">
+                <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                    Find direct your local job
+                </h1>
+                <p class="text-xs sm:text-sm font-semibold text-blue-700 mt-0.5">
+                    కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <!-- Keyword Search -->
+                <div class="sm:col-span-2 lg:col-span-1 relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="searchInput" oninput="renderJobs()" placeholder="Job role, company or Ref ID..." class="w-full pl-10 pr-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <!-- Location / Area Filter -->
+                <div class="relative">
+                    <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-600 text-sm"></i>
+                    <select id="locationFilter" onchange="renderJobs()" class="w-full pl-9 pr-8 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">All Locations (అన్ని ప్రాంతాలు)</option>
+                        <optgroup label="కోట రామచంద్రపురం (Kota Ramachandrapuram)">
+                            <option value="Kota Ramachandrapuram Town">Kota Ramachandrapuram Town (కోట రామచంద్రపురం టౌన్)</option>
+                            <option value="Draksharamam">Draksharamam (ద్రాక్షారామం)</option>
+                            <option value="Kotipalli">Kotipalli (కోటిపల్లి)</option>
+                            <option value="Chelluru">Chelluru (చెల్లూరు)</option>
+                            <option value="Pamarru">Pamarru (పామర్రు)</option>
+                            <option value="Kulla">Kulla (కుళ్ల)</option>
+                            <option value="Muchimilli">Muchimilli (ముచ్చిమిల్లి)</option>
+                            <option value="Mandapeta">Mandapeta (మండపేట)</option>
+                        </optgroup>
+                        <optgroup label="రాజమహేంద్రవరం (Rajamahendravaram)">
+                            <option value="Rajamahendravaram Town">Rajamahendravaram Town (రాజమహేంద్రవరం టౌన్)</option>
+                            <option value="Danavaipeta">Danavaipeta (దానవాయిపేట)</option>
+                            <option value="Morampudi">Morampudi (మోరంపూడి)</option>
+                            <option value="Quarry Market">Quarry Market (క్వారీ మార్కెట్)</option>
+                            <option value="Kotipalli Bus Stand">Kotipalli Bus Stand (కోటిపల్లి బస్ స్టాండ్)</option>
+                            <option value="Lalacheruvu">Lalacheruvu (లాలాచెరువు)</option>
+                            <option value="Dowleswaram">Dowleswaram (ధవళేశ్వరం)</option>
+                            <option value="Gokavaram Bus Stand">Gokavaram Bus Stand (గోకవరం బస్ స్టాండ్)</option>
+                            <option value="Kambala Cheruvu">Kambala Cheruvu (కంబాల చెరువు)</option>
+                            <option value="Aryapuram">Aryapuram (ఆర్యాపురం)</option>
+                        </optgroup>
+                        <optgroup label="కాకినాడ (Kakinada)">
+                            <option value="Kakinada Town">Kakinada Town (కాకినాడ టౌన్)</option>
+                            <option value="Bhanugudi">Bhanugudi (భానుగుడి)</option>
+                            <option value="Jagannaickpur">Jagannaickpur (జగన్నాథపురం)</option>
+                            <option value="Main Road Kakinada">Main Road (మెయిన్ రోడ్)</option>
+                            <option value="Sarpavaram">Sarpavaram (సర్పవరం)</option>
+                            <option value="Vakalapudi">Vakalapudi (వాకలపూడి)</option>
+                            <option value="Ramanayyapeta">Ramanayyapeta (రామనారాయణపేట)</option>
+                            <option value="Peddapuram">Peddapuram (పెద్దాపురం)</option>
+                            <option value="Samalkot">Samalkot (సామర్లకోట)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Category Filter -->
+                <div class="relative">
+                    <i class="fa-solid fa-briefcase absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <select id="categoryFilter" onchange="renderJobs()" class="w-full pl-9 pr-8 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">All Categories</option>
+                        <option value="Retail & Sales">Retail & Sales</option>
+                        <option value="Billing & Accountant">Billing & Accountant</option>
+                        <option value="Delivery & Driver">Delivery & Driver</option>
+                        <option value="Office & Reception">Office & Reception</option>
+                        <option value="Hotel & Kitchen">Hotel & Kitchen</option>
+                        <option value="Medical & Pharmacy">Medical & Pharmacy</option>
+                        <option value="Teaching & Coaching">Teaching & Coaching</option>
+                        <option value="Technician & Service">Technician & Service</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Shift / Work Type Filter -->
+                <div class="relative">
+                    <i class="fa-solid fa-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <select id="shiftFilter" onchange="renderJobs()" class="w-full pl-9 pr-8 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                        <option value="">Full-Time & Part-Time</option>
+                        <option value="Full-Time">Full-Time</option>
+                        <option value="Part-Time">Part-Time</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quick Area Chips -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2 overflow-x-auto pb-1">
+                <span class="text-xs font-semibold text-slate-500 shrink-0">Popular Areas:</span>
+                <button type="button" onclick="quickArea('Kota Ramachandrapuram Town')" class="area-chip px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 transition shrink-0 cursor-pointer">Kota Ramachandrapuram Town</button>
+                <button type="button" onclick="quickArea('Rajamahendravaram Town')" class="area-chip px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 transition shrink-0 cursor-pointer">Rajamahendravaram Town</button>
+                <button type="button" onclick="quickArea('Kakinada Town')" class="area-chip px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 transition shrink-0 cursor-pointer">Kakinada Town</button>
+                <button type="button" onclick="quickArea('Danavaipeta')" class="area-chip px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 transition shrink-0 cursor-pointer">Danavaipeta</button>
+                <button type="button" onclick="quickArea('Bhanugudi')" class="area-chip px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 transition shrink-0 cursor-pointer">Bhanugudi</button>
+                <button type="button" onclick="quickArea('Draksharamam')" class="area-chip px-3 py-1 rounded-full text-xs font-medium bg-slate-100 hover:bg-blue-50 hover:text-blue-700 text-slate-700 transition shrink-0 cursor-pointer">Draksharamam</button>
+                <button type="button" onclick="resetAllFilters()" class="ml-auto text-xs font-semibold text-blue-600 hover:text-blue-800 shrink-0 cursor-pointer">Reset</button>
+            </div>
+        </section>
+
+        <!-- Sponsored Banner Ads Container (Auto-hides after Expiry Date) -->
+        <section id="sponsorBannersSection" class="hidden space-y-3"></section>
+
+        <!-- Results Header & Tabs -->
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+            <div class="flex items-center gap-2 bg-white p-1 rounded-xl border border-slate-200">
+                <button type="button" id="tabAll" onclick="switchTab('all')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white transition cursor-pointer">
+                    All Jobs
+                </button>
+                <button type="button" id="tabSaved" onclick="switchTab('saved')" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    Saved Jobs
+                </button>
+            </div>
+            <p id="resultsCount" class="text-xs sm:text-sm font-medium text-slate-600"></p>
+        </div>
+
+        <!-- Job Listings Grid -->
+        <section id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-xl">
+                <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-800">No matching jobs found</h3>
+            <p class="text-sm text-slate-500 mt-1">Try changing your location or search keyword, or post a new job for free.</p>
+            <button type="button" onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold cursor-pointer">
+                Show All Jobs
+            </button>
+        </div>
+
+        <!-- Safety Guidelines Section in Telugu -->
+        <section id="safety-section" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6">
+            <h2 class="text-base sm:text-lg font-bold text-slate-900 flex items-center gap-2 mb-3">
+                <i class="fa-solid fa-circle-info text-blue-600"></i>
+                <span>ఉద్యోగార్థులకు ముఖ్య గమనిక</span>
+            </h2>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-600">
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                    <span>ఇంటర్వ్యూ లేదా జాయినింగ్ కోసం ఎవరికీ డబ్బులు, రిజిస్ట్రేషన్ ఫీజు లేదా డిపాజిట్ చెల్లించవద్దు.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                    <span>ఇంటర్వ్యూకు వెళ్లే ముందు షాపు లేదా ఆఫీస్ చిరునామా, ఫోన్ నంబర్ స్పష్టంగా నిర్ధారించుకోండి.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                    <span>తొలి దశ ఇంటర్వ్యూలో మీ ఆధార్ / ఒరిజినల్ సర్టిఫికెట్ల అసలు కాపీలు ఎవరికీ ఇవ్వవద్దు.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                    <i class="fa-solid fa-check text-emerald-600 mt-1 shrink-0"></i>
+                    <span>ఏదైనా తప్పుడు లేదా అనుమానాస్పద ఉద్యోగ ప్రకటన కనిపిస్తే Ref నంబర్‌తో వెంటనే <a href="mailto:amarsivapersonal@gmail.com" class="text-blue-700 underline font-semibold">amarsivapersonal@gmail.com</a> కు తెలియజేయండి.</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- Public Maintenance Screen (Shown to visitors when Owner enables Maintenance Mode) -->
+    <section id="maintenanceScreen" class="hidden flex-1 max-w-2xl w-full mx-auto px-4 py-16 text-center">
+        <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-8">
+            <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-screwdriver-wrench"></i>
+            </div>
+            <h2 class="text-2xl font-extrabold text-slate-900">సైట్ తాత్కాలికంగా నిర్వహణలో ఉంది (Under Maintenance)</h2>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+                అత్యవసర అప్‌డేట్ లేదా పోస్ట్‌ల పరిశీలన కారణంగా ARUDHRA JOBS కొద్దిసేపు ఆపివేయబడింది. త్వరలోనే తిరిగి అందుబాటులోకి వస్తుంది.
+            </p>
+            <p class="text-xs text-slate-500 mt-4">
+                Support: <a href="mailto:amarsivapersonal@gmail.com" class="text-blue-700 underline font-semibold">amarsivapersonal@gmail.com</a>
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-300 py-6 mt-8">
+        <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
+                <span class="font-black text-white text-base tracking-tight">ARUDHRA JOBS</span>
+                <span>•</span>
+                <span class="font-semibold text-slate-200">కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ</span>
+                <span>•</span>
+                <a href="mailto:amarsivapersonal@gmail.com" class="text-blue-300 hover:underline">amarsivapersonal@gmail.com</a>
+            </div>
+            <div class="flex items-center gap-3">
+                <span>Direct Local Hiring Portal</span>
+                <button type="button" onclick="openLoginModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 cursor-pointer">
+                    Owner Login
+                </button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Post / Edit Job Modal -->
+    <div id="postJobModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg my-8 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 id="postModalTitle" class="text-lg font-bold text-slate-900">Post a Local Job</h3>
+                    <p id="postModalSubtitle" class="text-xs text-slate-500">Free listing for local shops, offices & businesses</p>
+                </div>
+                <button type="button" onclick="closePostModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <form id="postJobForm" onsubmit="handleJobSubmit(event)" class="p-5 space-y-4 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="editingJobId" value="">
+                <input type="hidden" id="editingJobRef" value="">
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Job Role / Title *</label>
+                    <input type="text" id="jobTitle" required placeholder="e.g., Billing Executive, Delivery Boy, Sales Staff" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Company / Shop Name *</label>
+                        <input type="text" id="companyName" required placeholder="e.g., Sri Lakshmi Traders" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Area / Location *</label>
+                        <select id="jobArea" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Area</option>
+                            <optgroup label="కోట రామచంద్రపురం (Kota Ramachandrapuram)">
+                                <option value="Kota Ramachandrapuram Town">Kota Ramachandrapuram Town (కోట రామచంద్రపురం టౌన్)</option>
+                                <option value="Draksharamam">Draksharamam (ద్రాక్షారామం)</option>
+                                <option value="Kotipalli">Kotipalli (కోటిపల్లి)</option>
+                                <option value="Chelluru">Chelluru (చెల్లూరు)</option>
+                                <option value="Pamarru">Pamarru (పామర్రు)</option>
+                                <option value="Kulla">Kulla (కుళ్ల)</option>
+                                <option value="Muchimilli">Muchimilli (ముచ్చిమిల్లి)</option>
+                                <option value="Mandapeta">Mandapeta (మండపేట)</option>
+                            </optgroup>
+                            <optgroup label="రాజమహేంద్రవరం (Rajamahendravaram)">
+                                <option value="Rajamahendravaram Town">Rajamahendravaram Town (రాజమహేంద్రవరం టౌన్)</option>
+                                <option value="Danavaipeta">Danavaipeta (దానవాయిపేట)</option>
+                                <option value="Morampudi">Morampudi (మోరంపూడి)</option>
+                                <option value="Quarry Market">Quarry Market (క్వారీ మార్కెట్)</option>
+                                <option value="Kotipalli Bus Stand">Kotipalli Bus Stand (కోటిపల్లి బస్ స్టాండ్)</option>
+                                <option value="Lalacheruvu">Lalacheruvu (లాలాచెరువు)</option>
+                                <option value="Dowleswaram">Dowleswaram (ధవళేశ్వరం)</option>
+                                <option value="Gokavaram Bus Stand">Gokavaram Bus Stand (గోకవరం బస్ స్టాండ్)</option>
+                                <option value="Kambala Cheruvu">Kambala Cheruvu (కంబాల చెరువు)</option>
+                                <option value="Aryapuram">Aryapuram (ఆర్యాపురం)</option>
+                            </optgroup>
+                            <optgroup label="కాకినాడ (Kakinada)">
+                                <option value="Kakinada Town">Kakinada Town (కాకినాడ టౌన్)</option>
+                                <option value="Bhanugudi">Bhanugudi (భానుగుడి)</option>
+                                <option value="Jagannaickpur">Jagannaickpur (జగన్నాథపురం)</option>
+                                <option value="Main Road Kakinada">Main Road (మెయిన్ రోడ్)</option>
+                                <option value="Sarpavaram">Sarpavaram (సర్పవరం)</option>
+                                <option value="Vakalapudi">Vakalapudi (వాకలపూడి)</option>
+                                <option value="Ramanayyapeta">Ramanayyapeta (రామనారాయణపేట)</option>
+                                <option value="Peddapuram">Peddapuram (పెద్దాపురం)</option>
+                                <option value="Samalkot">Samalkot (సామర్లకోట)</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Company / Shop Address *</label>
+                    <input type="text" id="companyAddress" required placeholder="e.g., Main Road, Near Clock Tower, Kota Ramachandrapuram" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Category *</label>
+                        <select id="jobCategory" required onchange="toggleCustomCategory()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Retail & Sales">Retail & Sales</option>
+                            <option value="Billing & Accountant">Billing & Accountant</option>
+                            <option value="Delivery & Driver">Delivery & Driver</option>
+                            <option value="Office & Reception">Office & Reception</option>
+                            <option value="Hotel & Kitchen">Hotel & Kitchen</option>
+                            <option value="Medical & Pharmacy">Medical & Pharmacy</option>
+                            <option value="Teaching & Coaching">Teaching & Coaching</option>
+                            <option value="Technician & Service">Technician & Service</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="customCategoryInput" placeholder="Specify Category (ఏ కేటగిరీ?)" class="hidden mt-2 w-full px-3.5 py-2 text-sm border border-blue-300 bg-blue-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Work Type *</label>
+                        <select id="jobShift" required class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="Full-Time">Full-Time</option>
+                            <option value="Part-Time">Part-Time</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Monthly Salary *</label>
+                        <input type="text" id="jobSalary" required placeholder="e.g., ₹12,000 - ₹15,000 / month" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Qualification *</label>
+                        <select id="jobQualification" required onchange="toggleCustomQualification()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <option value="10th">10th</option>
+                            <option value="Inter">Inter</option>
+                            <option value="Degree">Degree</option>
+                            <option value="PG">PG</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <input type="text" id="customQualificationInput" placeholder="Specify Qualification (ఏ అర్హత?)" class="hidden mt-2 w-full px-3.5 py-2 text-sm border border-blue-300 bg-blue-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contact Phone (10 digits) *</label>
+                        <input type="tel" id="contactPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="e.g., 9848012345" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Last Date / Expiry (Optional)</label>
+                        <input type="date" id="lastDate" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Employer Email for Free Receipt (Optional)</label>
+                    <input type="email" id="employerEmail" placeholder="e.g., shopowner@gmail.com" class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Job Details & Timings *</label>
+                    <textarea id="jobDescription" rows="3" required placeholder="Mention working hours, experience needed, walk-in timings, etc." class="w-full px-3.5 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2.5 border-t border-slate-100">
+                    <button type="button" onclick="closePostModal()" class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 cursor-pointer">
+                        Cancel
+                    </button>
+                    <button type="submit" id="submitJobBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm cursor-pointer">
+                        Publish Job Now
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Owner Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Site Owner Login</h3>
+                <button type="button" onclick="closeLoginModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleOwnerLogin(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Enter Owner Password</label>
+                    <input type="password" id="ownerPasswordInput" required autocomplete="off" placeholder="Enter password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm cursor-pointer">
+                    Unlock Owner Mode
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Owner Password Modal -->
+    <div id="changePasswordModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 class="text-base font-bold text-slate-900">Change Owner Password</h3>
+                <button type="button" onclick="closeChangePasswordModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="handleChangePassword(event)" class="p-5 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">New Password</label>
+                    <input type="password" id="newOwnerPasswordInput" required minlength="6" placeholder="Enter new password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm cursor-pointer">
+                    Save New Password
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sponsor Banner Ads Modal (Owner Only) -->
+    <div id="sponsorModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-lg my-8 overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Local Sponsor Banner Ads</h3>
+                    <p class="text-xs text-slate-600">Ads auto-delete after their Expiry Date</p>
+                </div>
+                <button type="button" onclick="closeSponsorModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-amber-100 flex items-center justify-center cursor-pointer">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="p-5 space-y-5 max-h-[80vh] overflow-y-auto">
+                <form id="sponsorAdForm" onsubmit="handleSponsorSubmit(event)" class="space-y-3.5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Sponsor / Shop Name *</label>
+                            <input type="text" id="adBusinessName" required placeholder="e.g., Balaji Silks & Jewellers" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contact Phone *</label>
+                            <input type="tel" id="adPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="e.g., 9848011122" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase mb-1">
+                            Offer / Ad Headline (Telugu or English) * <span class="text-slate-400 font-normal">(Max 300 chars)</span>
+                        </label>
+                        <input type="text" id="adHeadline" required maxlength="300" oninput="updateAdHeadlineCounter()" placeholder="e.g., పండుగ స్పెషల్ ఆఫర్! అన్ని పట్టు చీరలపై 20% తగ్గింపు - కోట రామచంద్రపురం" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <div class="flex justify-end mt-1">
+                            <span id="adHeadlineCount" class="text-[11px] font-semibold text-slate-500">0 / 300</span>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Upload Banner Image from Device (Optional)</label>
+                            <input type="file" id="adImageFile" accept="image/*" onchange="handleSponsorImageFile(event)" class="w-full text-xs text-slate-700 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-100 file:text-amber-900 hover:file:bg-amber-200 border border-slate-300 rounded-xl p-1.5 bg-white cursor-pointer">
+                            <div id="adImagePreviewBox" class="hidden mt-2 flex items-center gap-2.5 bg-amber-50/70 border border-amber-200 p-2 rounded-xl">
+                                <img id="adImagePreviewThumb" src="" alt="Preview" class="w-12 h-12 rounded-lg object-cover border border-amber-300 shrink-0">
+                                <span class="text-[11px] text-slate-700 flex-1 truncate">Image selected</span>
+                                <button type="button" onclick="clearSponsorImage()" class="text-xs font-bold text-rose-600 hover:underline px-2 cursor-pointer">Remove</button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Or Banner Image URL (Optional)</label>
+                                <input type="url" id="adImageUrl" placeholder="https://... (Leave blank for text banner)" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-rose-700 uppercase mb-1">Auto-Delete Expiry Date *</label>
+                                <input type="date" id="adExpiryDate" required class="w-full px-3 py-2 text-sm border border-rose-300 bg-rose-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold shadow-sm cursor-pointer">
+                        Publish Sponsor Banner
+                    </button>
+                </form>
+
+                <div class="border-t border-slate-200 pt-4">
+                    <h4 class="text-xs font-bold text-slate-700 uppercase mb-2">Active Sponsor Ads</h4>
+                    <div id="ownerSponsorList" class="space-y-2"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 max-w-sm">
+        <i id="toastIcon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toastMessage">Action completed</span>
+    </div>
+
+    <!-- Firebase Live Cloud Sync + Application Logic -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+        // Sample jobs across Kota Ramachandrapuram, Rajamahendravaram, and Kakinada
+        const INITIAL_JOBS = [
+            {
+                id: 'AMAR-0001',
+                title: 'Billing & Counter Staff',
+                company: 'Annapurna Super Bazaar',
+                area: 'Kota Ramachandrapuram Town',
+                region: 'Kota Ramachandrapuram',
+                address: 'Main Road, Near Bus Stand, Kota Ramachandrapuram',
+                category: 'Billing & Accountant',
+                shift: 'Full-Time',
+                salary: '₹12,000 - ₹15,000 / month',
+                qualification: 'Inter',
+                phone: '9848011001',
+                email: '',
+                lastDate: '',
+                description: 'Basic billing computer knowledge preferred. Morning 9 AM to 8:30 PM with lunch break.',
+                postedAt: 'Today'
+            },
+            {
+                id: 'AMAR-0002',
+                title: 'Sales Executive (Showroom)',
+                company: 'Godavari Silks & Readymades',
+                area: 'Danavaipeta',
+                region: 'Rajamahendravaram',
+                address: 'Danavaipeta Main Road, Rajamahendravaram',
+                category: 'Retail & Sales',
+                shift: 'Full-Time',
+                salary: '₹13,000 - ₹18,000 + incentives',
+                qualification: 'Degree',
+                phone: '9848011002',
+                email: '',
+                lastDate: '',
+                description: 'Customer handling and garment display assistance. Polite communication in Telugu is essential.',
+                postedAt: 'Today'
+            },
+            {
+                id: 'AMAR-0003',
+                title: 'Pharmacy Assistant',
+                company: 'Coastal Care Medicals',
+                area: 'Bhanugudi',
+                region: 'Kakinada',
+                address: 'Bhanugudi Junction, Kakinada',
+                category: 'Medical & Pharmacy',
+                shift: 'Full-Time',
+                salary: '₹11,000 - ₹14,500 / month',
+                qualification: 'Inter',
+                phone: '9848011003',
+                email: '',
+                lastDate: '',
+                description: 'Medicine rack management and counter billing. Prior medical store experience is a plus.',
+                postedAt: '1 day ago'
+            },
+            {
+                id: 'AMAR-0004',
+                title: 'Part-Time Tuition / Home Tutor',
+                company: 'Vidya Vikas Coaching',
+                area: 'Draksharamam',
+                region: 'Kota Ramachandrapuram',
+                address: 'Temple Street, Draksharamam',
+                category: 'Teaching & Coaching',
+                shift: 'Part-Time',
+                salary: '₹6,000 - ₹9,000 / month',
+                qualification: 'Degree',
+                phone: '9848011004',
+                email: '',
+                lastDate: '',
+                description: 'Evening classes (5 PM to 8 PM) for 6th to 10th class Maths and Science students.',
+                postedAt: '2 days ago'
+            }
+        ];
+
+        const OWNER_EMAIL = 'amarsivapersonal@gmail.com';
+        const DEFAULT_OWNER_PASS = 'Amarsiva1@';
+
+        // Blocked abusive/spam terms check
+        const BLOCKED_WORDS = ['bc', 'mc', 'bhenchod', 'madarchod', 'chutiya', 'loda', 'lund', 'fuck', 'shit', 'bitch', 'asshole', 'porn', 'sex', 'escort', 'call girl'];
+
+        let jobs = [...INITIAL_JOBS];
+        let sponsorAds = [];
+        let savedJobIds = [];
+        let uploadedSponsorImageData = '';
+        let activeTab = 'all';
+        let isAdminMode = false;
+        let isMaintenanceMode = false;
+        let ownerPassword = DEFAULT_OWNER_PASS;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'arudhra-jobs-live';
+
+        function inferRegion(area) {
+            const krcAreas = ['Kota Ramachandrapuram Town', 'Draksharamam', 'Kotipalli', 'Chelluru', 'Pamarru', 'Kulla', 'Muchimilli', 'Mandapeta'];
+            const rjyAreas = ['Rajamahendravaram Town', 'Danavaipeta', 'Morampudi', 'Quarry Market', 'Kotipalli Bus Stand', 'Lalacheruvu', 'Dowleswaram', 'Gokavaram Bus Stand', 'Kambala Cheruvu', 'Aryapuram'];
+            if (krcAreas.includes(area)) return 'Kota Ramachandrapuram';
+            if (rjyAreas.includes(area)) return 'Rajamahendravaram';
+            return 'Kakinada';
+        }
+
+        function isExpired(dateStr) {
+            if (!dateStr) return false;
+            const todayStr = new Date().toISOString().split('T')[0];
+            return dateStr < todayStr;
+        }
+
+        function hasBlockedContent(text) {
+            const lower = (text || '').toLowerCase();
+            return BLOCKED_WORDS.some(word => {
+                const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+                return new RegExp(`(^|[^a-z0-9])${escaped}([^a-z0-9]|$)`, 'i').test(lower);
+            });
+        }
+
+        function getNextAmarRefCode() {
+            let maxNum = 0;
+            jobs.forEach(j => {
+                const match = String(j.id || '').match(/^AMAR-(\d+)$/i);
+                if (match) {
+                    const num = parseInt(match[1], 10);
+                    if (num > maxNum) maxNum = num;
+                }
+            });
+            const nextNum = maxNum + 1;
+            return `AMAR-${String(nextNum).padStart(4, '0')}`;
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMessage');
+            const toastIcon = document.getElementById('toastIcon');
+            toastMsg.textContent = message;
+            toastIcon.className = type === 'success'
+                ? 'fa-solid fa-circle-check text-emerald-400'
+                : 'fa-solid fa-circle-info text-amber-400';
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3400);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function updateSessionUI() {
+            const adminBadge = document.getElementById('adminBadge');
+            const maintBadge = document.getElementById('maintBadge');
+            const ownerToolbar = document.getElementById('ownerToolbar');
+            const headerLoginLabel = document.getElementById('headerLoginLabel');
+            const maintenanceBtnText = document.getElementById('maintenanceBtnText');
+            const publicMainContainer = document.getElementById('publicMainContainer');
+            const maintenanceScreen = document.getElementById('maintenanceScreen');
+
+            if (isAdminMode) {
+                adminBadge.classList.remove('hidden');
+                ownerToolbar.classList.remove('hidden');
+                headerLoginLabel.textContent = 'Owner Active';
+            } else {
+                adminBadge.classList.add('hidden');
+                ownerToolbar.classList.add('hidden');
+                headerLoginLabel.textContent = 'Owner Login';
+            }
+
+            if (isMaintenanceMode) {
+                maintBadge.classList.remove('hidden');
+                maintenanceBtnText.textContent = 'Maintenance Mode: ON';
+            } else {
+                maintBadge.classList.add('hidden');
+                maintenanceBtnText.textContent = 'Maintenance Mode: OFF';
+            }
+
+            if (isMaintenanceMode && !isAdminMode) {
+                publicMainContainer.classList.add('hidden');
+                maintenanceScreen.classList.remove('hidden');
+            } else {
+                publicMainContainer.classList.remove('hidden');
+                maintenanceScreen.classList.add('hidden');
+            }
+        }
+
+        // Initialize Firebase Live Cloud Database
+        async function initCloudSync() {
+            try {
+                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    const firebaseConfig = JSON.parse(__firebase_config);
+                    const app = initializeApp(firebaseConfig);
+                    auth = getAuth(app);
+                    db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            subscribeToCloudData();
+                        }
+                    });
+                } else {
+                    renderJobs();
+                    renderSponsorBanners();
+                }
+            } catch (err) {
+                console.error('Cloud init error:', err);
+                renderJobs();
+                renderSponsorBanners();
+            }
+        }
+
+        function subscribeToCloudData() {
+            if (!db) return;
+
+            // Live jobs collection
+            const jobsCol = collection(db, 'artifacts', appId, 'public', 'data', 'arudhra_jobs');
+            onSnapshot(jobsCol, (snapshot) => {
+                const cloudJobs = [];
+                snapshot.forEach((docSnap) => {
+                    cloudJobs.push(docSnap.data());
+                });
+                if (cloudJobs.length > 0) {
+                    jobs = cloudJobs.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                } else {
+                    jobs = [...INITIAL_JOBS];
+                }
+                renderJobs();
+            }, (err) => {
+                console.error('Jobs listener error:', err);
+                renderJobs();
+            });
+
+            // Live sponsor ads collection
+            const adsCol = collection(db, 'artifacts', appId, 'public', 'data', 'arudhra_sponsor_ads');
+            onSnapshot(adsCol, (snapshot) => {
+                const activeAds = [];
+                snapshot.forEach((docSnap) => {
+                    const adData = docSnap.data();
+                    if (!isExpired(adData.expiryDate)) {
+                        activeAds.push(adData);
+                    } else if (isAdminMode) {
+                        deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_sponsor_ads', adData.id)).catch(() => {});
+                    }
+                });
+                sponsorAds = activeAds.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderSponsorBanners();
+                renderOwnerSponsorList();
+            }, (err) => {
+                console.error('Sponsor ads listener error:', err);
+                renderSponsorBanners();
+            });
+
+            // Site settings (maintenance mode & password)
+            const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_settings', 'config');
+            onSnapshot(settingsDoc, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    if (typeof data.maintenanceMode === 'boolean') {
+                        isMaintenanceMode = data.maintenanceMode;
+                    }
+                    if (data.ownerPassword) {
+                        ownerPassword = data.ownerPassword;
+                    }
+                    updateSessionUI();
+                }
+            }, (err) => {
+                console.error('Settings listener error:', err);
+            });
+        }
+
+        // Filter & Render Jobs
+        window.renderJobs = function() {
+            const container = document.getElementById('jobsContainer');
+            const emptyState = document.getElementById('emptyState');
+            const resultsCount = document.getElementById('resultsCount');
+            const savedBadge = document.getElementById('savedCountBadge');
+
+            const query = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+            const locationVal = document.getElementById('locationFilter').value;
+            const categoryVal = document.getElementById('categoryFilter').value;
+            const shiftVal = document.getElementById('shiftFilter').value;
+
+            // Filter out expired jobs automatically
+            const validJobs = jobs.filter(j => !isExpired(j.lastDate));
+            savedBadge.textContent = String(savedJobIds.length);
+
+            const filtered = validJobs.filter(job => {
+                if (activeTab === 'saved' && !savedJobIds.includes(job.id)) return false;
+                if (locationVal && job.area !== locationVal) return false;
+                if (categoryVal && job.category !== categoryVal) return false;
+                if (shiftVal && job.shift !== shiftVal) return false;
+
+                if (query) {
+                    const haystack = `${job.id} ${job.title} ${job.company} ${job.area} ${job.region} ${job.category} ${job.qualification} ${job.address} ${job.description}`.toLowerCase();
+                    if (!haystack.includes(query)) return false;
+                }
+                return true;
+            });
+
+            resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'}`;
+
+            if (filtered.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            container.innerHTML = filtered.map(job => {
+                const isSaved = savedJobIds.includes(job.id);
+                const cleanPhone = String(job.phone || '').replace(/\D/g, '');
+                const regionName = job.region || inferRegion(job.area);
+                const waText = encodeURIComponent(`Namaste, I saw your "${job.title}" [${job.id}] job post for ${job.area} (${regionName}) on ARUDHRA JOBS. I would like to apply.`);
+                const waLink = `https://wa.me/91${cleanPhone}?text=${waText}`;
+
+                const ownerActions = isAdminMode ? `
+                    <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="openEditJobModal('${escapeHtml(job.id)}')" class="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-pen"></i> Edit
+                        </button>
+                        <button type="button" onclick="deleteJobPost('${escapeHtml(job.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold cursor-pointer">
+                            <i class="fa-solid fa-trash"></i> Delete
+                        </button>
+                    </div>
+                ` : '';
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
+                        <div class="space-y-3">
+                            <div class="flex items-start justify-between gap-2">
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold tracking-wide">
+                                        Ref: ${escapeHtml(job.id)}
+                                    </span>
+                                    <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold">
+                                        ${escapeHtml(job.area)}
+                                    </span>
+                                    <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                        ${escapeHtml(job.shift || 'Full-Time')}
+                                    </span>
+                                </div>
+                                <button type="button" onclick="toggleSaveJob('${escapeHtml(job.id)}')" aria-label="Save job" class="text-slate-400 hover:text-blue-600 text-base cursor-pointer shrink-0">
+                                    <i class="${isSaved ? 'fa-solid fa-bookmark text-blue-600' : 'fa-regular fa-bookmark'}"></i>
+                                </button>
+                            </div>
+
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900 leading-snug">${escapeHtml(job.title)}</h2>
+                                <p class="text-sm font-semibold text-slate-700 mt-0.5">${escapeHtml(job.company)}</p>
+                                ${job.address ? `<p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i class="fa-solid fa-map-pin text-slate-400"></i><span>${escapeHtml(job.address)}</span></p>` : ''}
+                            </div>
+
+                            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100">
+                                    <i class="fa-solid fa-indian-rupee-sign text-emerald-600 mr-1"></i>${escapeHtml(job.salary)}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100">
+                                    <i class="fa-solid fa-graduation-cap text-blue-600 mr-1"></i>${escapeHtml(job.qualification)}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-lg bg-slate-100">
+                                    <i class="fa-solid fa-tag text-slate-500 mr-1"></i>${escapeHtml(job.category)}
+                                </span>
+                            </div>
+
+                            <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">${escapeHtml(job.description)}</p>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                                <span>Posted: ${escapeHtml(job.postedAt || 'Recently')}${job.lastDate ? ` • Valid till ${escapeHtml(job.lastDate)}` : ''}</span>
+                                ${ownerActions}
+                            </div>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <a href="tel:${escapeHtml(cleanPhone)}" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs sm:text-sm font-bold transition">
+                                    <i class="fa-solid fa-phone"></i>
+                                    <span>Call Now</span>
+                                </a>
+                                <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                                    <i class="fa-brands fa-whatsapp text-base"></i>
+                                    <span>WhatsApp</span>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        };
+
+        window.quickArea = function(area) {
+            document.getElementById('locationFilter').value = area;
+            renderJobs();
+        };
+
+        window.resetAllFilters = function() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('locationFilter').value = '';
+            document.getElementById('categoryFilter').value = '';
+            document.getElementById('shiftFilter').value = '';
+            activeTab = 'all';
+            document.getElementById('tabAll').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white transition cursor-pointer';
+            document.getElementById('tabSaved').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            renderJobs();
+        };
+
+        window.switchTab = function(tab) {
+            activeTab = tab;
+            if (tab === 'all') {
+                document.getElementById('tabAll').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white transition cursor-pointer';
+                document.getElementById('tabSaved').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            } else {
+                document.getElementById('tabSaved').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-600 text-white transition cursor-pointer';
+                document.getElementById('tabAll').className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+            }
+            renderJobs();
+        };
+
+        window.toggleSaveJob = function(jobId) {
+            if (savedJobIds.includes(jobId)) {
+                savedJobIds = savedJobIds.filter(id => id !== jobId);
+                showToast('Removed from Saved Jobs', 'info');
+            } else {
+                savedJobIds.push(jobId);
+                showToast('Job saved', 'success');
+            }
+            renderJobs();
+        };
+
+        // Custom Category & Qualification helpers
+        window.toggleCustomCategory = function() {
+            const sel = document.getElementById('jobCategory').value;
+            const inp = document.getElementById('customCategoryInput');
+            if (sel === 'Other') {
+                inp.classList.remove('hidden');
+                inp.required = true;
+            } else {
+                inp.classList.add('hidden');
+                inp.required = false;
+                inp.value = '';
+            }
+        };
+
+        window.toggleCustomQualification = function() {
+            const sel = document.getElementById('jobQualification').value;
+            const inp = document.getElementById('customQualificationInput');
+            if (sel === 'Other') {
+                inp.classList.remove('hidden');
+                inp.required = true;
+            } else {
+                inp.classList.add('hidden');
+                inp.required = false;
+                inp.value = '';
+            }
+        };
+
+        // Post / Edit Job Modal
+        window.openPostModal = function() {
+            document.getElementById('postJobForm').reset();
+            document.getElementById('editingJobId').value = '';
+            document.getElementById('editingJobRef').value = '';
+            document.getElementById('postModalTitle').textContent = 'Post a Local Job';
+            document.getElementById('postModalSubtitle').textContent = 'Free listing for local shops, offices & businesses';
+            document.getElementById('submitJobBtn').textContent = 'Publish Job Now';
+            toggleCustomCategory();
+            toggleCustomQualification();
+            document.getElementById('postJobModal').classList.remove('hidden');
+        };
+
+        window.openEditJobModal = function(jobId) {
+            if (!isAdminMode) return;
+            const job = jobs.find(j => j.id === jobId);
+            if (!job) return;
+
+            document.getElementById('editingJobId').value = job.id;
+            document.getElementById('editingJobRef').value = job.id;
+            document.getElementById('postModalTitle').textContent = `Edit Job (${job.id})`;
+            document.getElementById('postModalSubtitle').textContent = 'Update job details as Site Owner';
+            document.getElementById('submitJobBtn').textContent = 'Save Changes';
+
+            document.getElementById('jobTitle').value = job.title || '';
+            document.getElementById('companyName').value = job.company || '';
+            document.getElementById('jobArea').value = job.area || '';
+            document.getElementById('companyAddress').value = job.address || '';
+            document.getElementById('jobShift').value = job.shift || 'Full-Time';
+            document.getElementById('jobSalary').value = job.salary || '';
+            document.getElementById('contactPhone').value = job.phone || '';
+            document.getElementById('lastDate').value = job.lastDate || '';
+            document.getElementById('employerEmail').value = job.email || '';
+            document.getElementById('jobDescription').value = job.description || '';
+
+            const standardCats = ['Retail & Sales', 'Billing & Accountant', 'Delivery & Driver', 'Office & Reception', 'Hotel & Kitchen', 'Medical & Pharmacy', 'Teaching & Coaching', 'Technician & Service'];
+            if (standardCats.includes(job.category)) {
+                document.getElementById('jobCategory').value = job.category;
+                document.getElementById('customCategoryInput').value = '';
+            } else {
+                document.getElementById('jobCategory').value = 'Other';
+                document.getElementById('customCategoryInput').value = job.category || '';
+            }
+            toggleCustomCategory();
+
+            const standardQuals = ['10th', 'Inter', 'Degree', 'PG'];
+            if (standardQuals.includes(job.qualification)) {
+                document.getElementById('jobQualification').value = job.qualification;
+                document.getElementById('customQualificationInput').value = '';
+            } else {
+                document.getElementById('jobQualification').value = 'Other';
+                document.getElementById('customQualificationInput').value = job.qualification || '';
+            }
+            toggleCustomQualification();
+
+            document.getElementById('postJobModal').classList.remove('hidden');
+        };
+
+        window.closePostModal = function() {
+            document.getElementById('postJobModal').classList.add('hidden');
+        };
+
+        window.handleJobSubmit = async function(event) {
+            event.preventDefault();
+
+            const title = document.getElementById('jobTitle').value.trim();
+            const company = document.getElementById('companyName').value.trim();
+            const area = document.getElementById('jobArea').value;
+            const address = document.getElementById('companyAddress').value.trim();
+            const shift = document.getElementById('jobShift').value;
+            const salary = document.getElementById('jobSalary').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const lastDate = document.getElementById('lastDate').value;
+            const employerEmail = document.getElementById('employerEmail').value.trim();
+            const description = document.getElementById('jobDescription').value.trim();
+
+            const catSelect = document.getElementById('jobCategory').value;
+            const category = catSelect === 'Other'
+                ? document.getElementById('customCategoryInput').value.trim() || 'Other'
+                : catSelect;
+
+            const qualSelect = document.getElementById('jobQualification').value;
+            const qualification = qualSelect === 'Other'
+                ? document.getElementById('customQualificationInput').value.trim() || 'Other'
+                : qualSelect;
+
+            if (hasBlockedContent(`${title} ${company} ${address} ${description} ${category}`)) {
+                showToast('Inappropriate or spam content is not allowed.', 'info');
+                return;
+            }
+
+            const existingId = document.getElementById('editingJobId').value;
+            const isEdit = Boolean(existingId && isAdminMode);
+            const refCode = isEdit ? existingId : getNextAmarRefCode();
+            const existingJobObj = isEdit ? jobs.find(j => j.id === existingId) : null;
+
+            const jobRecord = {
+                id: refCode,
+                title,
+                company,
+                area,
+                region: inferRegion(area),
+                address,
+                category,
+                shift,
+                salary,
+                qualification,
+                phone,
+                email: employerEmail,
+                lastDate,
+                description,
+                postedAt: existingJobObj ? existingJobObj.postedAt : 'Just now',
+                createdAt: existingJobObj ? existingJobObj.createdAt : Date.now()
+            };
+
+            if (isEdit) {
+                jobs = jobs.map(j => j.id === existingId ? jobRecord : j);
+            } else {
+                jobs.unshift(jobRecord);
+            }
+
+            renderJobs();
+            closePostModal();
+
+            if (db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_jobs', refCode), jobRecord);
+                } catch (err) {
+                    console.error('Error saving to cloud:', err);
+                }
+            }
+
+            showToast(isEdit ? `Updated ${refCode}` : `Job Published! Ref: ${refCode}`, 'success');
+
+            // Free confirmation email option if employer entered email
+            if (!isEdit && employerEmail) {
+                const subject = encodeURIComponent(`ARUDHRA JOBS Confirmation - ${refCode} (${title})`);
+                const body = encodeURIComponent(
+                    `Your job posting is now live on ARUDHRA JOBS (కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు).\n\n` +
+                    `Reference Number: ${refCode}\n` +
+                    `Job Role: ${title}\n` +
+                    `Company: ${company}\n` +
+                    `Area: ${area}\n` +
+                    `Address: ${address}\n` +
+                    `Work Type: ${shift}\n` +
+                    `Salary: ${salary}\n` +
+                    `Qualification: ${qualification}\n` +
+                    `Phone: ${phone}\n`
+                );
+                window.location.href = `mailto:${encodeURIComponent(employerEmail)}?cc=${encodeURIComponent(OWNER_EMAIL)}&subject=${subject}&body=${body}`;
+            }
+        };
+
+        // Only Site Owner can delete jobs
+        window.deleteJobPost = async function(jobId) {
+            if (!isAdminMode) {
+                showToast('Only Site Owner can delete jobs.', 'info');
+                return;
+            }
+            jobs = jobs.filter(j => j.id !== jobId);
+            savedJobIds = savedJobIds.filter(id => id !== jobId);
+            renderJobs();
+
+            if (db && currentUser) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_jobs', jobId));
+                } catch (err) {
+                    console.error('Delete error:', err);
+                }
+            }
+            showToast(`Deleted ${jobId}`, 'success');
+        };
+
+        // Owner Login / Logout / Password / Maintenance
+        window.openLoginModal = function() {
+            if (isAdminMode) {
+                document.getElementById('ownerToolbar').scrollIntoView({ behavior: 'smooth' });
+                return;
+            }
+            document.getElementById('ownerPasswordInput').value = '';
+            document.getElementById('loginModal').classList.remove('hidden');
+        };
+
+        window.closeLoginModal = function() {
+            document.getElementById('loginModal').classList.add('hidden');
+        };
+
+        window.handleOwnerLogin = function(event) {
+            event.preventDefault();
+            const entered = document.getElementById('ownerPasswordInput').value;
+            if (entered === ownerPassword) {
+                isAdminMode = true;
+                closeLoginModal();
+                updateSessionUI();
+                renderJobs();
+                renderSponsorBanners();
+                showToast('Owner Mode Unlocked', 'success');
+            } else {
+                showToast('Incorrect Owner Password', 'info');
+            }
+        };
+
+        window.logoutOwner = function() {
+            isAdminMode = false;
+            updateSessionUI();
+            renderJobs();
+            renderSponsorBanners();
+            showToast('Logged out of Owner Mode', 'info');
+        };
+
+        window.openChangePasswordModal = function() {
+            if (!isAdminMode) return;
+            document.getElementById('newOwnerPasswordInput').value = '';
+            document.getElementById('changePasswordModal').classList.remove('hidden');
+        };
+
+        window.closeChangePasswordModal = function() {
+            document.getElementById('changePasswordModal').classList.add('hidden');
+        };
+
+        window.handleChangePassword = async function(event) {
+            event.preventDefault();
+            if (!isAdminMode) return;
+            const nextPass = document.getElementById('newOwnerPasswordInput').value;
+            ownerPassword = nextPass;
+            closeChangePasswordModal();
+            if (db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_settings', 'config'), {
+                        ownerPassword,
+                        maintenanceMode: isMaintenanceMode
+                    }, { merge: true });
+                } catch (err) {
+                    console.error('Password save error:', err);
+                }
+            }
+            showToast('Owner Password updated', 'success');
+        };
+
+        window.toggleMaintenanceMode = async function() {
+            if (!isAdminMode) return;
+            isMaintenanceMode = !isMaintenanceMode;
+            updateSessionUI();
+            if (db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_settings', 'config'), {
+                        maintenanceMode: isMaintenanceMode
+                    }, { merge: true });
+                } catch (err) {
+                    console.error('Maintenance save error:', err);
+                }
+            }
+            showToast(isMaintenanceMode ? 'Maintenance Mode ON for visitors' : 'Maintenance Mode OFF (Site Live)', 'info');
+        };
+
+        // Excel (CSV) Export for Owner
+        window.exportJobsToExcel = function() {
+            if (!isAdminMode) return;
+            const headers = ['Ref ID', 'Job Title', 'Company', 'Region', 'Area', 'Address', 'Category', 'Work Type', 'Salary', 'Qualification', 'Phone', 'Email', 'Last Date', 'Posted At', 'Description'];
+            const rows = jobs.map(j => [
+                j.id, j.title, j.company, j.region || inferRegion(j.area), j.area, j.address || '',
+                j.category, j.shift || 'Full-Time', j.salary, j.qualification, j.phone, j.email || '',
+                j.lastDate || '', j.postedAt || '', j.description
+            ]);
+
+            const csvContent = '\uFEFF' + [headers, ...rows]
+                .map(row => row.map(cell => `"${String(cell || '').replace(/"/g, '""')}"`).join(','))
+                .join('\n');
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', `ARUDHRA_JOBS_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('Excel (CSV) downloaded', 'success');
+        };
+
+        // Sponsor Banner Ads Functions
+        window.updateAdHeadlineCounter = function() {
+            const input = document.getElementById('adHeadline');
+            const counter = document.getElementById('adHeadlineCount');
+            if (input && counter) {
+                counter.textContent = `${input.value.length} / 300`;
+            }
+        };
+
+        window.handleSponsorImageFile = function(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            if (!file.type.startsWith('image/')) {
+                showToast('Please select a valid image file (JPG, PNG, WebP).', 'info');
+                return;
+            }
+            if (file.size > 700 * 1024) {
+                showToast('Image too large! Please choose an image under 700KB.', 'info');
+                event.target.value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                uploadedSponsorImageData = e.target.result;
+                document.getElementById('adImageUrl').value = '';
+                const previewBox = document.getElementById('adImagePreviewBox');
+                const previewThumb = document.getElementById('adImagePreviewThumb');
+                previewThumb.src = uploadedSponsorImageData;
+                previewBox.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearSponsorImage = function() {
+            uploadedSponsorImageData = '';
+            document.getElementById('adImageFile').value = '';
+            document.getElementById('adImagePreviewThumb').src = '';
+            document.getElementById('adImagePreviewBox').classList.add('hidden');
+        };
+
+        window.openSponsorModal = function() {
+            if (!isAdminMode) return;
+            document.getElementById('sponsorAdForm').reset();
+            clearSponsorImage();
+            updateAdHeadlineCounter();
+            const defaultExpiry = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+            document.getElementById('adExpiryDate').value = defaultExpiry;
+            renderOwnerSponsorList();
+            document.getElementById('sponsorModal').classList.remove('hidden');
+        };
+
+        window.closeSponsorModal = function() {
+            document.getElementById('sponsorModal').classList.add('hidden');
+        };
+
+        window.handleSponsorSubmit = async function(event) {
+            event.preventDefault();
+            if (!isAdminMode) return;
+
+            const adId = 'AD-' + Math.floor(1000 + Math.random() * 9000);
+            const urlInput = document.getElementById('adImageUrl').value.trim();
+            const finalImage = uploadedSponsorImageData || urlInput;
+
+            const newAd = {
+                id: adId,
+                businessName: document.getElementById('adBusinessName').value.trim(),
+                phone: document.getElementById('adPhone').value.trim(),
+                headline: document.getElementById('adHeadline').value.trim().slice(0, 300),
+                imageUrl: finalImage,
+                expiryDate: document.getElementById('adExpiryDate').value,
+                createdAt: Date.now()
+            };
+
+            sponsorAds.unshift(newAd);
+            renderSponsorBanners();
+            renderOwnerSponsorList();
+            updateSessionUI();
+
+            if (db && currentUser) {
+                try {
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_sponsor_ads', adId), newAd);
+                } catch (err) {
+                    console.error('Error saving sponsor ad:', err);
+                }
+            }
+
+            document.getElementById('sponsorAdForm').reset();
+            clearSponsorImage();
+            updateAdHeadlineCounter();
+            showToast(`Sponsor Ad Published! Auto-expires on ${newAd.expiryDate}`, 'success');
+        };
+
+        window.deleteSponsorAd = async function(adId) {
+            if (!isAdminMode) return;
+            sponsorAds = sponsorAds.filter(a => a.id !== adId);
+            renderSponsorBanners();
+            renderOwnerSponsorList();
+            if (db && currentUser) {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_sponsor_ads', adId));
+                } catch (err) {
+                    console.error('Error deleting sponsor ad:', err);
+                }
+            }
+            showToast('Sponsor Ad removed', 'success');
+        };
+
+        function renderSponsorBanners() {
+            const section = document.getElementById('sponsorBannersSection');
+            const active = sponsorAds.filter(ad => !isExpired(ad.expiryDate));
+            if (active.length === 0) {
+                section.classList.add('hidden');
+                section.innerHTML = '';
+                return;
+            }
+            section.classList.remove('hidden');
+            section.innerHTML = active.map(ad => {
+                const cleanPhone = String(ad.phone || '').replace(/\D/g, '');
+                const imgBlock = ad.imageUrl
+                    ? `<img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.businessName)}" class="w-full sm:w-36 h-24 object-cover rounded-xl border border-amber-200 shrink-0" onerror="this.style.display='none'">`
+                    : '';
+                return `
+                    <div class="bg-gradient-to-r from-amber-50 via-white to-amber-50 border border-amber-200 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div class="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
+                            ${imgBlock}
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[10px] font-extrabold uppercase tracking-wider">Sponsored</span>
+                                    <span class="text-xs font-bold text-slate-800">${escapeHtml(ad.businessName)}</span>
+                                    <span class="text-[11px] text-slate-400">• Ends ${escapeHtml(ad.expiryDate)}</span>
+                                </div>
+                                <p class="text-sm font-bold text-slate-900 mt-1 break-words">${escapeHtml(ad.headline)}</p>
+                            </div>
+                        </div>
+                        <a href="tel:${escapeHtml(cleanPhone)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
+                            <i class="fa-solid fa-phone"></i>
+                            <span>Call ${escapeHtml(cleanPhone)}</span>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderOwnerSponsorList() {
+            const listEl = document.getElementById('ownerSponsorList');
+            if (!listEl) return;
+            if (sponsorAds.length === 0) {
+                listEl.innerHTML = '<p class="text-xs text-slate-400">No active sponsor ads.</p>';
+                return;
+            }
+            listEl.innerHTML = sponsorAds.map(ad => `
+                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                    <div class="min-w-0">
+                        <p class="font-bold text-slate-800 truncate">${escapeHtml(ad.businessName)} <span class="text-rose-600 font-semibold">(Expires: ${escapeHtml(ad.expiryDate)})</span></p>
+                        <p class="text-slate-600 truncate">${escapeHtml(ad.headline)}</p>
+                    </div>
+                    <button type="button" onclick="deleteSponsorAd('${escapeHtml(ad.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold shrink-0 cursor-pointer">
+                        Delete
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        // Start App
+        initCloudSync();
+    </script>
+</body>
+</html>

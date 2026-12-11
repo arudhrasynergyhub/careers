@@ -42,7 +42,7 @@
             display: inline-flex;
             white-space: nowrap;
             padding: 9px 0;
-            animation: scrollAdTicker 22s linear infinite;
+            animation: scrollAdTicker 24s linear infinite;
         }
         .ad-ticker-wrap:hover .ad-ticker-track {
             animation-play-state: paused;
@@ -107,10 +107,10 @@
         </div>
     </div>
 
-    <!-- Scrolling Ad Contact Bar (Click to WhatsApp 9493331677) -->
+    <!-- Scrolling Ad Contact Bar + Dynamic Scrolling Sponsor Ads (Click to WhatsApp 9493331677) -->
     <div class="ad-ticker-wrap">
-        <a href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20%E0%B0%B5%E0%B0%BF%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B1%81%20%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%AA%E0%B0%97%E0%B0%B2%E0%B0%B0%E0%B1%81." target="_blank" rel="noopener noreferrer" class="ad-ticker-track items-center gap-3 text-xs sm:text-sm font-bold tracking-wide hover:text-amber-300 transition">
-            <span class="inline-flex items-center gap-2">
+        <a id="scrollingTickerLink" href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20%E0%B0%B5%E0%B0%BF%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B1%81%20%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%AA%E0%B0%97%E0%B0%B2%E0%B0%B0%E0%B1%81." target="_blank" rel="noopener noreferrer" class="ad-ticker-track items-center gap-6 text-xs sm:text-sm font-bold tracking-wide hover:text-amber-300 transition">
+            <span id="scrollingTickerText" class="inline-flex items-center gap-2">
                 <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
                 <span>మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి — WhatsApp కోసం ఇక్కడ క్లిక్ చేయండి (9493331677)</span>
                 <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">WhatsApp Now</span>
@@ -301,8 +301,8 @@
         <!-- Direct Photo + Matter Ads -->
         <section id="directPhotoAdsSection" class="space-y-3"></section>
 
-        <!-- Sponsored Banner Ads Container (Auto-hides after Expiry Date) -->
-        <section id="sponsorBannersSection" class="hidden space-y-3"></section>
+        <!-- TOP Sponsored Banner Ads Container (Auto-hides after Expiry Date) -->
+        <section id="topSponsorBannersSection" class="hidden space-y-3"></section>
 
         <!-- Results Header & Tabs -->
         <div class="flex items-center justify-between gap-3 flex-wrap">
@@ -317,8 +317,11 @@
             <p id="resultsCount" class="text-xs sm:text-sm font-medium text-slate-600"></p>
         </div>
 
-        <!-- Job Listings Grid -->
+        <!-- Job Listings Grid + Dynamic Middle Ads rendered inside renderJobs() -->
         <section id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+
+        <!-- LAST (Bottom) Sponsored Banner Ads Container -->
+        <section id="lastSponsorBannersSection" class="hidden space-y-3"></section>
 
         <!-- Empty State -->
         <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
@@ -596,7 +599,7 @@
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between bg-amber-50">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Local Sponsor Banner Ads</h3>
-                    <p class="text-xs text-slate-600">Ads auto-delete after their Expiry Date</p>
+                    <p class="text-xs text-slate-600">Select where the ad appears & set Auto-Delete Expiry Date</p>
                 </div>
                 <button type="button" onclick="closeSponsorModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-amber-100 flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark text-lg"></i>
@@ -613,6 +616,24 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Contact Phone *</label>
                             <input type="tel" id="adPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="e.g., 9848011122" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        </div>
+                    </div>
+
+                    <!-- Ad Placement Selector (Scrolling / Top / Middle / Last) -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ad Placement (ఎక్కడ రావాలి?) *</label>
+                            <select id="adPlacement" onchange="toggleMiddleAfterJobsInput()" class="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                <option value="top">Top (జాబ్స్ లిస్ట్‌కు పైన)</option>
+                                <option value="middle">Middle (ఎన్ని జాబ్స్ తర్వాత?)</option>
+                                <option value="last">Last (జాబ్స్ లిస్ట్ చివరలో)</option>
+                                <option value="scrolling">Scrolling (పైన స్క్రోలింగ్ లైన్‌లో)</option>
+                            </select>
+                        </div>
+
+                        <div id="middleAfterJobsBox" class="hidden">
+                            <label class="block text-xs font-bold text-blue-700 uppercase mb-1">ఎన్ని జాబ్స్ తర్వాత రావాలి? *</label>
+                            <input type="number" id="adAfterJobsCount" min="1" max="200" value="5" placeholder="e.g., 5, 6, 10" class="w-full px-3 py-2 text-sm border border-blue-300 bg-blue-50/50 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                         </div>
                     </div>
 
@@ -671,23 +692,25 @@
     <!-- Firebase Live Cloud Sync + Application Logic -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
+        // మీ Firebase Web Config (arudhrasynergyhubcareers)
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCiR3EQZ2MJ0yMiGZHWhQFcf7m3Vh5LC4c",
+            authDomain: "arudhrasynergyhubcareers.firebaseapp.com",
+            projectId: "arudhrasynergyhubcareers",
+            storageBucket: "arudhrasynergyhubcareers.firebasestorage.app",
+            messagingSenderId: "562328651148",
+            appId: "1:562328651148:web:ff8b9389b810eb621b02a9",
+            measurementId: "G-S5RVCGSRXX"
+        };
+
         // =====================================================================
-        // డైరెక్ట్ ఫోటో + మేటర్ యాడ్స్ (ఇక్కడ మీ ఫోటో పేరు, హెడ్డింగ్, మేటర్ మార్చుకోండి)
-        // యాడ్ వద్దు అనుకుంటే [] అని ఖాళీగా ఉంచండి.
+        // డైరెక్ట్ ఫోటో + మేటర్ యాడ్స్ (కోడ్‌లోనే నేరుగా మార్చుకోవాలనుకుంటే)
+        // యాడ్ అవసరం లేకపోతే [] అని ఖాళీగా ఉంచండి.
         // =====================================================================
-        const DIRECT_PHOTO_ADS = [
-            {
-                tag: 'ప్రత్యేక ప్రకటన',
-                imageUrl: 'ad-banner.jpg',
-                title: 'మీ యాడ్ హెడ్డింగ్ ఇక్కడ రాయండి',
-                matter: 'ఇక్కడ మీ పూర్తి మేటర్, ఆఫర్ వివరాలు, అడ్రస్ లేదా ఫోన్ నంబర్ వివరాలు రాయండి.',
-                buttonText: 'WhatsApp సంప్రదించండి',
-                buttonLink: 'https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF.'
-            }
-        ];
+        const DIRECT_PHOTO_ADS = [];
 
         const INITIAL_JOBS = [
             {
@@ -776,7 +799,7 @@
         let db = null;
         let auth = null;
         let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'arudhra-jobs-live';
+        const appId = 'arudhra-jobs-live';
 
         function inferRegion(area) {
             const krcAreas = ['Kota Ramachandrapuram Town', 'Draksharamam', 'Kotipalli', 'Chelluru', 'Pamarru', 'Kulla', 'Muchimilli', 'Mandapeta'];
@@ -873,6 +896,72 @@
             }).join('');
         }
 
+        function renderScrollingTicker() {
+            const tickerTextEl = document.getElementById('scrollingTickerText');
+            const tickerLinkEl = document.getElementById('scrollingTickerLink');
+            if (!tickerTextEl || !tickerLinkEl) return;
+
+            const defaultWaUrl = 'https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20%E0%B0%B5%E0%B0%BF%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B1%81%20%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%AA%E0%B0%97%E0%B0%B2%E0%B0%B0%E0%B1%81.';
+            const scrollAds = sponsorAds.filter(ad => !isExpired(ad.expiryDate) && ad.placement === 'scrolling');
+
+            if (scrollAds.length === 0) {
+                tickerLinkEl.href = defaultWaUrl;
+                tickerTextEl.innerHTML = `
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                    <span>మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి — WhatsApp కోసం ఇక్కడ క్లిక్ చేయండి (9493331677)</span>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">WhatsApp Now</span>
+                `;
+                return;
+            }
+
+            const firstAd = scrollAds[0];
+            const cleanPhone = String(firstAd.phone || '9493331677').replace(/\D/g, '');
+            const adWaMsg = encodeURIComponent(`నమస్తే, "${firstAd.businessName}" యాడ్ గురించి వివరాలు తెలుసుకోవాలి.`);
+            tickerLinkEl.href = `https://wa.me/91${cleanPhone}?text=${adWaMsg}`;
+
+            const extraText = scrollAds.map(a => `★ ${escapeHtml(a.businessName)}: ${escapeHtml(a.headline)} (📞 ${escapeHtml(a.phone)})`).join('   |   ');
+            tickerTextEl.innerHTML = `
+                <i class="fa-solid fa-bullhorn text-amber-300 text-base"></i>
+                <span>${extraText}</span>
+                <span class="mx-3 text-blue-300">||</span>
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                <span>మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ కావాలన్నా 9493331677 కు WhatsApp చేయండి</span>
+            `;
+        }
+
+        function buildSponsorCardHtml(ad) {
+            const cleanPhone = String(ad.phone || '').replace(/\D/g, '');
+            const placementLabel = ad.placement === 'middle'
+                ? `Middle (After ${escapeHtml(ad.afterJobsCount || 5)} Jobs)`
+                : ad.placement === 'last'
+                    ? 'Last (Bottom)'
+                    : 'Top';
+
+            const imgBlock = ad.imageUrl
+                ? `<img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.businessName)}" class="w-full sm:w-36 h-24 object-cover rounded-xl border border-amber-200 shrink-0" onerror="this.style.display='none'">`
+                : '';
+
+            return `
+                <div class="col-span-1 md:col-span-2 bg-gradient-to-r from-amber-50 via-white to-amber-50 border border-amber-200 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
+                        ${imgBlock}
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[10px] font-extrabold uppercase tracking-wider">Sponsored • ${placementLabel}</span>
+                                <span class="text-xs font-bold text-slate-800">${escapeHtml(ad.businessName)}</span>
+                                <span class="text-[11px] text-slate-400">• Ends ${escapeHtml(ad.expiryDate)}</span>
+                            </div>
+                            <p class="text-sm font-bold text-slate-900 mt-1 break-words">${escapeHtml(ad.headline)}</p>
+                        </div>
+                    </div>
+                    <a href="tel:${escapeHtml(cleanPhone)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call ${escapeHtml(cleanPhone)}</span>
+                    </a>
+                </div>
+            `;
+        }
+
         function updateSessionUI() {
             const adminBadge = document.getElementById('adminBadge');
             const maintBadge = document.getElementById('maintBadge');
@@ -911,31 +1000,22 @@
 
         async function initCloudSync() {
             renderDirectPhotoAds();
+            renderScrollingTicker();
             try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    auth = getAuth(app);
-                    db = getFirestore(app);
+                const app = initializeApp(FIREBASE_CONFIG);
+                auth = getAuth(app);
+                db = getFirestore(app);
 
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(auth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(auth);
+                await signInAnonymously(auth);
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user) {
+                        subscribeToCloudData();
                     }
-
-                    onAuthStateChanged(auth, (user) => {
-                        currentUser = user;
-                        if (user) {
-                            subscribeToCloudData();
-                        }
-                    });
-                } else {
-                    renderJobs();
-                    renderSponsorBanners();
-                }
+                });
             } catch (err) {
-                console.error('Cloud init error:', err);
+                console.error('Firebase init error:', err);
                 renderJobs();
                 renderSponsorBanners();
             }
@@ -973,7 +1053,9 @@
                     }
                 });
                 sponsorAds = activeAds.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderScrollingTicker();
                 renderSponsorBanners();
+                renderJobs();
                 renderOwnerSponsorList();
             }, (err) => {
                 console.error('Sponsor ads listener error:', err);
@@ -1026,14 +1108,31 @@
 
             resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'}`;
 
+            // Middle ads grouped by how many jobs should appear before them
+            const middleAds = sponsorAds.filter(ad => !isExpired(ad.expiryDate) && ad.placement === 'middle');
+            const middleAdsByCount = {};
+            middleAds.forEach(ad => {
+                const n = Math.max(1, parseInt(ad.afterJobsCount, 10) || 5);
+                if (!middleAdsByCount[n]) middleAdsByCount[n] = [];
+                middleAdsByCount[n].push(ad);
+            });
+
             if (filtered.length === 0) {
-                container.innerHTML = '';
-                emptyState.classList.remove('hidden');
+                const leftoverMiddleHtml = Object.values(middleAdsByCount).flat().map(buildSponsorCardHtml).join('');
+                container.innerHTML = leftoverMiddleHtml;
+                if (!leftoverMiddleHtml) {
+                    emptyState.classList.remove('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                }
                 return;
             }
 
             emptyState.classList.add('hidden');
-            container.innerHTML = filtered.map(job => {
+            let htmlParts = [];
+            const insertedCounts = new Set();
+
+            filtered.forEach((job, idx) => {
                 const isSaved = savedJobIds.includes(job.id);
                 const cleanPhone = String(job.phone || '').replace(/\D/g, '');
                 const regionName = job.region || inferRegion(job.area);
@@ -1051,7 +1150,7 @@
                     </div>
                 ` : '';
 
-                return `
+                htmlParts.push(`
                     <article class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
                         <div class="space-y-3">
                             <div class="flex items-start justify-between gap-2">
@@ -1109,8 +1208,24 @@
                             </div>
                         </div>
                     </article>
-                `;
-            }).join('');
+                `);
+
+                const jobsShownSoFar = idx + 1;
+                if (middleAdsByCount[jobsShownSoFar]) {
+                    insertedCounts.add(jobsShownSoFar);
+                    middleAdsByCount[jobsShownSoFar].forEach(ad => htmlParts.push(buildSponsorCardHtml(ad)));
+                }
+            });
+
+            // If a middle ad was set for e.g. after 10 jobs but total jobs is less than 10, show at end of list
+            Object.entries(middleAdsByCount).forEach(([countStr, adsArr]) => {
+                const n = parseInt(countStr, 10);
+                if (!insertedCounts.has(n)) {
+                    adsArr.forEach(ad => htmlParts.push(buildSponsorCardHtml(ad)));
+                }
+            });
+
+            container.innerHTML = htmlParts.join('');
         };
 
         window.quickArea = function(area) {
@@ -1454,6 +1569,20 @@
             showToast('Excel (CSV) downloaded', 'success');
         };
 
+        // Sponsor Banner Ads Functions
+        window.toggleMiddleAfterJobsInput = function() {
+            const placement = document.getElementById('adPlacement').value;
+            const box = document.getElementById('middleAfterJobsBox');
+            const inp = document.getElementById('adAfterJobsCount');
+            if (placement === 'middle') {
+                box.classList.remove('hidden');
+                inp.required = true;
+            } else {
+                box.classList.add('hidden');
+                inp.required = false;
+            }
+        };
+
         window.updateAdHeadlineCounter = function() {
             const input = document.getElementById('adHeadline');
             const counter = document.getElementById('adHeadlineCount');
@@ -1496,6 +1625,9 @@
         window.openSponsorModal = function() {
             if (!isAdminMode) return;
             document.getElementById('sponsorAdForm').reset();
+            document.getElementById('adPlacement').value = 'top';
+            document.getElementById('adAfterJobsCount').value = '5';
+            toggleMiddleAfterJobsInput();
             clearSponsorImage();
             updateAdHeadlineCounter();
             const defaultExpiry = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
@@ -1515,11 +1647,17 @@
             const adId = 'AD-' + Math.floor(1000 + Math.random() * 9000);
             const urlInput = document.getElementById('adImageUrl').value.trim();
             const finalImage = uploadedSponsorImageData || urlInput;
+            const placement = document.getElementById('adPlacement').value || 'top';
+            const afterJobsCount = placement === 'middle'
+                ? Math.max(1, parseInt(document.getElementById('adAfterJobsCount').value, 10) || 5)
+                : null;
 
             const newAd = {
                 id: adId,
                 businessName: document.getElementById('adBusinessName').value.trim(),
                 phone: document.getElementById('adPhone').value.trim(),
+                placement,
+                afterJobsCount,
                 headline: document.getElementById('adHeadline').value.trim().slice(0, 300),
                 imageUrl: finalImage,
                 expiryDate: document.getElementById('adExpiryDate').value,
@@ -1527,7 +1665,9 @@
             };
 
             sponsorAds.unshift(newAd);
+            renderScrollingTicker();
             renderSponsorBanners();
+            renderJobs();
             renderOwnerSponsorList();
             updateSessionUI();
 
@@ -1540,6 +1680,7 @@
             }
 
             document.getElementById('sponsorAdForm').reset();
+            toggleMiddleAfterJobsInput();
             clearSponsorImage();
             updateAdHeadlineCounter();
             showToast(`Sponsor Ad Published! Auto-expires on ${newAd.expiryDate}`, 'success');
@@ -1548,7 +1689,9 @@
         window.deleteSponsorAd = async function(adId) {
             if (!isAdminMode) return;
             sponsorAds = sponsorAds.filter(a => a.id !== adId);
+            renderScrollingTicker();
             renderSponsorBanners();
+            renderJobs();
             renderOwnerSponsorList();
             if (db && currentUser) {
                 try {
@@ -1561,39 +1704,28 @@
         };
 
         function renderSponsorBanners() {
-            const section = document.getElementById('sponsorBannersSection');
+            const topSection = document.getElementById('topSponsorBannersSection');
+            const lastSection = document.getElementById('lastSponsorBannersSection');
             const active = sponsorAds.filter(ad => !isExpired(ad.expiryDate));
-            if (active.length === 0) {
-                section.classList.add('hidden');
-                section.innerHTML = '';
-                return;
+
+            const topAds = active.filter(ad => !ad.placement || ad.placement === 'top');
+            const lastAds = active.filter(ad => ad.placement === 'last');
+
+            if (topAds.length === 0) {
+                topSection.classList.add('hidden');
+                topSection.innerHTML = '';
+            } else {
+                topSection.classList.remove('hidden');
+                topSection.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${topAds.map(buildSponsorCardHtml).join('')}</div>`;
             }
-            section.classList.remove('hidden');
-            section.innerHTML = active.map(ad => {
-                const cleanPhone = String(ad.phone || '').replace(/\D/g, '');
-                const imgBlock = ad.imageUrl
-                    ? `<img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.businessName)}" class="w-full sm:w-36 h-24 object-cover rounded-xl border border-amber-200 shrink-0" onerror="this.style.display='none'">`
-                    : '';
-                return `
-                    <div class="bg-gradient-to-r from-amber-50 via-white to-amber-50 border border-amber-200 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                        <div class="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
-                            ${imgBlock}
-                            <div class="min-w-0">
-                                <div class="flex items-center gap-2 flex-wrap">
-                                    <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[10px] font-extrabold uppercase tracking-wider">Sponsored</span>
-                                    <span class="text-xs font-bold text-slate-800">${escapeHtml(ad.businessName)}</span>
-                                    <span class="text-[11px] text-slate-400">• Ends ${escapeHtml(ad.expiryDate)}</span>
-                                </div>
-                                <p class="text-sm font-bold text-slate-900 mt-1 break-words">${escapeHtml(ad.headline)}</p>
-                            </div>
-                        </div>
-                        <a href="tel:${escapeHtml(cleanPhone)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
-                            <i class="fa-solid fa-phone"></i>
-                            <span>Call ${escapeHtml(cleanPhone)}</span>
-                        </a>
-                    </div>
-                `;
-            }).join('');
+
+            if (lastAds.length === 0) {
+                lastSection.classList.add('hidden');
+                lastSection.innerHTML = '';
+            } else {
+                lastSection.classList.remove('hidden');
+                lastSection.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${lastAds.map(buildSponsorCardHtml).join('')}</div>`;
+            }
         }
 
         function renderOwnerSponsorList() {
@@ -1603,17 +1735,22 @@
                 listEl.innerHTML = '<p class="text-xs text-slate-400">No active sponsor ads.</p>';
                 return;
             }
-            listEl.innerHTML = sponsorAds.map(ad => `
-                <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
-                    <div class="min-w-0">
-                        <p class="font-bold text-slate-800 truncate">${escapeHtml(ad.businessName)} <span class="text-rose-600 font-semibold">(Expires: ${escapeHtml(ad.expiryDate)})</span></p>
-                        <p class="text-slate-600 truncate">${escapeHtml(ad.headline)}</p>
+            listEl.innerHTML = sponsorAds.map(ad => {
+                const placeText = ad.placement === 'middle'
+                    ? `Middle (after ${ad.afterJobsCount || 5} jobs)`
+                    : (ad.placement || 'top').toUpperCase();
+                return `
+                    <div class="flex items-center justify-between gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs">
+                        <div class="min-w-0">
+                            <p class="font-bold text-slate-800 truncate">${escapeHtml(ad.businessName)} <span class="text-blue-700">[${escapeHtml(placeText)}]</span> <span class="text-rose-600 font-semibold">(Expires: ${escapeHtml(ad.expiryDate)})</span></p>
+                            <p class="text-slate-600 truncate">${escapeHtml(ad.headline)}</p>
+                        </div>
+                        <button type="button" onclick="deleteSponsorAd('${escapeHtml(ad.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold shrink-0 cursor-pointer">
+                            Delete
+                        </button>
                     </div>
-                    <button type="button" onclick="deleteSponsorAd('${escapeHtml(ad.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 font-bold shrink-0 cursor-pointer">
-                        Delete
-                    </button>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         // Start App

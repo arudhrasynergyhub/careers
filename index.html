@@ -30,6 +30,64 @@
             -webkit-box-orient: vertical;
             overflow: hidden;
         }
+        /* Scrolling Ad Ticker */
+        .ad-ticker-wrap {
+            width: 100%;
+            overflow: hidden;
+            background: linear-gradient(90deg, #1d4ed8, #0f172a, #1d4ed8);
+            color: #ffffff;
+            border-bottom: 1px solid #1e40af;
+        }
+        .ad-ticker-track {
+            display: inline-flex;
+            white-space: nowrap;
+            padding: 9px 0;
+            animation: scrollAdTicker 22s linear infinite;
+        }
+        .ad-ticker-wrap:hover .ad-ticker-track {
+            animation-play-state: paused;
+        }
+        @keyframes scrollAdTicker {
+            0% {
+                transform: translateX(100vw);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+        /* Direct Photo + Matter Ad Card Styling */
+        .direct-ad-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 16px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        @media (min-width: 640px) {
+            .direct-ad-card {
+                flex-direction: row;
+                align-items: center;
+                padding: 18px;
+                gap: 20px;
+            }
+        }
+        .direct-ad-photo {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            .direct-ad-photo {
+                width: 240px;
+                height: 155px;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -47,6 +105,17 @@
                 మరిన్ని సూచనలు
             </button>
         </div>
+    </div>
+
+    <!-- Scrolling Ad Contact Bar (Click to WhatsApp 9493331677) -->
+    <div class="ad-ticker-wrap">
+        <a href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20%E0%B0%B5%E0%B0%BF%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B1%81%20%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%AA%E0%B0%97%E0%B0%B2%E0%B0%B0%E0%B1%81." target="_blank" rel="noopener noreferrer" class="ad-ticker-track items-center gap-3 text-xs sm:text-sm font-bold tracking-wide hover:text-amber-300 transition">
+            <span class="inline-flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                <span>మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి — WhatsApp కోసం ఇక్కడ క్లిక్ చేయండి (9493331677)</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500 text-slate-950 text-[11px] font-extrabold">WhatsApp Now</span>
+            </span>
+        </a>
     </div>
 
     <!-- Header -->
@@ -229,6 +298,9 @@
             </div>
         </section>
 
+        <!-- Direct Photo + Matter Ads -->
+        <section id="directPhotoAdsSection" class="space-y-3"></section>
+
         <!-- Sponsored Banner Ads Container (Auto-hides after Expiry Date) -->
         <section id="sponsorBannersSection" class="hidden space-y-3"></section>
 
@@ -287,7 +359,7 @@
         </section>
     </main>
 
-    <!-- Public Maintenance Screen (Shown to visitors when Owner enables Maintenance Mode) -->
+    <!-- Public Maintenance Screen -->
     <section id="maintenanceScreen" class="hidden flex-1 max-w-2xl w-full mx-auto px-4 py-16 text-center">
         <div class="bg-white rounded-2xl border border-amber-200 shadow-sm p-8">
             <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center mx-auto mb-4 text-2xl">
@@ -314,7 +386,9 @@
                 <a href="mailto:amarsivapersonal@gmail.com" class="text-blue-300 hover:underline">amarsivapersonal@gmail.com</a>
             </div>
             <div class="flex items-center gap-3">
-                <span>Direct Local Hiring Portal</span>
+                <a href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF.%20%E0%B0%B5%E0%B0%BF%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B1%81%20%E0%B0%A4%E0%B1%86%E0%B0%B2%E0%B1%81%E0%B0%AA%E0%B0%97%E0%B0%B2%E0%B0%B0%E0%B1%81." target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold">
+                    Ads WhatsApp: 9493331677
+                </a>
                 <button type="button" onclick="openLoginModal()" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold border border-slate-700 cursor-pointer">
                     Owner Login
                 </button>
@@ -600,7 +674,21 @@
         import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
-        // Sample jobs across Kota Ramachandrapuram, Rajamahendravaram, and Kakinada
+        // =====================================================================
+        // డైరెక్ట్ ఫోటో + మేటర్ యాడ్స్ (ఇక్కడ మీ ఫోటో పేరు, హెడ్డింగ్, మేటర్ మార్చుకోండి)
+        // యాడ్ వద్దు అనుకుంటే [] అని ఖాళీగా ఉంచండి.
+        // =====================================================================
+        const DIRECT_PHOTO_ADS = [
+            {
+                tag: 'ప్రత్యేక ప్రకటన',
+                imageUrl: 'ad-banner.jpg',
+                title: 'మీ యాడ్ హెడ్డింగ్ ఇక్కడ రాయండి',
+                matter: 'ఇక్కడ మీ పూర్తి మేటర్, ఆఫర్ వివరాలు, అడ్రస్ లేదా ఫోన్ నంబర్ వివరాలు రాయండి.',
+                buttonText: 'WhatsApp సంప్రదించండి',
+                buttonLink: 'https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF.'
+            }
+        ];
+
         const INITIAL_JOBS = [
             {
                 id: 'AMAR-0001',
@@ -674,8 +762,6 @@
 
         const OWNER_EMAIL = 'amarsivapersonal@gmail.com';
         const DEFAULT_OWNER_PASS = 'Amarsiva1@';
-
-        // Blocked abusive/spam terms check
         const BLOCKED_WORDS = ['bc', 'mc', 'bhenchod', 'madarchod', 'chutiya', 'loda', 'lund', 'fuck', 'shit', 'bitch', 'asshole', 'porn', 'sex', 'escort', 'call girl'];
 
         let jobs = [...INITIAL_JOBS];
@@ -751,6 +837,42 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function renderDirectPhotoAds() {
+            const section = document.getElementById('directPhotoAdsSection');
+            if (!section) return;
+
+            const validAds = (DIRECT_PHOTO_ADS || []).filter(ad => ad && (ad.title || ad.matter || ad.imageUrl));
+            if (validAds.length === 0) {
+                section.classList.add('hidden');
+                section.innerHTML = '';
+                return;
+            }
+
+            section.classList.remove('hidden');
+            section.innerHTML = validAds.map(ad => {
+                const imgHtml = ad.imageUrl
+                    ? `<img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.title || 'Ad Photo')}" class="direct-ad-photo" onerror="this.style.display='none'">`
+                    : '';
+                const btnHtml = ad.buttonLink
+                    ? `<a href="${escapeHtml(ad.buttonLink)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 mt-3 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition"><i class="fa-brands fa-whatsapp"></i><span>${escapeHtml(ad.buttonText || 'మరిన్ని వివరాలు')}</span></a>`
+                    : '';
+
+                return `
+                    <div class="direct-ad-card">
+                        ${imgHtml}
+                        <div class="flex-1 min-w-0">
+                            <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold mb-1.5">
+                                ${escapeHtml(ad.tag || 'ప్రత్యేక ప్రకటన')}
+                            </span>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(ad.title || '')}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(ad.matter || '')}</p>
+                            ${btnHtml}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
         function updateSessionUI() {
             const adminBadge = document.getElementById('adminBadge');
             const maintBadge = document.getElementById('maintBadge');
@@ -787,8 +909,8 @@
             }
         }
 
-        // Initialize Firebase Live Cloud Database
         async function initCloudSync() {
+            renderDirectPhotoAds();
             try {
                 if (typeof __firebase_config !== 'undefined' && __firebase_config) {
                     const firebaseConfig = JSON.parse(__firebase_config);
@@ -822,7 +944,6 @@
         function subscribeToCloudData() {
             if (!db) return;
 
-            // Live jobs collection
             const jobsCol = collection(db, 'artifacts', appId, 'public', 'data', 'arudhra_jobs');
             onSnapshot(jobsCol, (snapshot) => {
                 const cloudJobs = [];
@@ -840,7 +961,6 @@
                 renderJobs();
             });
 
-            // Live sponsor ads collection
             const adsCol = collection(db, 'artifacts', appId, 'public', 'data', 'arudhra_sponsor_ads');
             onSnapshot(adsCol, (snapshot) => {
                 const activeAds = [];
@@ -860,7 +980,6 @@
                 renderSponsorBanners();
             });
 
-            // Site settings (maintenance mode & password)
             const settingsDoc = doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_settings', 'config');
             onSnapshot(settingsDoc, (docSnap) => {
                 if (docSnap.exists()) {
@@ -878,7 +997,6 @@
             });
         }
 
-        // Filter & Render Jobs
         window.renderJobs = function() {
             const container = document.getElementById('jobsContainer');
             const emptyState = document.getElementById('emptyState');
@@ -890,7 +1008,6 @@
             const categoryVal = document.getElementById('categoryFilter').value;
             const shiftVal = document.getElementById('shiftFilter').value;
 
-            // Filter out expired jobs automatically
             const validJobs = jobs.filter(j => !isExpired(j.lastDate));
             savedBadge.textContent = String(savedJobIds.length);
 
@@ -1035,7 +1152,6 @@
             renderJobs();
         };
 
-        // Custom Category & Qualification helpers
         window.toggleCustomCategory = function() {
             const sel = document.getElementById('jobCategory').value;
             const inp = document.getElementById('customCategoryInput');
@@ -1062,7 +1178,6 @@
             }
         };
 
-        // Post / Edit Job Modal
         window.openPostModal = function() {
             document.getElementById('postJobForm').reset();
             document.getElementById('editingJobId').value = '';
@@ -1196,7 +1311,6 @@
 
             showToast(isEdit ? `Updated ${refCode}` : `Job Published! Ref: ${refCode}`, 'success');
 
-            // Free confirmation email option if employer entered email
             if (!isEdit && employerEmail) {
                 const subject = encodeURIComponent(`ARUDHRA JOBS Confirmation - ${refCode} (${title})`);
                 const body = encodeURIComponent(
@@ -1215,7 +1329,6 @@
             }
         };
 
-        // Only Site Owner can delete jobs
         window.deleteJobPost = async function(jobId) {
             if (!isAdminMode) {
                 showToast('Only Site Owner can delete jobs.', 'info');
@@ -1235,7 +1348,6 @@
             showToast(`Deleted ${jobId}`, 'success');
         };
 
-        // Owner Login / Logout / Password / Maintenance
         window.openLoginModal = function() {
             if (isAdminMode) {
                 document.getElementById('ownerToolbar').scrollIntoView({ behavior: 'smooth' });
@@ -1317,7 +1429,6 @@
             showToast(isMaintenanceMode ? 'Maintenance Mode ON for visitors' : 'Maintenance Mode OFF (Site Live)', 'info');
         };
 
-        // Excel (CSV) Export for Owner
         window.exportJobsToExcel = function() {
             if (!isAdminMode) return;
             const headers = ['Ref ID', 'Job Title', 'Company', 'Region', 'Area', 'Address', 'Category', 'Work Type', 'Salary', 'Qualification', 'Phone', 'Email', 'Last Date', 'Posted At', 'Description'];
@@ -1343,7 +1454,6 @@
             showToast('Excel (CSV) downloaded', 'success');
         };
 
-        // Sponsor Banner Ads Functions
         window.updateAdHeadlineCounter = function() {
             const input = document.getElementById('adHeadline');
             const counter = document.getElementById('adHeadlineCount');

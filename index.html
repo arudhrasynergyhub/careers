@@ -17,6 +17,7 @@
             font-family: 'Noto Sans Telugu', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #f8fafc;
             color: #0f172a;
+            overflow-x: hidden;
         }
         .line-clamp-2 {
             display: -webkit-box;
@@ -65,6 +66,7 @@
             display: flex;
             flex-direction: column;
             gap: 14px;
+            min-width: 0;
         }
         @media (min-width: 640px) {
             .direct-ad-card {
@@ -95,9 +97,9 @@
     <!-- Top Safety Banner in Telugu -->
     <div class="bg-amber-50 border-b border-amber-200 text-amber-950 text-xs sm:text-sm py-2 px-4">
         <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 font-medium">
+            <div class="flex items-center gap-2 font-medium min-w-0">
                 <i class="fa-solid fa-shield-halved text-amber-600 shrink-0"></i>
-                <span>
+                <span class="break-words">
                     <strong>భద్రతా సూచన:</strong> ఏ ఉద్యోగానికైనా రిజిస్ట్రేషన్ లేదా ఇంటర్వ్యూ పేరుతో ఎవరికీ డబ్బులు చెల్లించవద్దు.
                 </span>
             </div>
@@ -196,10 +198,10 @@
     </header>
 
     <!-- Main Content -->
-    <main id="publicMainContainer" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6">
+    <main id="publicMainContainer" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 min-w-0">
 
         <!-- Search & Filter Box -->
-        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
+        <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 min-w-0">
             <div class="mb-4">
                 <h1 class="text-xl sm:text-2xl font-extrabold text-slate-900">
                     Find direct your local job
@@ -299,10 +301,10 @@
         </section>
 
         <!-- Direct Photo + Matter Ads -->
-        <section id="directPhotoAdsSection" class="space-y-3"></section>
+        <section id="directPhotoAdsSection" class="space-y-3 min-w-0"></section>
 
         <!-- TOP Sponsored Banner Ads Container (Auto-hides after Expiry Date) -->
-        <section id="topSponsorBannersSection" class="hidden space-y-3"></section>
+        <section id="topSponsorBannersSection" class="hidden space-y-3 min-w-0"></section>
 
         <!-- Results Header & Tabs -->
         <div class="flex items-center justify-between gap-3 flex-wrap">
@@ -318,10 +320,10 @@
         </div>
 
         <!-- Job Listings Grid + Dynamic Middle Ads rendered inside renderJobs() -->
-        <section id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></section>
+        <section id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0"></section>
 
         <!-- LAST (Bottom) Sponsored Banner Ads Container -->
-        <section id="lastSponsorBannersSection" class="hidden space-y-3"></section>
+        <section id="lastSponsorBannersSection" class="hidden space-y-3 min-w-0"></section>
 
         <!-- Empty State -->
         <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
@@ -695,7 +697,6 @@
         import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
-        // మీ Firebase Web Config (arudhrasynergyhubcareers)
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyCiR3EQZ2MJ0yMiGZHWhQFcf7m3Vh5LC4c",
             authDomain: "arudhrasynergyhubcareers.firebaseapp.com",
@@ -706,10 +707,6 @@
             measurementId: "G-S5RVCGSRXX"
         };
 
-        // =====================================================================
-        // డైరెక్ట్ ఫోటో + మేటర్ యాడ్స్ (కోడ్‌లోనే నేరుగా మార్చుకోవాలనుకుంటే)
-        // యాడ్ అవసరం లేకపోతే [] అని ఖాళీగా ఉంచండి.
-        // =====================================================================
         const DIRECT_PHOTO_ADS = [];
 
         const INITIAL_JOBS = [
@@ -887,8 +884,8 @@
                             <span class="inline-block px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold mb-1.5">
                                 ${escapeHtml(ad.tag || 'ప్రత్యేక ప్రకటన')}
                             </span>
-                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${escapeHtml(ad.title || '')}</h3>
-                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed whitespace-pre-line">${escapeHtml(ad.matter || '')}</p>
+                            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 break-words">${escapeHtml(ad.title || '')}</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed whitespace-pre-line break-words">${escapeHtml(ad.matter || '')}</p>
                             ${btnHtml}
                         </div>
                     </div>
@@ -938,23 +935,23 @@
                     : 'Top';
 
             const imgBlock = ad.imageUrl
-                ? `<img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.businessName)}" class="w-full sm:w-36 h-24 object-cover rounded-xl border border-amber-200 shrink-0" onerror="this.style.display='none'">`
+                ? `<img src="${escapeHtml(ad.imageUrl)}" alt="${escapeHtml(ad.businessName)}" class="w-full sm:w-44 h-40 sm:h-28 object-cover rounded-xl border border-amber-200 shrink-0" onerror="this.style.display='none'">`
                 : '';
 
             return `
-                <div class="col-span-1 md:col-span-2 bg-gradient-to-r from-amber-50 via-white to-amber-50 border border-amber-200 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-                    <div class="flex items-start sm:items-center gap-3.5 flex-1 min-w-0">
+                <div class="col-span-1 md:col-span-2 w-full min-w-0 bg-gradient-to-r from-amber-50 via-white to-amber-50 border border-amber-200 rounded-2xl p-4 shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5">
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3.5 flex-1 min-w-0 w-full">
                         ${imgBlock}
-                        <div class="min-w-0">
+                        <div class="flex-1 min-w-0 w-full">
                             <div class="flex items-center gap-2 flex-wrap">
-                                <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[10px] font-extrabold uppercase tracking-wider">Sponsored • ${placementLabel}</span>
-                                <span class="text-xs font-bold text-slate-800">${escapeHtml(ad.businessName)}</span>
-                                <span class="text-[11px] text-slate-400">• Ends ${escapeHtml(ad.expiryDate)}</span>
+                                <span class="px-2 py-0.5 rounded bg-amber-200/80 text-amber-950 text-[10px] font-extrabold uppercase tracking-wider shrink-0">Sponsored • ${placementLabel}</span>
+                                <span class="text-xs font-bold text-slate-800 break-words">${escapeHtml(ad.businessName)}</span>
+                                <span class="text-[11px] text-slate-400 shrink-0">• Ends ${escapeHtml(ad.expiryDate)}</span>
                             </div>
-                            <p class="text-sm font-bold text-slate-900 mt-1 break-words">${escapeHtml(ad.headline)}</p>
+                            <p class="text-sm font-bold text-slate-900 mt-1.5 leading-snug break-words whitespace-normal">${escapeHtml(ad.headline)}</p>
                         </div>
                     </div>
-                    <a href="tel:${escapeHtml(cleanPhone)}" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
+                    <a href="tel:${escapeHtml(cleanPhone)}" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 sm:py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold shrink-0">
                         <i class="fa-solid fa-phone"></i>
                         <span>Call ${escapeHtml(cleanPhone)}</span>
                     </a>
@@ -1108,7 +1105,6 @@
 
             resultsCount.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'job' : 'jobs'}`;
 
-            // Middle ads grouped by how many jobs should appear before them
             const middleAds = sponsorAds.filter(ad => !isExpired(ad.expiryDate) && ad.placement === 'middle');
             const middleAdsByCount = {};
             middleAds.forEach(ad => {
@@ -1151,8 +1147,8 @@
                 ` : '';
 
                 htmlParts.push(`
-                    <article class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
-                        <div class="space-y-3">
+                    <article class="bg-white rounded-2xl border border-slate-200 hover:border-blue-300 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between gap-4 min-w-0">
+                        <div class="space-y-3 min-w-0">
                             <div class="flex items-start justify-between gap-2">
                                 <div class="flex items-center gap-1.5 flex-wrap">
                                     <span class="px-2 py-0.5 rounded-md bg-slate-900 text-white text-[11px] font-bold tracking-wide">
@@ -1161,7 +1157,7 @@
                                     <span class="px-2.5 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[11px] font-bold">
                                         ${escapeHtml(job.area)}
                                     </span>
-                                    <span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold">
+                                    <span class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[11px] font-bold">
                                         ${escapeHtml(job.shift || 'Full-Time')}
                                     </span>
                                 </div>
@@ -1170,10 +1166,10 @@
                                 </button>
                             </div>
 
-                            <div>
-                                <h2 class="text-lg font-extrabold text-slate-900 leading-snug">${escapeHtml(job.title)}</h2>
-                                <p class="text-sm font-semibold text-slate-700 mt-0.5">${escapeHtml(job.company)}</p>
-                                ${job.address ? `<p class="text-xs text-slate-500 mt-0.5 flex items-center gap-1"><i class="fa-solid fa-map-pin text-slate-400"></i><span>${escapeHtml(job.address)}</span></p>` : ''}
+                            <div class="min-w-0">
+                                <h2 class="text-lg font-extrabold text-slate-900 leading-snug break-words">${escapeHtml(job.title)}</h2>
+                                <p class="text-sm font-semibold text-slate-700 mt-0.5 break-words">${escapeHtml(job.company)}</p>
+                                ${job.address ? `<p class="text-xs text-slate-500 mt-0.5 flex items-start gap-1 break-words"><i class="fa-solid fa-map-pin text-slate-400 mt-0.5 shrink-0"></i><span>${escapeHtml(job.address)}</span></p>` : ''}
                             </div>
 
                             <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
@@ -1188,11 +1184,11 @@
                                 </span>
                             </div>
 
-                            <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed">${escapeHtml(job.description)}</p>
+                            <p class="text-xs sm:text-sm text-slate-600 line-clamp-3 leading-relaxed break-words">${escapeHtml(job.description)}</p>
                         </div>
 
                         <div class="pt-3 border-t border-slate-100 space-y-2.5">
-                            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400">
+                            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-400 flex-wrap">
                                 <span>Posted: ${escapeHtml(job.postedAt || 'Recently')}${job.lastDate ? ` • Valid till ${escapeHtml(job.lastDate)}` : ''}</span>
                                 ${ownerActions}
                             </div>
@@ -1217,7 +1213,6 @@
                 }
             });
 
-            // If a middle ad was set for e.g. after 10 jobs but total jobs is less than 10, show at end of list
             Object.entries(middleAdsByCount).forEach(([countStr, adsArr]) => {
                 const n = parseInt(countStr, 10);
                 if (!insertedCounts.has(n)) {
@@ -1569,7 +1564,6 @@
             showToast('Excel (CSV) downloaded', 'success');
         };
 
-        // Sponsor Banner Ads Functions
         window.toggleMiddleAfterJobsInput = function() {
             const placement = document.getElementById('adPlacement').value;
             const box = document.getElementById('middleAfterJobsBox');
@@ -1716,7 +1710,7 @@
                 topSection.innerHTML = '';
             } else {
                 topSection.classList.remove('hidden');
-                topSection.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${topAds.map(buildSponsorCardHtml).join('')}</div>`;
+                topSection.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 min-w-0">${topAds.map(buildSponsorCardHtml).join('')}</div>`;
             }
 
             if (lastAds.length === 0) {
@@ -1724,7 +1718,7 @@
                 lastSection.innerHTML = '';
             } else {
                 lastSection.classList.remove('hidden');
-                lastSection.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${lastAds.map(buildSponsorCardHtml).join('')}</div>`;
+                lastSection.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 min-w-0">${lastAds.map(buildSponsorCardHtml).join('')}</div>`;
             }
         }
 
@@ -1753,7 +1747,6 @@
             }).join('');
         }
 
-        // Start App
         initCloudSync();
     </script>
 </body>

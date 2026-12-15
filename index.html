@@ -164,12 +164,12 @@
             </div>
         </div>
 
-        <!-- Owner Control Toolbar (Visible only when logged in as Owner) -->
+        <!-- Owner Control Toolbar (Visible only when logged in as Owner via Firebase Auth) -->
         <div id="ownerToolbar" class="hidden bg-slate-900 text-white border-t border-slate-800">
             <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center justify-between gap-2 flex-wrap text-xs sm:text-sm">
                 <div class="flex items-center gap-2 font-semibold text-emerald-300">
                     <i class="fa-solid fa-lock-open"></i>
-                    <span>Owner Control Panel Active (Only You Can Edit / Delete / Export)</span>
+                    <span id="ownerEmailDisplay">Owner Control Panel Active</span>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button type="button" onclick="openSponsorModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold transition cursor-pointer">
@@ -183,10 +183,6 @@
                     <button type="button" onclick="exportJobsToExcel()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition cursor-pointer">
                         <i class="fa-solid fa-file-excel"></i>
                         <span>Download Excel (CSV)</span>
-                    </button>
-                    <button type="button" onclick="openChangePasswordModal()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition cursor-pointer">
-                        <i class="fa-solid fa-key"></i>
-                        <span>Change Password</span>
                     </button>
                     <button type="button" onclick="logoutOwner()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold transition cursor-pointer">
                         <i class="fa-solid fa-right-from-bracket"></i>
@@ -212,13 +208,11 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                <!-- Keyword Search -->
                 <div class="sm:col-span-2 lg:col-span-1 relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                     <input type="text" id="searchInput" oninput="renderJobs()" placeholder="Job role, company or Ref ID..." class="w-full pl-10 pr-3 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
                 </div>
 
-                <!-- Location / Area Filter -->
                 <div class="relative">
                     <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-blue-600 text-sm"></i>
                     <select id="locationFilter" onchange="renderJobs()" class="w-full pl-9 pr-8 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -259,7 +253,6 @@
                     </select>
                 </div>
 
-                <!-- Category Filter -->
                 <div class="relative">
                     <i class="fa-solid fa-briefcase absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                     <select id="categoryFilter" onchange="renderJobs()" class="w-full pl-9 pr-8 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -276,7 +269,6 @@
                     </select>
                 </div>
 
-                <!-- Shift / Work Type Filter -->
                 <div class="relative">
                     <i class="fa-solid fa-clock absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
                     <select id="shiftFilter" onchange="renderJobs()" class="w-full pl-9 pr-8 py-2.5 text-sm border border-slate-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
@@ -303,7 +295,7 @@
         <!-- Direct Photo + Matter Ads -->
         <section id="directPhotoAdsSection" class="space-y-3 min-w-0"></section>
 
-        <!-- TOP Sponsored Banner Ads Container (Auto-hides after Expiry Date) -->
+        <!-- TOP Sponsored Banner Ads Container -->
         <section id="topSponsorBannersSection" class="hidden space-y-3 min-w-0"></section>
 
         <!-- Results Header & Tabs -->
@@ -319,7 +311,7 @@
             <p id="resultsCount" class="text-xs sm:text-sm font-medium text-slate-600"></p>
         </div>
 
-        <!-- Job Listings Grid + Dynamic Middle Ads rendered inside renderJobs() -->
+        <!-- Job Listings Grid -->
         <section id="jobsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 min-w-0"></section>
 
         <!-- LAST (Bottom) Sponsored Banner Ads Container -->
@@ -553,43 +545,26 @@
         </div>
     </div>
 
-    <!-- Owner Login Modal -->
+    <!-- Owner Login Modal (Firebase Email + Password) -->
     <div id="loginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900">Site Owner Login</h3>
+                <h3 class="text-base font-bold text-slate-900">Site Owner Login (Firebase)</h3>
                 <button type="button" onclick="closeLoginModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
-            <form onsubmit="handleOwnerLogin(event)" class="p-5 space-y-4">
+            <form onsubmit="handleOwnerLogin(event)" autocomplete="off" class="p-5 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Enter Owner Password</label>
-                    <input type="password" id="ownerPasswordInput" required autocomplete="off" placeholder="Enter password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Admin Email</label>
+                    <input type="email" id="ownerEmailInput" required autocomplete="off" placeholder="amarsivapersonal@gmail.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm cursor-pointer">
-                    Unlock Owner Mode
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Change Owner Password Modal -->
-    <div id="changePasswordModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl border border-slate-200 shadow-xl w-full max-w-sm overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-                <h3 class="text-base font-bold text-slate-900">Change Owner Password</h3>
-                <button type="button" onclick="closeChangePasswordModal()" class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-            <form onsubmit="handleChangePassword(event)" class="p-5 space-y-4">
                 <div>
-                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">New Password</label>
-                    <input type="password" id="newOwnerPasswordInput" required minlength="6" placeholder="Enter new password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Password</label>
+                    <input type="password" id="ownerPasswordInput" required autocomplete="new-password" placeholder="Enter password" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500">
                 </div>
-                <button type="submit" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm cursor-pointer">
-                    Save New Password
+                <button type="submit" id="ownerLoginSubmitBtn" class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm cursor-pointer">
+                    Login
                 </button>
             </form>
         </div>
@@ -621,7 +596,6 @@
                         </div>
                     </div>
 
-                    <!-- Ad Placement Selector (Scrolling / Top / Middle / Last) -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Ad Placement (ఎక్కడ రావాలి?) *</label>
@@ -691,14 +665,14 @@
         <span id="toastMessage">Action completed</span>
     </div>
 
-    <!-- Firebase Live Cloud Sync + Application Logic -->
+    <!-- Firebase Auth + Firestore Sync + Application Logic -->
     <script type="module">
         import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
-        import { getAuth, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
+        import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js';
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
 
         const FIREBASE_CONFIG = {
-            apiKey: "AIzaSyDCQxpIPHcbfW62YAZfrYuwwsxeccB4frg",
+            apiKey: "AIzaSyCiR3EQZ2MJ0yMiGZHWhQFcf7m3Vh5LC4c",
             authDomain: "arudhrasynergyhubcareers.firebaseapp.com",
             projectId: "arudhrasynergyhubcareers",
             storageBucket: "arudhrasynergyhubcareers.firebasestorage.app",
@@ -781,7 +755,6 @@
         ];
 
         const OWNER_EMAIL = 'amarsivapersonal@gmail.com';
-        const DEFAULT_OWNER_PASS = 'Amarsiva1@';
         const BLOCKED_WORDS = ['bc', 'mc', 'bhenchod', 'madarchod', 'chutiya', 'loda', 'lund', 'fuck', 'shit', 'bitch', 'asshole', 'porn', 'sex', 'escort', 'call girl'];
 
         let jobs = [...INITIAL_JOBS];
@@ -791,11 +764,11 @@
         let activeTab = 'all';
         let isAdminMode = false;
         let isMaintenanceMode = false;
-        let ownerPassword = DEFAULT_OWNER_PASS;
 
         let db = null;
         let auth = null;
         let currentUser = null;
+        let cloudSubscribed = false;
         const appId = 'arudhra-jobs-live';
 
         function inferRegion(area) {
@@ -963,14 +936,18 @@
             const adminBadge = document.getElementById('adminBadge');
             const maintBadge = document.getElementById('maintBadge');
             const ownerToolbar = document.getElementById('ownerToolbar');
+            const ownerEmailDisplay = document.getElementById('ownerEmailDisplay');
             const headerLoginLabel = document.getElementById('headerLoginLabel');
             const maintenanceBtnText = document.getElementById('maintenanceBtnText');
             const publicMainContainer = document.getElementById('publicMainContainer');
             const maintenanceScreen = document.getElementById('maintenanceScreen');
 
-            if (isAdminMode) {
+            if (isAdminMode && currentUser && !currentUser.isAnonymous) {
                 adminBadge.classList.remove('hidden');
                 ownerToolbar.classList.remove('hidden');
+                if (ownerEmailDisplay) {
+                    ownerEmailDisplay.textContent = `Owner Active (${currentUser.email || OWNER_EMAIL})`;
+                }
                 headerLoginLabel.textContent = 'Owner Active';
             } else {
                 adminBadge.classList.add('hidden');
@@ -1003,12 +980,24 @@
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                await signInAnonymously(auth);
-
-                onAuthStateChanged(auth, (user) => {
+                onAuthStateChanged(auth, async (user) => {
                     currentUser = user;
+                    isAdminMode = Boolean(user && !user.isAnonymous);
+                    updateSessionUI();
+                    renderJobs();
+                    renderSponsorBanners();
+
                     if (user) {
-                        subscribeToCloudData();
+                        if (!cloudSubscribed) {
+                            cloudSubscribed = true;
+                            subscribeToCloudData();
+                        }
+                    } else {
+                        try {
+                            await signInAnonymously(auth);
+                        } catch (anonErr) {
+                            console.error('Anonymous sign-in error:', anonErr);
+                        }
                     }
                 });
             } catch (err) {
@@ -1065,9 +1054,6 @@
                     const data = docSnap.data();
                     if (typeof data.maintenanceMode === 'boolean') {
                         isMaintenanceMode = data.maintenanceMode;
-                    }
-                    if (data.ownerPassword) {
-                        ownerPassword = data.ownerPassword;
                     }
                     updateSessionUI();
                 }
@@ -1463,64 +1449,55 @@
                 document.getElementById('ownerToolbar').scrollIntoView({ behavior: 'smooth' });
                 return;
             }
+            document.getElementById('ownerEmailInput').value = '';
             document.getElementById('ownerPasswordInput').value = '';
             document.getElementById('loginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('ownerEmailInput').focus(), 50);
         };
 
         window.closeLoginModal = function() {
             document.getElementById('loginModal').classList.add('hidden');
         };
 
-        window.handleOwnerLogin = function(event) {
+        window.handleOwnerLogin = async function(event) {
             event.preventDefault();
-            const entered = document.getElementById('ownerPasswordInput').value;
-            if (entered === ownerPassword) {
-                isAdminMode = true;
+            if (!auth) {
+                showToast('Firebase Auth not ready yet.', 'info');
+                return;
+            }
+            const email = document.getElementById('ownerEmailInput').value.trim();
+            const password = document.getElementById('ownerPasswordInput').value;
+            const btn = document.getElementById('ownerLoginSubmitBtn');
+            if (!email || !password) return;
+
+            btn.disabled = true;
+            btn.textContent = 'Logging in...';
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
                 closeLoginModal();
-                updateSessionUI();
-                renderJobs();
-                renderSponsorBanners();
-                showToast('Owner Mode Unlocked', 'success');
-            } else {
-                showToast('Incorrect Owner Password', 'info');
+                showToast('Firebase Owner Login Successful', 'success');
+            } catch (err) {
+                showToast('Login Failed: ' + (err.message || 'Check Email & Password'), 'info');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Login';
             }
         };
 
-        window.logoutOwner = function() {
+        window.logoutOwner = async function() {
+            if (auth) {
+                try {
+                    await signOut(auth);
+                    await signInAnonymously(auth);
+                } catch (err) {
+                    console.error('Logout error:', err);
+                }
+            }
             isAdminMode = false;
             updateSessionUI();
             renderJobs();
             renderSponsorBanners();
             showToast('Logged out of Owner Mode', 'info');
-        };
-
-        window.openChangePasswordModal = function() {
-            if (!isAdminMode) return;
-            document.getElementById('newOwnerPasswordInput').value = '';
-            document.getElementById('changePasswordModal').classList.remove('hidden');
-        };
-
-        window.closeChangePasswordModal = function() {
-            document.getElementById('changePasswordModal').classList.add('hidden');
-        };
-
-        window.handleChangePassword = async function(event) {
-            event.preventDefault();
-            if (!isAdminMode) return;
-            const nextPass = document.getElementById('newOwnerPasswordInput').value;
-            ownerPassword = nextPass;
-            closeChangePasswordModal();
-            if (db && currentUser) {
-                try {
-                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'arudhra_settings', 'config'), {
-                        ownerPassword,
-                        maintenanceMode: isMaintenanceMode
-                    }, { merge: true });
-                } catch (err) {
-                    console.error('Password save error:', err);
-                }
-            }
-            showToast('Owner Password updated', 'success');
         };
 
         window.toggleMaintenanceMode = async function() {

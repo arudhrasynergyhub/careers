@@ -45,7 +45,7 @@
 
     <!-- Top Safety Banner -->
     <div class="bg-amber-100/90 border-b border-amber-300/80 text-amber-950 text-xs sm:text-sm py-2 px-4">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-medium min-w-0">
                 <i class="fa-solid fa-shield-halved text-amber-700 shrink-0"></i>
                 <span class="break-words">
@@ -60,8 +60,8 @@
 
     <!-- Scrolling Ad Ticker -->
     <div class="ad-ticker-wrap">
-        <a href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF." target="_blank" rel="noopener noreferrer" class="ad-ticker-track items-center gap-6 text-xs sm:text-sm font-bold tracking-wide hover:text-amber-300 transition">
-            <span class="inline-flex items-center gap-2">
+        <a id="scrollingTickerLink" href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF." target="_blank" rel="noopener noreferrer" class="ad-ticker-track items-center gap-6 text-xs sm:text-sm font-bold tracking-wide hover:text-amber-300 transition">
+            <span id="scrollingTickerText" class="inline-flex items-center gap-2">
                 <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
                 <span>మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి — WhatsApp కోసం ఇక్కడ క్లిక్ చేయండి</span>
                 <span class="px-2 py-0.5 rounded-full bg-amber-400 text-stone-950 text-[11px] font-extrabold">WhatsApp Now</span>
@@ -69,56 +69,58 @@
         </a>
     </div>
 
-    <!-- Header with Small Right-Aligned Admin Login -->
+    <!-- Header with Admin Login pinned at extreme right -->
     <header class="bg-gradient-to-r from-stone-900 via-slate-900 to-amber-950 text-white border-b-4 border-amber-500 sticky top-0 z-30 shadow-md">
-        <div class="max-w-5xl mx-auto px-4 py-3 sm:py-4 relative flex flex-col items-center text-center gap-3">
-            <!-- Small Right-Aligned Admin Login Button -->
-            <div class="w-full flex justify-end">
-                <button type="button" onclick="openLoginModal()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-amber-500/50 bg-stone-800/90 hover:bg-stone-700 text-amber-200 text-[11px] sm:text-xs font-bold transition cursor-pointer">
-                    <i class="fa-solid fa-user-shield text-amber-400"></i>
-                    <span id="headerLoginLabel">Admin Login</span>
-                </button>
-            </div>
+        <div class="w-full px-3 sm:px-6 py-3 sm:py-4">
+            <div class="flex items-start justify-between gap-2">
+                <div class="hidden sm:block w-28"></div>
 
-            <!-- Centered Brand -->
-            <div class="flex flex-col items-center cursor-pointer -mt-2" onclick="resetAllFilters()">
-                <div class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-stone-950 shadow-md">
-                    <span class="text-2xl sm:text-4xl font-black tracking-tighter leading-none">ARUDHRA</span>
-                </div>
-                <div class="mt-2">
-                    <div class="flex items-center justify-center gap-2 flex-wrap">
-                        <span class="text-xl sm:text-3xl font-extrabold text-amber-300 tracking-tight leading-none">ARUDHRA JOBS</span>
-                        <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Local Portal</span>
-                        <span id="adminBadge" class="hidden text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-600 text-white">Owner Mode</span>
+                <!-- Centered Brand & Action Buttons -->
+                <div class="flex-1 flex flex-col items-center text-center gap-3">
+                    <div class="flex flex-col items-center cursor-pointer" onclick="resetAllFilters()">
+                        <div class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-stone-950 shadow-md">
+                            <span class="text-2xl sm:text-4xl font-black tracking-tighter leading-none">ARUDHRA</span>
+                        </div>
+                        <div class="mt-2">
+                            <div class="flex items-center justify-center gap-2 flex-wrap">
+                                <span class="text-xl sm:text-3xl font-extrabold text-amber-300 tracking-tight leading-none">ARUDHRA JOBS</span>
+                                <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Local Portal</span>
+                                <span id="adminBadge" class="hidden text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-600 text-white">Admin Mode</span>
+                            </div>
+                            <p class="text-xs sm:text-base font-bold text-amber-100 mt-1 leading-snug">
+                                కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు
+                            </p>
+                        </div>
                     </div>
-                    <p class="text-xs sm:text-base font-bold text-amber-100 mt-1 leading-snug">
-                        కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు
-                    </p>
+
+                    <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
+                        <button type="button" onclick="switchTab('all')" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-stone-800/90 hover:bg-stone-700 text-amber-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            All Jobs
+                        </button>
+                        <button type="button" onclick="switchTab('saved')" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-600 bg-stone-800/90 hover:bg-stone-700 text-stone-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                            <i class="fa-regular fa-bookmark text-amber-400"></i>
+                            <span>Saved</span>
+                            <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-stone-950">0</span>
+                        </button>
+                        <button type="button" onclick="openPostModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
+                            <i class="fa-solid fa-plus"></i>
+                            <span>Post a Job</span>
+                            <span class="hidden md:inline font-normal text-emerald-100">(Free)</span>
+                        </button>
+                    </div>
                 </div>
-            </div>
 
-            <!-- Main Action Buttons (Single Admin Login, Saved, Post a Job) -->
-            <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
-                <button type="button" onclick="switchTab('saved')" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-600 bg-stone-800/90 hover:bg-stone-700 text-stone-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                    <i class="fa-regular fa-bookmark text-amber-400"></i>
-                    <span>Saved</span>
-                    <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-400 text-stone-950">0</span>
-                </button>
-                <button type="button" onclick="openPostModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
-                    <i class="fa-solid fa-plus"></i>
-                    <span>Post a Job</span>
-                    <span class="hidden md:inline font-normal text-emerald-100">(Free)</span>
-                </button>
-            </div>
-        </div>
-
-        <!-- Owner Toolbar when logged in -->
-        <div id="ownerToolbar" class="hidden bg-stone-950 text-white border-t border-stone-800">
-            <div class="max-w-5xl mx-auto px-4 py-2 flex items-center justify-between gap-2 flex-wrap text-xs sm:text-sm">
-                <span id="ownerEmailDisplay" class="font-semibold text-emerald-300">Owner Control Active</span>
-                <button type="button" onclick="logoutOwner()" class="px-3 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold cursor-pointer">
-                    Logout
-                </button>
+                <!-- Extreme Right Corner Small Admin Login / Logout -->
+                <div class="shrink-0 flex justify-end">
+                    <button type="button" id="adminLoginBtn" onclick="openLoginModal()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-500/60 bg-stone-800 hover:bg-stone-700 text-amber-200 text-[11px] font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-user-shield text-amber-400"></i>
+                        <span>Admin Login</span>
+                    </button>
+                    <button type="button" id="adminLogoutBtn" onclick="logoutOwner()" class="hidden inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold transition cursor-pointer">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>Logout</span>
+                    </button>
+                </div>
             </div>
         </div>
     </header>
@@ -126,7 +128,69 @@
     <!-- Main Content -->
     <main id="publicMainContainer" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 min-w-0">
 
-        <!-- Filter & Other Location Box -->
+        <!-- Full Admin Control Panel (Visible only after Admin Login) -->
+        <section id="adminDashboardPanel" class="hidden bg-white rounded-2xl border-2 border-amber-500 shadow-lg p-4 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between gap-3 flex-wrap border-b border-stone-200 pb-3">
+                <div>
+                    <h2 class="text-lg font-extrabold text-stone-900">Admin Control Panel</h2>
+                    <p id="ownerEmailDisplay" class="text-xs font-semibold text-emerald-700">Admin Active</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" id="maintenanceToggleBtn" onclick="toggleMaintenanceMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs font-extrabold cursor-pointer">
+                        Maintenance Mode: OFF
+                    </button>
+                    <button type="button" onclick="exportJobsToExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
+                        Export CSV
+                    </button>
+                </div>
+            </div>
+
+            <!-- Update Scrolling Ad Text -->
+            <div class="bg-amber-50/70 border border-amber-300 rounded-xl p-4 space-y-2.5">
+                <label class="block text-xs font-extrabold text-amber-950">Scrolling Banner Text Update</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="adminTickerInput" placeholder="స్క్రోలింగ్ బ్యానర్ మేటర్ రాయండి..." class="flex-1 px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
+                    <button type="button" onclick="saveTickerText()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
+                        Save Banner
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add / Edit Job Form inside Admin -->
+            <div class="space-y-3">
+                <h3 class="text-sm font-extrabold text-stone-800" id="adminJobFormTitle">Add New Job (Ref: amar-0001+)</h3>
+                <input type="hidden" id="editingJobId">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <input type="text" id="adminJobRole" placeholder="Job Role / Title *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <input type="text" id="adminJobCompany" placeholder="Company / Shop Name *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <select id="adminJobLocation" onchange="handleAdminJobLocChange()" class="px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
+                        <option value="Kota Ramachandrapuram Town">Kota Ramachandrapuram Town (కోట రామచంద్రపురం టౌన్)</option>
+                        <option value="Draksharamam">Draksharamam (ద్రాక్షారామం)</option>
+                        <option value="Kotipalli">Kotipalli (కోటిపల్లి)</option>
+                        <option value="Rajamahendravaram Town">Rajamahendravaram Town (రాజమహేంద్రవరం టౌన్)</option>
+                        <option value="Danavaipeta">Danavaipeta (దానవాయిపేట)</option>
+                        <option value="Morampudi">Morampudi (మోరంపూడి)</option>
+                        <option value="Kakinada Town">Kakinada Town (కాకినాడ టౌన్)</option>
+                        <option value="Bhanugudi">Bhanugudi (భానుగుడి)</option>
+                        <option value="OTHER">Other Location (ఇతర ప్రాంతం రాయండి)</option>
+                    </select>
+                    <input type="text" id="adminJobOtherLoc" placeholder="Other Location Name *" class="hidden px-3 py-2 text-sm border border-amber-400 bg-amber-50/40 rounded-xl">
+                    <input type="text" id="adminJobSalary" placeholder="Monthly Salary *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <input type="tel" id="adminJobPhone" placeholder="Contact Phone (10 Digits) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                </div>
+                <textarea id="adminJobDesc" rows="2" placeholder="Job Details & Timings *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
+                <div class="flex gap-2 flex-wrap">
+                    <button type="button" onclick="saveAdminJob()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                        Save Job
+                    </button>
+                    <button type="button" onclick="clearAdminJobForm()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs sm:text-sm font-semibold cursor-pointer">
+                        Clear
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Location Filter Box -->
         <section class="bg-[#fffdf9] rounded-2xl border border-[#e6dcc8] shadow-sm p-4 sm:p-6 min-w-0">
             <div class="mb-4">
                 <h1 class="text-xl sm:text-2xl font-extrabold text-stone-900">Find direct your local job</h1>
@@ -161,7 +225,7 @@
             </div>
         </section>
 
-        <!-- Jobs List (Only user-created / saved jobs) -->
+        <!-- Jobs List (Only created jobs) -->
         <section>
             <div class="flex items-center justify-between mb-3">
                 <h2 class="text-lg font-extrabold text-stone-900" id="jobsHeading">Posted Jobs</h2>
@@ -178,6 +242,14 @@
         </section>
     </main>
 
+    <!-- Maintenance Screen -->
+    <div id="maintenanceScreen" class="hidden flex-1 max-w-xl w-full mx-auto my-12 px-4">
+        <div class="bg-white border-2 border-amber-400 rounded-2xl p-8 text-center shadow-lg space-y-3">
+            <h2 class="text-xl font-extrabold text-amber-900">సైట్ తాత్కాలికంగా నిర్వహణలో ఉంది</h2>
+            <p class="text-sm text-stone-600">ARUDHRA JOBS పోర్టల్ నిర్వహణలో ఉంది. త్వరలోనే తిరిగి అందుబాటులోకి వస్తుంది.</p>
+        </div>
+    </div>
+
     <!-- Footer: Only Copyright -->
     <footer class="bg-stone-950 text-stone-200 border-t-4 border-amber-500 py-5 px-4 text-center">
         <p class="text-xs sm:text-sm font-bold text-amber-300">
@@ -185,7 +257,7 @@
         </p>
     </footer>
 
-    <!-- Large Admin Login Modal (Shows 4 Digit User ID prompt, signs in with Email & Password) -->
+    <!-- Large Admin Login Modal -->
     <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/65 items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
@@ -217,7 +289,7 @@
         </div>
     </div>
 
-    <!-- Post a Job Modal (With Other Location Option) -->
+    <!-- Post a Job Modal -->
     <div id="postJobModal" class="fixed inset-0 z-50 hidden bg-black/65 items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
@@ -282,20 +354,31 @@
     <script>
         const STORAGE_KEY = "arudhra_created_jobs_v1";
         const SAVED_KEY = "arudhra_saved_jobs_v1";
+        const TICKER_KEY = "arudhra_jobs_ticker_v1";
+        const MAINT_KEY = "arudhra_jobs_maint_v1";
+
         let createdJobs = [];
         let savedIds = [];
         let currentTab = "all";
         let isOwner = false;
+        let isMaintenance = false;
 
         function loadStorage() {
             try {
                 createdJobs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
                 savedIds = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+                isMaintenance = localStorage.getItem(MAINT_KEY) === "true";
+                const savedTicker = localStorage.getItem(TICKER_KEY);
+                if (savedTicker) {
+                    document.getElementById("scrollingTickerText").lastElementChild.previousElementSibling.textContent = savedTicker;
+                    document.getElementById("adminTickerInput").value = savedTicker;
+                }
             } catch (e) {
                 createdJobs = [];
                 savedIds = [];
             }
             updateSavedBadge();
+            applyMaintenance();
         }
 
         function saveStorage() {
@@ -307,6 +390,38 @@
         function updateSavedBadge() {
             const el = document.getElementById("savedCountBadge");
             if (el) el.textContent = String(savedIds.length);
+        }
+
+        function applyMaintenance() {
+            const mainEl = document.getElementById("publicMainContainer");
+            const maintEl = document.getElementById("maintenanceScreen");
+            const btnText = document.getElementById("maintenanceToggleBtn");
+            if (btnText) {
+                btnText.textContent = isMaintenance ? "Maintenance Mode: ON" : "Maintenance Mode: OFF";
+            }
+            if (isMaintenance && !isOwner) {
+                mainEl.classList.add("hidden");
+                maintEl.classList.remove("hidden");
+            } else {
+                mainEl.classList.remove("hidden");
+                maintEl.classList.add("hidden");
+            }
+        }
+
+        function toggleMaintenanceMode() {
+            if (!isOwner) return;
+            isMaintenance = !isMaintenance;
+            localStorage.setItem(MAINT_KEY, String(isMaintenance));
+            applyMaintenance();
+        }
+
+        function saveTickerText() {
+            if (!isOwner) return;
+            const txt = document.getElementById("adminTickerInput").value.trim();
+            if (!txt) return alert("బ్యానర్ టెక్స్ట్ రాయండి.");
+            localStorage.setItem(TICKER_KEY, txt);
+            document.getElementById("scrollingTickerText").lastElementChild.previousElementSibling.textContent = txt;
+            alert("బ్యానర్ మేటర్ అప్‌డేట్ అయింది.");
         }
 
         function switchTab(tab) {
@@ -353,6 +468,18 @@
             }
         }
 
+        function handleAdminJobLocChange() {
+            const val = document.getElementById("adminJobLocation").value;
+            const inp = document.getElementById("adminJobOtherLoc");
+            if (val === "OTHER") {
+                inp.classList.remove("hidden");
+                setTimeout(() => inp.focus(), 50);
+            } else {
+                inp.classList.add("hidden");
+                inp.value = "";
+            }
+        }
+
         function openLoginModal() {
             document.getElementById("ownerEmailInput").value = "";
             document.getElementById("ownerPasswordInput").value = "";
@@ -377,17 +504,28 @@
             }
             isOwner = true;
             closeLoginModal();
-            document.getElementById("ownerToolbar").classList.remove("hidden");
+            document.getElementById("adminDashboardPanel").classList.remove("hidden");
             document.getElementById("adminBadge").classList.remove("hidden");
-            document.getElementById("ownerEmailDisplay").textContent = "Logged in: " + emailOrId;
+            document.getElementById("adminLoginBtn").classList.add("hidden");
+            document.getElementById("adminLogoutBtn").classList.remove("hidden");
+            document.getElementById("ownerEmailDisplay").textContent = "Admin Logged In: " + emailOrId;
+            applyMaintenance();
             renderJobs();
         }
 
         function logoutOwner() {
             isOwner = false;
-            document.getElementById("ownerToolbar").classList.add("hidden");
+            document.getElementById("adminDashboardPanel").classList.add("hidden");
             document.getElementById("adminBadge").classList.add("hidden");
+            document.getElementById("adminLoginBtn").classList.remove("hidden");
+            document.getElementById("adminLogoutBtn").classList.add("hidden");
+            applyMaintenance();
             renderJobs();
+        }
+
+        function nextRefNumber() {
+            const num = createdJobs.length + 1;
+            return "amar-" + String(num).padStart(4, "0");
         }
 
         function openPostModal() {
@@ -418,19 +556,17 @@
                 return;
             }
 
-            const numStr = String(createdJobs.length + 1).padStart(4, "0");
-            const newJob = {
+            createdJobs.unshift({
                 id: "job_" + Date.now(),
-                refNo: "amar-" + numStr,
+                refNo: nextRefNumber(),
                 role,
                 company,
                 location,
                 salary,
                 phone,
                 desc
-            };
+            });
 
-            createdJobs.unshift(newJob);
             saveStorage();
             closePostModal();
 
@@ -446,6 +582,89 @@
             renderJobs();
         }
 
+        function saveAdminJob() {
+            if (!isOwner) return;
+            const editId = document.getElementById("editingJobId").value;
+            const role = document.getElementById("adminJobRole").value.trim();
+            const company = document.getElementById("adminJobCompany").value.trim();
+            const locChoice = document.getElementById("adminJobLocation").value;
+            const otherLoc = document.getElementById("adminJobOtherLoc").value.trim();
+            const location = locChoice === "OTHER" ? otherLoc : locChoice;
+            const salary = document.getElementById("adminJobSalary").value.trim();
+            const phone = document.getElementById("adminJobPhone").value.trim();
+            const desc = document.getElementById("adminJobDesc").value.trim();
+
+            if (!role || !company || !location || !salary || !phone || !desc) {
+                alert("దయచేసి జాబ్ వివరాలన్నీ నింపండి.");
+                return;
+            }
+
+            if (editId) {
+                createdJobs = createdJobs.map(j => j.id === editId ? { ...j, role, company, location, salary, phone, desc } : j);
+            } else {
+                createdJobs.unshift({
+                    id: "job_" + Date.now(),
+                    refNo: nextRefNumber(),
+                    role,
+                    company,
+                    location,
+                    salary,
+                    phone,
+                    desc
+                });
+            }
+
+            saveStorage();
+            clearAdminJobForm();
+            renderJobs();
+        }
+
+        function editJob(id) {
+            if (!isOwner) return;
+            const job = createdJobs.find(j => j.id === id);
+            if (!job) return;
+            document.getElementById("editingJobId").value = job.id;
+            document.getElementById("adminJobRole").value = job.role;
+            document.getElementById("adminJobCompany").value = job.company;
+            const sel = document.getElementById("adminJobLocation");
+            const optExists = Array.from(sel.options).some(o => o.value === job.location);
+            if (optExists) {
+                sel.value = job.location;
+                handleAdminJobLocChange();
+            } else {
+                sel.value = "OTHER";
+                handleAdminJobLocChange();
+                document.getElementById("adminJobOtherLoc").value = job.location;
+            }
+            document.getElementById("adminJobSalary").value = job.salary;
+            document.getElementById("adminJobPhone").value = job.phone;
+            document.getElementById("adminJobDesc").value = job.desc;
+            document.getElementById("adminJobFormTitle").textContent = "Edit Job (" + job.refNo + ")";
+            document.getElementById("adminDashboardPanel").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function clearAdminJobForm() {
+            document.getElementById("editingJobId").value = "";
+            document.getElementById("adminJobRole").value = "";
+            document.getElementById("adminJobCompany").value = "";
+            document.getElementById("adminJobLocation").value = "Kota Ramachandrapuram Town";
+            document.getElementById("adminJobOtherLoc").value = "";
+            document.getElementById("adminJobOtherLoc").classList.add("hidden");
+            document.getElementById("adminJobSalary").value = "";
+            document.getElementById("adminJobPhone").value = "";
+            document.getElementById("adminJobDesc").value = "";
+            document.getElementById("adminJobFormTitle").textContent = "Add New Job (" + nextRefNumber() + ")";
+        }
+
+        function deleteJob(id) {
+            if (!isOwner) return;
+            if (!confirm("ఈ ఉద్యోగ ప్రకటన తొలగించాలా?")) return;
+            createdJobs = createdJobs.filter(j => j.id !== id);
+            savedIds = savedIds.filter(x => x !== id);
+            saveStorage();
+            renderJobs();
+        }
+
         function toggleSaveJob(id) {
             if (savedIds.includes(id)) {
                 savedIds = savedIds.filter(x => x !== id);
@@ -456,13 +675,20 @@
             renderJobs();
         }
 
-        function deleteJob(id) {
+        function exportJobsToExcel() {
             if (!isOwner) return;
-            if (!confirm("ఈ ఉద్యోగ ప్రకటన తొలగించాలా?")) return;
-            createdJobs = createdJobs.filter(j => j.id !== id);
-            savedIds = savedIds.filter(x => x !== id);
-            saveStorage();
-            renderJobs();
+            const rows = [["Ref No", "Role", "Company", "Location", "Salary", "Phone", "Details"]];
+            createdJobs.forEach(j => {
+                rows.push([j.refNo, j.role, j.company, j.location, j.salary, j.phone, j.desc]);
+            });
+            const csv = rows.map(r => r.map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "arudhra_jobs.csv";
+            a.click();
+            URL.revokeObjectURL(url);
         }
 
         function renderJobs() {
@@ -498,7 +724,7 @@
             if (list.length === 0) {
                 grid.innerHTML = `
                     <div class="col-span-full bg-[#fffdf9] border border-[#e6dcc8] rounded-2xl p-8 text-center text-stone-600 text-sm">
-                        మీరు క్రియేట్ చేసిన జాబ్స్ ఇక్కడ కనిపిస్తాయి. కొత్త జాబ్ పోస్ట్ చేయడానికి <strong>+ Post a Job</strong> క్లిక్ చేయండి.
+                        మీరు క్రియేట్ చేసిన జాబ్స్ ఇక్కడ కనిపిస్తాయి. కొత్త జాబ్ పోస్ట్ చేయడానికి <strong>+ Post a Job</strong> లేదా <strong>Admin Login</strong> ఉపయోగించండి.
                     </div>
                 `;
                 return;
@@ -528,11 +754,14 @@
                         </div>
                         <p class="text-sm text-stone-600 mt-3">${job.desc}</p>
                     </div>
-                    <div class="flex items-center gap-2 pt-2 border-t border-stone-100">
+                    <div class="flex items-center gap-2 pt-2 border-t border-stone-100 flex-wrap">
                         <a href="https://wa.me/${waNumber}?text=${msg}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold text-center">
                             <i class="fa-brands fa-whatsapp mr-1"></i>Apply via WhatsApp
                         </a>
                         ${isOwner ? `
+                            <button type="button" onclick="editJob('${job.id}')" class="py-2.5 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-white text-xs font-bold cursor-pointer">
+                                Edit
+                            </button>
                             <button type="button" onclick="deleteJob('${job.id}')" class="py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer">
                                 Delete
                             </button>

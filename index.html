@@ -39,13 +39,45 @@
             0% { transform: translateX(100vw); }
             100% { transform: translateX(-100%); }
         }
+        .banner-ad-card {
+            background: linear-gradient(120deg, #1e293b, #78350f);
+            color: #ffffff;
+            border-left: 6px solid #fbbf24;
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+        @media (min-width: 640px) {
+            .banner-ad-card {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+        .banner-ad-img {
+            width: 100%;
+            height: 170px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 2px solid #fbbf24;
+            flex-shrink: 0;
+        }
+        @media (min-width: 640px) {
+            .banner-ad-img {
+                width: 190px;
+                height: 115px;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col text-stone-900">
 
     <!-- Top Safety Banner -->
     <div class="bg-amber-100/90 border-b border-amber-300/80 text-amber-950 text-xs sm:text-sm py-2 px-4">
-        <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-medium min-w-0">
                 <i class="fa-solid fa-shield-halved text-amber-700 shrink-0"></i>
                 <span class="break-words">
@@ -69,7 +101,7 @@
         </a>
     </div>
 
-    <!-- Header with Admin Login pinned at extreme right -->
+    <!-- Header -->
     <header class="bg-gradient-to-r from-stone-900 via-slate-900 to-amber-950 text-white border-b-4 border-amber-500 sticky top-0 z-30 shadow-md">
         <div class="w-full px-3 sm:px-6 py-3 sm:py-4">
             <div class="flex items-start justify-between gap-2">
@@ -128,12 +160,12 @@
     <!-- Main Content -->
     <main id="publicMainContainer" class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 space-y-6 min-w-0">
 
-        <!-- Full Admin Control Panel (Visible only after Admin Login) -->
-        <section id="adminDashboardPanel" class="hidden bg-white rounded-2xl border-2 border-amber-500 shadow-lg p-4 sm:p-6 space-y-5">
+        <!-- Admin Control Panel -->
+        <section id="adminDashboardPanel" class="hidden bg-white rounded-2xl border-2 border-amber-500 shadow-lg p-4 sm:p-6 space-y-6">
             <div class="flex items-center justify-between gap-3 flex-wrap border-b border-stone-200 pb-3">
                 <div>
                     <h2 class="text-lg font-extrabold text-stone-900">Admin Control Panel</h2>
-                    <p id="ownerEmailDisplay" class="text-xs font-semibold text-emerald-700">Admin Active</p>
+                    <p class="text-xs font-bold text-emerald-700">Admin Logged In: arudhra</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button type="button" id="maintenanceToggleBtn" onclick="toggleMaintenanceMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs font-extrabold cursor-pointer">
@@ -145,15 +177,50 @@
                 </div>
             </div>
 
-            <!-- Update Scrolling Ad Text -->
-            <div class="bg-amber-50/70 border border-amber-300 rounded-xl p-4 space-y-2.5">
-                <label class="block text-xs font-extrabold text-amber-950">Scrolling Banner Text Update</label>
-                <div class="flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="adminTickerInput" placeholder="స్క్రోలింగ్ బ్యానర్ మేటర్ రాయండి..." class="flex-1 px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
-                    <button type="button" onclick="saveTickerText()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold cursor-pointer">
-                        Save Banner
-                    </button>
+            <!-- Ads Manager: Scrolling Ad OR Image + Matter Banner Ad -->
+            <div class="bg-stone-50 border border-stone-300 rounded-xl p-4 space-y-4">
+                <h3 class="text-sm font-extrabold text-stone-900">Ads Manager (Scrolling Ad & Image + Matter Banner Ad)</h3>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Ad Type</label>
+                        <select id="adTypeChoice" onchange="handleAdTypeChange()" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
+                            <option value="scrolling">Scrolling Ad (స్క్రోలింగ్ యాడ్)</option>
+                            <option value="banner">Banner Ad (Image + Matter)</option>
+                        </select>
+                    </div>
+
+                    <div id="bannerPosWrap" class="hidden">
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Position (స్థానం)</label>
+                        <select id="bannerPosSelect" onchange="handleBannerPosChange()" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
+                            <option value="top">top</option>
+                            <option value="bottom">bottom</option>
+                            <option value="number">number</option>
+                        </select>
+                    </div>
+
+                    <div id="bannerNumWrap" class="hidden">
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Job Number (నెంబర్)</label>
+                        <input type="number" id="bannerNumInput" min="1" placeholder="ఉదా: 2, 4" class="w-full px-3 py-2 text-sm border border-amber-400 rounded-xl bg-white">
+                    </div>
+
+                    <div class="sm:col-span-2 lg:col-span-2">
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Ad Matter / Heading *</label>
+                        <input type="text" id="adMatterInput" placeholder="ప్రకటన మేటర్ లేదా హెడ్డింగ్ రాయండి..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
+                    </div>
                 </div>
+
+                <div id="bannerImageUploadWrap" class="hidden bg-amber-50/70 border border-dashed border-amber-400 rounded-xl p-3 space-y-2">
+                    <label class="block text-xs font-bold text-amber-950">Banner Photo (ఫోటో ఎంచుకోండి - Optional)</label>
+                    <input type="file" id="adPhotoInput" accept="image/*" onchange="handleAdPhotoUpload(event)" class="w-full text-xs bg-white p-2 rounded-lg border border-stone-300">
+                    <img id="adPhotoPreview" src="" alt="Preview" class="hidden w-36 h-24 object-cover rounded-lg border border-amber-500">
+                </div>
+
+                <button type="button" onclick="saveAdItem()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
+                    Save Ad
+                </button>
+
+                <div id="savedAdsList" class="space-y-2 pt-2"></div>
             </div>
 
             <!-- Add / Edit Job Form inside Admin -->
@@ -176,7 +243,7 @@
                     </select>
                     <input type="text" id="adminJobOtherLoc" placeholder="Other Location Name *" class="hidden px-3 py-2 text-sm border border-amber-400 bg-amber-50/40 rounded-xl">
                     <input type="text" id="adminJobSalary" placeholder="Monthly Salary *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
-                    <input type="tel" id="adminJobPhone" placeholder="Contact Phone (10 Digits) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <input type="tel" id="adminJobPhone" maxlength="10" placeholder="10 Digit Phone (e.g. 9493331677) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
                 </div>
                 <textarea id="adminJobDesc" rows="2" placeholder="Job Details & Timings *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
                 <div class="flex gap-2 flex-wrap">
@@ -189,6 +256,9 @@
                 </div>
             </div>
         </section>
+
+        <!-- Top Banner Ads -->
+        <div id="topBannerAds" class="space-y-3"></div>
 
         <!-- Search & Location Filter Box -->
         <section class="bg-[#fffdf9] rounded-2xl border border-[#e6dcc8] shadow-sm p-4 sm:p-6 min-w-0">
@@ -225,7 +295,7 @@
             </div>
         </section>
 
-        <!-- Jobs List (Only created jobs) -->
+        <!-- Jobs List -->
         <section>
             <div class="flex items-center justify-between mb-3">
                 <h2 class="text-lg font-extrabold text-stone-900" id="jobsHeading">Posted Jobs</h2>
@@ -234,11 +304,17 @@
             <div id="jobsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </section>
 
+        <!-- Bottom Banner Ads -->
+        <div id="bottomBannerAds" class="space-y-3"></div>
+
         <!-- Safety Section -->
         <section id="safety-section" class="bg-[#fffdf9] rounded-2xl border border-[#e6dcc8] p-5 text-sm text-stone-700 space-y-2">
             <h3 class="font-extrabold text-stone-900 text-base">ఉద్యోగార్థులకు ముఖ్య గమనిక</h3>
             <p>• ఇంటర్వ్యూ లేదా జాయినింగ్ కోసం ఎవరికీ డబ్బులు చెల్లించవద్దు.</p>
             <p>• తప్పుడు లేదా అనుమానాస్పద ప్రకటన కనిపిస్తే Ref నంబర్‌తో WhatsApp ద్వారా తెలియజేయండి.</p>
+            <p>• ఇంటర్వ్యూకు వెళ్లే ముందు షాపు లేదా ఆఫీస్ చిరునామా స్పష్టంగా నిర్ధారించుకోండి.</p>
+            <p>• జీతం, పని వేళలు, సెలవులు మరియు ఇతర నిబంధనల గురించి ముందుగానే స్పష్టంగా అడిగి తెలుసుకోండి.</p>
+            <p>• తొలి దశ ఇంటర్వ్యూలో ఒరిజినల్ సర్టిఫికెట్లు లేదా వ్యక్తిగత డాక్యుమెంట్ల అసలు కాపీలు ఎవరికీ ఇవ్వవద్దు.</p>
         </section>
     </main>
 
@@ -250,10 +326,10 @@
         </div>
     </div>
 
-    <!-- Footer: Only Copyright -->
+    <!-- Footer: Only arudhrajob Copyright -->
     <footer class="bg-stone-950 text-stone-200 border-t-4 border-amber-500 py-5 px-4 text-center">
         <p class="text-xs sm:text-sm font-bold text-amber-300">
-            All rights reserved © arudhrasynergyhub 2026
+            All rights reserved © arudhrajob 2026
         </p>
     </footer>
 
@@ -332,7 +408,7 @@
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-stone-700 mb-1">Contact Phone (10 Digits) *</label>
-                        <input type="tel" id="jobPhoneInput" required placeholder="9493331677" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                        <input type="tel" id="jobPhoneInput" required maxlength="10" placeholder="9493331677" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
                     </div>
                 </div>
                 <div>
@@ -352,38 +428,58 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "arudhra_created_jobs_v1";
-        const SAVED_KEY = "arudhra_saved_jobs_v1";
-        const TICKER_KEY = "arudhra_jobs_ticker_v1";
-        const MAINT_KEY = "arudhra_jobs_maint_v1";
+        const STORAGE_KEY = "arudhra_created_jobs_v3";
+        const SAVED_KEY = "arudhra_saved_jobs_v3";
+        const ADS_KEY = "arudhra_jobs_ads_v3";
+        const MAINT_KEY = "arudhra_jobs_maint_v3";
 
         let createdJobs = [];
         let savedIds = [];
+        let adsList = [];
         let currentTab = "all";
         let isOwner = false;
         let isMaintenance = false;
+        let uploadedAdPhotoData = "";
+
+        // Validate strictly 10-digit valid mobile number (blocks 0000000000, 9999999999, repeated, sequential, or non-6/7/8/9 start)
+        function validateStrict10DigitPhone(rawInput) {
+            const digits = String(rawInput || "").replace(/\D/g, "");
+            if (digits.length !== 10) {
+                return { ok: false, error: "ఫోన్ నంబర్ తప్పనిసరిగా 10 అంకెలు ఉండాలి." };
+            }
+            if (!/^[6-9]\d{9}$/.test(digits)) {
+                return { ok: false, error: "దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ (6, 7, 8 లేదా 9 తో మొదలయ్యేది) ఎంటర్ చేయండి." };
+            }
+            if (/^(\d)\1{9}$/.test(digits)) {
+                return { ok: false, error: "0000000000 లేదా 9999999999 వంటి ఒకే అంకె రిపీట్ అయ్యే నంబర్లు అనుమతించబడవు." };
+            }
+            if (digits === "1234567890" || digits === "0123456789" || digits === "9876543210") {
+                return { ok: false, error: "వరుస నంబర్లు (1234567890 / 9876543210) అనుమతించబడవు." };
+            }
+            return { ok: true, phone: digits };
+        }
 
         function loadStorage() {
             try {
                 createdJobs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
                 savedIds = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
+                adsList = JSON.parse(localStorage.getItem(ADS_KEY) || "[]");
                 isMaintenance = localStorage.getItem(MAINT_KEY) === "true";
-                const savedTicker = localStorage.getItem(TICKER_KEY);
-                if (savedTicker) {
-                    document.getElementById("scrollingTickerText").lastElementChild.previousElementSibling.textContent = savedTicker;
-                    document.getElementById("adminTickerInput").value = savedTicker;
-                }
             } catch (e) {
                 createdJobs = [];
                 savedIds = [];
+                adsList = [];
             }
             updateSavedBadge();
             applyMaintenance();
+            renderScrollingAds();
+            renderSavedAdsList();
         }
 
         function saveStorage() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(createdJobs));
             localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
+            localStorage.setItem(ADS_KEY, JSON.stringify(adsList));
             updateSavedBadge();
         }
 
@@ -415,13 +511,148 @@
             applyMaintenance();
         }
 
-        function saveTickerText() {
+        function handleAdTypeChange() {
+            const type = document.getElementById("adTypeChoice").value;
+            const posWrap = document.getElementById("bannerPosWrap");
+            const imgWrap = document.getElementById("bannerImageUploadWrap");
+            if (type === "banner") {
+                posWrap.classList.remove("hidden");
+                imgWrap.classList.remove("hidden");
+                handleBannerPosChange();
+            } else {
+                posWrap.classList.add("hidden");
+                imgWrap.classList.add("hidden");
+                document.getElementById("bannerNumWrap").classList.add("hidden");
+            }
+        }
+
+        function handleBannerPosChange() {
+            const pos = document.getElementById("bannerPosSelect").value;
+            const numWrap = document.getElementById("bannerNumWrap");
+            if (pos === "number") {
+                numWrap.classList.remove("hidden");
+                setTimeout(() => document.getElementById("bannerNumInput").focus(), 50);
+            } else {
+                numWrap.classList.add("hidden");
+            }
+        }
+
+        function handleAdPhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxW = 640;
+                    const scale = img.width > maxW ? (maxW / img.width) : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                    uploadedAdPhotoData = canvas.toDataURL("image/jpeg", 0.72);
+                    const prev = document.getElementById("adPhotoPreview");
+                    prev.src = uploadedAdPhotoData;
+                    prev.classList.remove("hidden");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function saveAdItem() {
             if (!isOwner) return;
-            const txt = document.getElementById("adminTickerInput").value.trim();
-            if (!txt) return alert("బ్యానర్ టెక్స్ట్ రాయండి.");
-            localStorage.setItem(TICKER_KEY, txt);
-            document.getElementById("scrollingTickerText").lastElementChild.previousElementSibling.textContent = txt;
-            alert("బ్యానర్ మేటర్ అప్‌డేట్ అయింది.");
+            const type = document.getElementById("adTypeChoice").value;
+            const matter = document.getElementById("adMatterInput").value.trim();
+            if (!matter) return alert("ప్రకటన మేటర్ లేదా హెడ్డింగ్ రాయండి.");
+
+            let position = "scrolling";
+            if (type === "banner") {
+                const posChoice = document.getElementById("bannerPosSelect").value;
+                if (posChoice === "number") {
+                    const num = parseInt(document.getElementById("bannerNumInput").value, 10);
+                    if (isNaN(num) || num < 1) return alert("దయచేసి సరైన నెంబర్ ఎంటర్ చేయండి.");
+                    position = String(num);
+                } else {
+                    position = posChoice;
+                }
+            }
+
+            adsList.push({
+                id: "ad_" + Date.now(),
+                type,
+                position,
+                matter,
+                photo: type === "banner" ? uploadedAdPhotoData : ""
+            });
+
+            saveStorage();
+            document.getElementById("adMatterInput").value = "";
+            document.getElementById("bannerNumInput").value = "";
+            document.getElementById("adPhotoInput").value = "";
+            uploadedAdPhotoData = "";
+            document.getElementById("adPhotoPreview").classList.add("hidden");
+
+            renderScrollingAds();
+            renderSavedAdsList();
+            renderJobs();
+            alert("యాడ్ సేవ్ అయింది!");
+        }
+
+        function deleteAdItem(id) {
+            if (!isOwner) return;
+            adsList = adsList.filter(a => a.id !== id);
+            saveStorage();
+            renderScrollingAds();
+            renderSavedAdsList();
+            renderJobs();
+        }
+
+        function renderScrollingAds() {
+            const scrollingAds = adsList.filter(a => a.type === "scrolling");
+            const textEl = document.getElementById("scrollingTickerText").lastElementChild.previousElementSibling;
+            if (scrollingAds.length > 0) {
+                textEl.textContent = scrollingAds.map(a => a.matter).join("   •   ");
+            } else {
+                textEl.textContent = "మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి — WhatsApp కోసం ఇక్కడ క్లిక్ చేయండి";
+            }
+        }
+
+        function renderSavedAdsList() {
+            const box = document.getElementById("savedAdsList");
+            if (!box) return;
+            box.innerHTML = "";
+            adsList.forEach(a => {
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-3 py-2 text-xs";
+                row.innerHTML = `
+                    <span><strong>[${a.type === "scrolling" ? "Scrolling" : "Banner / " + a.position}]</strong> ${a.matter} ${a.photo ? "📷" : ""}</span>
+                    <button type="button" onclick="deleteAdItem('${a.id}')" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold cursor-pointer">Delete</button>
+                `;
+                box.appendChild(row);
+            });
+        }
+
+        function createBannerAdCard(ad) {
+            const div = document.createElement("div");
+            div.className = "banner-ad-card";
+            const imgHtml = ad.photo ? `<img src="${ad.photo}" alt="${ad.matter}" class="banner-ad-img">` : "";
+            const waMsg = encodeURIComponent("నమస్కారం, ప్రకటన వివరాలు కావాలి: " + ad.matter);
+            div.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 min-w-0">
+                    ${imgHtml}
+                    <div class="min-w-0">
+                        <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 mb-1.5">Sponsored Ad</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-amber-200 break-words">${ad.matter}</h3>
+                    </div>
+                </div>
+                <a href="https://wa.me/919493331677?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-stone-950 text-xs sm:text-sm font-extrabold">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>WhatsApp</span>
+                </a>
+            `;
+            return div;
         }
 
         function switchTab(tab) {
@@ -508,7 +739,7 @@
             document.getElementById("adminBadge").classList.remove("hidden");
             document.getElementById("adminLoginBtn").classList.add("hidden");
             document.getElementById("adminLogoutBtn").classList.remove("hidden");
-            document.getElementById("ownerEmailDisplay").textContent = "Admin Logged In: " + emailOrId;
+            handleAdTypeChange();
             applyMaintenance();
             renderJobs();
         }
@@ -524,8 +755,7 @@
         }
 
         function nextRefNumber() {
-            const num = createdJobs.length + 1;
-            return "amar-" + String(num).padStart(4, "0");
+            return "amar-" + String(createdJobs.length + 1).padStart(4, "0");
         }
 
         function openPostModal() {
@@ -548,11 +778,15 @@
             const otherLoc = document.getElementById("postOtherLocationInput").value.trim();
             const location = locChoice === "OTHER" ? otherLoc : locChoice;
             const salary = document.getElementById("jobSalaryInput").value.trim();
-            const phone = document.getElementById("jobPhoneInput").value.trim();
+            const phoneCheck = validateStrict10DigitPhone(document.getElementById("jobPhoneInput").value);
             const desc = document.getElementById("jobDescInput").value.trim();
 
-            if (!role || !company || !location || !salary || !phone || !desc) {
+            if (!role || !company || !location || !salary || !desc) {
                 alert("దయచేసి అన్ని వివరాలు నింపండి.");
+                return;
+            }
+            if (!phoneCheck.ok) {
+                alert(phoneCheck.error);
                 return;
             }
 
@@ -563,7 +797,7 @@
                 company,
                 location,
                 salary,
-                phone,
+                phone: phoneCheck.phone,
                 desc
             });
 
@@ -580,6 +814,7 @@
             document.getElementById("jobDescInput").value = "";
 
             renderJobs();
+            alert("జాబ్ పోస్ట్ అయింది!");
         }
 
         function saveAdminJob() {
@@ -591,16 +826,20 @@
             const otherLoc = document.getElementById("adminJobOtherLoc").value.trim();
             const location = locChoice === "OTHER" ? otherLoc : locChoice;
             const salary = document.getElementById("adminJobSalary").value.trim();
-            const phone = document.getElementById("adminJobPhone").value.trim();
+            const phoneCheck = validateStrict10DigitPhone(document.getElementById("adminJobPhone").value);
             const desc = document.getElementById("adminJobDesc").value.trim();
 
-            if (!role || !company || !location || !salary || !phone || !desc) {
+            if (!role || !company || !location || !salary || !desc) {
                 alert("దయచేసి జాబ్ వివరాలన్నీ నింపండి.");
+                return;
+            }
+            if (!phoneCheck.ok) {
+                alert(phoneCheck.error);
                 return;
             }
 
             if (editId) {
-                createdJobs = createdJobs.map(j => j.id === editId ? { ...j, role, company, location, salary, phone, desc } : j);
+                createdJobs = createdJobs.map(j => j.id === editId ? { ...j, role, company, location, salary, phone: phoneCheck.phone, desc } : j);
             } else {
                 createdJobs.unshift({
                     id: "job_" + Date.now(),
@@ -609,7 +848,7 @@
                     company,
                     location,
                     salary,
-                    phone,
+                    phone: phoneCheck.phone,
                     desc
                 });
             }
@@ -692,8 +931,22 @@
         }
 
         function renderJobs() {
+            const topAdsEl = document.getElementById("topBannerAds");
+            const bottomAdsEl = document.getElementById("bottomBannerAds");
             const grid = document.getElementById("jobsGrid");
             const countEl = document.getElementById("jobCountText");
+
+            if (topAdsEl) topAdsEl.innerHTML = "";
+            if (bottomAdsEl) bottomAdsEl.innerHTML = "";
+            if (grid) grid.innerHTML = "";
+
+            const bannerAds = adsList.filter(a => a.type === "banner");
+            bannerAds.filter(a => a.position === "top").forEach(a => topAdsEl.appendChild(createBannerAdCard(a)));
+            bannerAds.filter(a => a.position === "bottom").forEach(a => bottomAdsEl.appendChild(createBannerAdCard(a)));
+            const numberedBanners = bannerAds
+                .map(a => ({ ...a, afterNum: parseInt(a.position, 10) }))
+                .filter(a => !isNaN(a.afterNum) && a.afterNum > 0);
+
             const q = (document.getElementById("searchInput").value || "").toLowerCase().trim();
             const locChoice = document.getElementById("locationFilter").value;
             const otherLocQuery = (document.getElementById("filterOtherLocationInput").value || "").toLowerCase().trim();
@@ -719,7 +972,6 @@
             }
 
             countEl.textContent = list.length + (list.length === 1 ? " job" : " jobs");
-            grid.innerHTML = "";
 
             if (list.length === 0) {
                 grid.innerHTML = `
@@ -730,11 +982,12 @@
                 return;
             }
 
-            list.forEach(job => {
+            list.forEach((job, idx) => {
                 const isSaved = savedIds.includes(job.id);
                 const cleanPhone = String(job.phone || "9493331677").replace(/\D/g, "");
                 const waNumber = cleanPhone.length === 10 ? "91" + cleanPhone : "919493331677";
                 const msg = encodeURIComponent("నమస్కారం, " + job.role + " (" + job.company + ", Ref: " + job.refNo + ") ఉద్యోగం కోసం వివరాలు కావాలి.");
+                const reportMsg = encodeURIComponent("నమస్కారం, ఈ జాబ్ పోస్ట్ గురించి కంప్లైంట్ చేస్తున్నాను: Ref " + job.refNo + " - " + job.role + " (" + job.company + ")");
 
                 const card = document.createElement("div");
                 card.className = "bg-[#fffdf9] border border-[#e6dcc8] rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-4";
@@ -742,9 +995,14 @@
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-2">
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900">Ref: ${job.refNo}</span>
-                            <button type="button" onclick="toggleSaveJob('${job.id}')" class="text-stone-500 hover:text-amber-600 text-sm cursor-pointer">
-                                <i class="${isSaved ? "fa-solid text-amber-500" : "fa-regular"} fa-bookmark"></i>
-                            </button>
+                            <div class="flex items-center gap-2">
+                                <a href="https://wa.me/919493331677?text=${reportMsg}" target="_blank" rel="noopener noreferrer" title="Report" class="text-[11px] text-stone-400 hover:text-rose-600 font-semibold">
+                                    Report
+                                </a>
+                                <button type="button" onclick="toggleSaveJob('${job.id}')" class="text-stone-500 hover:text-amber-600 text-sm cursor-pointer">
+                                    <i class="${isSaved ? "fa-solid text-amber-500" : "fa-regular"} fa-bookmark"></i>
+                                </button>
+                            </div>
                         </div>
                         <h3 class="text-lg font-extrabold text-stone-900">${job.role}</h3>
                         <p class="text-sm font-bold text-stone-700 mt-0.5">${job.company}</p>
@@ -769,6 +1027,16 @@
                     </div>
                 `;
                 grid.appendChild(card);
+
+                const itemNumber = idx + 1;
+                numberedBanners
+                    .filter(b => b.afterNum === itemNumber)
+                    .forEach(b => {
+                        const wrapper = document.createElement("div");
+                        wrapper.className = "col-span-full";
+                        wrapper.appendChild(createBannerAdCard(b));
+                        grid.appendChild(wrapper);
+                    });
             });
         }
 

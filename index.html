@@ -84,7 +84,7 @@
                     <strong>భద్రతా సూచన:</strong> ఏ ఉద్యోగానికైనా రిజిస్ట్రేషన్ లేదా ఇంటర్వ్యూ పేరుతో ఎవరికీ డబ్బులు చెల్లించవద్దు.
                 </span>
             </div>
-            <button type="button" onclick="document.getElementById('safety-section').scrollIntoView({ behavior: 'smooth' })" class="underline font-semibold text-amber-900 hover:text-stone-950 shrink-0">
+            <button type="button" onclick="document.getElementById('safety-section').scrollIntoView({ behavior: 'smooth' })" class="underline font-semibold text-amber-900 hover:text-stone-950 shrink-0 cursor-pointer">
                 మరిన్ని సూచనలు
             </button>
         </div>
@@ -93,7 +93,7 @@
     <!-- Scrolling Ad Ticker (Direct WhatsApp on click) -->
     <div class="ad-ticker-wrap">
         <a id="scrollingTickerLink" href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF." target="_blank" rel="noopener noreferrer" class="ad-ticker-track items-center text-xs sm:text-sm font-bold tracking-wide hover:text-amber-300 transition">
-            <span id="scrollingTickerText">మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి (WhatsApp: 9493331677)</span>
+            <span id="scrollingTickerText">మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి • WhatsApp: 9493331677</span>
         </a>
     </div>
 
@@ -164,6 +164,9 @@
                     <p id="adminLoggedEmailText" class="text-xs font-bold text-emerald-700">Admin Logged In</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" onclick="cleanupExpiredJobs(true)" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs font-bold cursor-pointer">
+                        Remove Expired
+                    </button>
                     <button type="button" id="maintenanceToggleBtn" onclick="toggleMaintenanceMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs font-extrabold cursor-pointer">
                         Maintenance Mode: OFF
                     </button>
@@ -238,10 +241,16 @@
                         <option value="OTHER">Other Location (ఇతర ప్రాంతం రాయండి)</option>
                     </select>
                     <input type="text" id="adminJobOtherLoc" placeholder="Other Location Name *" class="hidden px-3 py-2 text-sm border border-amber-400 bg-amber-50/40 rounded-xl">
-                    <input type="text" id="adminJobSalary" placeholder="Monthly Salary *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <input type="number" id="adminJobSalary" min="1" step="1" placeholder="Monthly Salary Numbers Only (e.g. 15000) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
                     <input type="tel" id="adminJobPhone" maxlength="10" placeholder="10 Digit Phone (e.g. 9493331677) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <select id="adminJobExpiryDays" class="px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
+                        <option value="15">Auto Delete: 15 Days</option>
+                        <option value="30" selected>Auto Delete: 30 Days</option>
+                        <option value="60">Auto Delete: 60 Days</option>
+                        <option value="0">Never Auto Delete</option>
+                    </select>
                 </div>
-                <textarea id="adminJobDesc" rows="2" placeholder="Job Details & Timings *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
+                <textarea id="adminJobDesc" rows="3" placeholder="Job Details, Timings & Lines..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
                 <div class="flex gap-2 flex-wrap">
                     <button type="button" onclick="saveAdminJob()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
                         Save Job
@@ -303,14 +312,15 @@
         <!-- Bottom Banner Ads -->
         <div id="bottomBannerAds" class="space-y-3"></div>
 
-        <!-- Safety Section -->
+        <!-- Safety & Guidelines Section -->
         <section id="safety-section" class="bg-[#fffdf9] rounded-2xl border border-[#e6dcc8] p-5 text-sm text-stone-700 space-y-2">
             <h3 class="font-extrabold text-stone-900 text-base">ఉద్యోగార్థులకు ముఖ్య గమనిక</h3>
             <p>• ఇంటర్వ్యూ లేదా జాయినింగ్ కోసం ఎవరికీ డబ్బులు చెల్లించవద్దు.</p>
-            <p>• తప్పుడు లేదా అనుమానాస్పద ప్రకటన కనిపిస్తే Ref నంబర్‌తో WhatsApp ద్వారా తెలియజేయండి.</p>
+            <p>• తప్పుడు లేదా అనుమానాస్పద ప్రకటన కనిపిస్తే Ref నంబర్‌తో WhatsApp (9493331677) ద్వారా తెలియజేయండి.</p>
             <p>• ఇంటర్వ్యూకు వెళ్లే ముందు షాపు లేదా ఆఫీస్ చిరునామా స్పష్టంగా నిర్ధారించుకోండి.</p>
             <p>• జీతం, పని వేళలు, సెలవులు మరియు ఇతర నిబంధనల గురించి ముందుగానే స్పష్టంగా అడిగి తెలుసుకోండి.</p>
             <p>• తొలి దశ ఇంటర్వ్యూలో ఒరిజినల్ సర్టిఫికెట్లు లేదా వ్యక్తిగత డాక్యుమెంట్ల అసలు కాపీలు ఎవరికీ ఇవ్వవద్దు.</p>
+            <p>• ప్రతి ఉద్యోగ ప్రకటన నిర్ణీత గడువు తర్వాత ఆటోమేటిక్‌గా తొలగిపోతుంది; తాజా పోస్ట్‌లనే పరిశీలించండి.</p>
         </section>
     </main>
 
@@ -329,7 +339,7 @@
         </p>
     </footer>
 
-    <!-- Admin Login Modal (Email + Password) -->
+    <!-- Admin Login Modal (Label shows ENTER 4 DIGIT USER ID only; login works ONLY with Email ID + Password) -->
     <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/65 items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
@@ -339,9 +349,9 @@
             <form onsubmit="event.preventDefault(); loginOwner();" autocomplete="on" class="space-y-4">
                 <div>
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">
-                        ADMIN EMAIL ID
+                        ENTER 4 DIGIT USER ID
                     </label>
-                    <input type="email" id="ownerEmailInput" required autocomplete="email" placeholder="admin@gmail.com" class="w-full px-3.5 py-2.5 text-sm border-2 border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <input type="email" id="ownerEmailInput" required autocomplete="username" placeholder="Enter 4 digit user ID" class="w-full px-3.5 py-2.5 text-sm border-2 border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">
@@ -371,7 +381,7 @@
             <form onsubmit="event.preventDefault(); createNewJob();" class="space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">Job Role / Title *</label>
-                    <input type="text" id="jobRoleInput" required placeholder="e.g., Billing Executive, Delivery Boy" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <input type="text" id="jobRoleInput" required placeholder="e.g., Billing Executive, Catering Supervisor" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -399,8 +409,8 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Monthly Salary *</label>
-                        <input type="text" id="jobSalaryInput" required placeholder="e.g., ₹12,000 - ₹15,000 / month" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Monthly Salary (Numbers Only) *</label>
+                        <input type="number" id="jobSalaryInput" required min="1" step="1" placeholder="e.g., 15000" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
                     </div>
                     <div>
                         <label class="block text-xs font-bold text-stone-700 mb-1">Contact Phone (10 Digits) *</label>
@@ -408,8 +418,17 @@
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Job Details & Timings *</label>
-                    <textarea id="jobDescInput" rows="3" required placeholder="Working hours, experience, qualification etc." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Auto Delete After (రోజులు)</label>
+                    <select id="jobExpiryDays" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
+                        <option value="15">15 రోజుల తర్వాత డిలీట్ అవుతుంది</option>
+                        <option value="30" selected>30 రోజుల తర్వాత డిలీట్ అవుతుంది</option>
+                        <option value="60">60 రోజుల తర్వాత డిలీట్ అవుతుంది</option>
+                        <option value="0">ఎప్పటికీ డిలీట్ అవ్వద్దు</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Job Details, Timings & Lines *</label>
+                    <textarea id="jobDescInput" rows="4" required placeholder="పని వేళలు, అనుభవం, అర్హతలు మరియు ఇతర వివరాలు వరుసగా రాయండి..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
                 </div>
                 <div class="flex gap-2 pt-2">
                     <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
@@ -431,23 +450,22 @@
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         // =========================================================================
-        // మీ FIREBASE CONFIG ఇక్కడ పేస్ట్ చేయండి (అందరికీ లైవ్‌గా కనిపించడానికి)
-        // ఖాళీగా ఉంచితే సైట్ localStorage లో పనిచేస్తుంది.
+        // FIREBASE CONFIG (అందరి ఫోన్లలో లైవ్‌గా కనిపించడానికి పూర్తి వివరాలు వేయండి)
         // =========================================================================
         const firebaseConfig = {
-            // apiKey: "AIza...",
-            // authDomain: "your-app.firebaseapp.com",
-            // projectId: "your-app-id",
-            // storageBucket: "your-app.appspot.com",
-            // messagingSenderId: "...",
-            // appId: "..."
+            apiKey: "AIzaSyD9Lps1D2DUlmlngcP6uW60zhgfpzMdCpQ",
+            // authDomain: "your-project.firebaseapp.com",
+            // projectId: "your-project-id",
+            // storageBucket: "your-project.appspot.com",
+            // messagingSenderId: "1234567890",
+            // appId: "1:1234567890:web:abcdef"
         };
 
         const WHATSAPP_NUMBER = "919493331677";
-        const STORAGE_KEY = "arudhra_created_jobs_v3";
-        const SAVED_KEY = "arudhra_saved_jobs_v3";
-        const ADS_KEY = "arudhra_jobs_ads_v3";
-        const MAINT_KEY = "arudhra_jobs_maint_v3";
+        const STORAGE_KEY = "arudhra_created_jobs_v4";
+        const SAVED_KEY = "arudhra_saved_jobs_v4";
+        const ADS_KEY = "arudhra_jobs_ads_v4";
+        const MAINT_KEY = "arudhra_jobs_maint_v4";
 
         let createdJobs = [];
         let savedIds = [];
@@ -504,6 +522,43 @@
                 }
             }
             return maxNum + 1;
+        }
+
+        function isJobExpired(job) {
+            const days = Number(job.expiryDays);
+            if (!days || days <= 0) return false;
+            const created = Number(job.createdAt) || 0;
+            if (!created) return false;
+            const expiryTime = created + days * 24 * 60 * 60 * 1000;
+            return Date.now() > expiryTime;
+        }
+
+        window.cleanupExpiredJobs = async function (showAlert = false) {
+            const beforeCount = createdJobs.length;
+            const expired = createdJobs.filter(isJobExpired);
+            if (expired.length === 0) {
+                if (showAlert) alert("గడువు ముగిసిన జాబ్స్ ఏవీ లేవు.");
+                return;
+            }
+            createdJobs = createdJobs.filter(j => !isJobExpired(j));
+            saveLocalCache();
+            renderJobs();
+            if (useFirebase && db && isOwner) {
+                for (const ex of expired) {
+                    try { await deleteDoc(doc(db, "arudhra_jobs", ex.id)); } catch (e) {}
+                }
+            }
+            if (showAlert) {
+                alert(`${beforeCount - createdJobs.length} గడువు ముగిసిన జాబ్స్ తొలగించబడ్డాయి.`);
+            }
+        };
+
+        function validateSalaryNumber(rawVal) {
+            const digits = String(rawVal || "").replace(/\D/g, "");
+            if (!digits || Number(digits) <= 0) {
+                return { ok: false, error: "జీతం (Salary) వద్ద సరైన నంబర్ మాత్రమే ఎంటర్ చేయండి (ఉదా: 15000)." };
+            }
+            return { ok: true, salaryNum: digits };
         }
 
         function validateStrict10DigitPhone(rawInput) {
@@ -615,13 +670,18 @@
             m.classList.remove("flex");
         };
 
-        // Admin Login with Email + Password
+        // Strict Email ID + Password Login (4-digit ID will NOT open)
         window.loginOwner = async function () {
             const email = (document.getElementById("ownerEmailInput")?.value || "").trim();
             const password = document.getElementById("ownerPasswordInput")?.value || "";
 
             if (!email || !password) {
                 alert("దయచేసి Email ID మరియు Password ఎంటర్ చేయండి.");
+                return;
+            }
+
+            if (!email.includes("@") || !email.includes(".")) {
+                alert("కేవలం 4-digit ID తో లాగిన్ అవ్వదు. మీ సరైన Email ID మరియు Password తో మాత్రమే లాగిన్ అవ్వగలరు.");
                 return;
             }
 
@@ -633,18 +693,11 @@
                     document.getElementById("ownerPasswordInput").value = "";
                     closeLoginModal();
                     updateAdminUI();
-                    alert("Admin Login విజయవంతమైంది!");
                 } catch (err) {
-                    alert("లాగిన్ విఫలమైంది: " + (err.message || "సరైన Email ID / Password ఎంటర్ చేయండి."));
+                    alert("లాగిన్ విఫలమైంది: " + (err.message || "సరైన Email ID మరియు Password ఎంటర్ చేయండి."));
                 }
             } else {
-                // Local fallback when Firebase config is not added yet
-                isOwner = true;
-                currentAdminEmail = email;
-                document.getElementById("ownerPasswordInput").value = "";
-                closeLoginModal();
-                updateAdminUI();
-                alert("Admin Login అయింది (Local Mode). అందరికీ కనిపించడానికి Firebase Config యాడ్ చేయండి.");
+                alert("Firebase Config పూర్తిగా సెట్ అయిన తర్వాత Email ID + Password ద్వారా లాగిన్ అవుతుంది.");
             }
         };
 
@@ -730,12 +783,17 @@
                     return;
                 }
             }
-            const salary = document.getElementById("jobSalaryInput").value.trim();
+            const salaryCheck = validateSalaryNumber(document.getElementById("jobSalaryInput").value);
+            if (!salaryCheck.ok) {
+                alert(salaryCheck.error);
+                return;
+            }
             const phoneCheck = validateStrict10DigitPhone(document.getElementById("jobPhoneInput").value);
             if (!phoneCheck.ok) {
                 alert(phoneCheck.error);
                 return;
             }
+            const expiryDays = parseInt(document.getElementById("jobExpiryDays").value, 10);
             const desc = document.getElementById("jobDescInput").value.trim();
 
             const nextNum = getNextRefNumber();
@@ -745,8 +803,9 @@
                 role,
                 company,
                 location: loc,
-                salary,
+                salary: salaryCheck.salaryNum,
                 phone: phoneCheck.phone,
+                expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
                 desc,
                 createdAt: Date.now()
             };
@@ -755,7 +814,8 @@
             document.getElementById("postJobModal").querySelector("form").reset();
             document.getElementById("postOtherLocationWrap").classList.add("hidden");
             closePostModal();
-            alert("జాబ్ పోస్ట్ అయింది! Ref ID: " + newJob.refId);
+            const expMsg = newJob.expiryDays > 0 ? ` (${newJob.expiryDays} రోజుల తర్వాత ఆటోమేటిక్‌గా తొలగిపోతుంది)` : "";
+            alert("జాబ్ పోస్ట్ అయింది! Ref ID: " + newJob.refId + expMsg);
         };
 
         // Admin Save / Edit Job
@@ -772,15 +832,20 @@
                     return;
                 }
             }
-            const salary = document.getElementById("adminJobSalary").value.trim();
+            const salaryCheck = validateSalaryNumber(document.getElementById("adminJobSalary").value);
+            if (!salaryCheck.ok) {
+                alert(salaryCheck.error);
+                return;
+            }
             const phoneCheck = validateStrict10DigitPhone(document.getElementById("adminJobPhone").value);
             if (!phoneCheck.ok) {
                 alert(phoneCheck.error);
                 return;
             }
+            const expiryDays = parseInt(document.getElementById("adminJobExpiryDays").value, 10);
             const desc = document.getElementById("adminJobDesc").value.trim();
 
-            if (!role || !company || !salary || !desc) {
+            if (!role || !company || !desc) {
                 alert("దయచేసి అన్ని * వివరాలు నింపండి.");
                 return;
             }
@@ -794,8 +859,9 @@
                     role,
                     company,
                     location: loc,
-                    salary,
+                    salary: salaryCheck.salaryNum,
                     phone: phoneCheck.phone,
+                    expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
                     desc
                 };
                 await persistJobRecord(updated);
@@ -807,8 +873,9 @@
                     role,
                     company,
                     location: loc,
-                    salary,
+                    salary: salaryCheck.salaryNum,
                     phone: phoneCheck.phone,
+                    expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
                     desc,
                     createdAt: Date.now()
                 };
@@ -839,8 +906,9 @@
                 document.getElementById("adminJobOtherLoc").value = job.location || "";
             }
 
-            document.getElementById("adminJobSalary").value = job.salary || "";
+            document.getElementById("adminJobSalary").value = String(job.salary || "").replace(/\D/g, "");
             document.getElementById("adminJobPhone").value = job.phone || "";
+            document.getElementById("adminJobExpiryDays").value = String(job.expiryDays ?? 30);
             document.getElementById("adminJobDesc").value = job.desc || "";
             document.getElementById("adminDashboardPanel").scrollIntoView({ behavior: "smooth" });
         };
@@ -866,6 +934,7 @@
             document.getElementById("adminJobOtherLoc").classList.add("hidden");
             document.getElementById("adminJobSalary").value = "";
             document.getElementById("adminJobPhone").value = "";
+            document.getElementById("adminJobExpiryDays").value = "30";
             document.getElementById("adminJobDesc").value = "";
         };
 
@@ -982,7 +1051,7 @@
                 const msg = encodeURIComponent("నమస్తే, ARUDHRA JOBS లో ప్రకటన గురించి సంప్రదిస్తున్నాను: " + combined);
                 tickerLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
             } else {
-                tickerTextEl.textContent = "మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి (WhatsApp: 9493331677)";
+                tickerTextEl.textContent = "మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి • WhatsApp: 9493331677";
                 tickerLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("నమస్తే, ARUDHRA JOBS సైట్‌లో మా యాడ్ పోస్ట్ చేయాలి.")}`;
             }
         }
@@ -1057,7 +1126,9 @@
             const locFilter = document.getElementById("locationFilter")?.value || "";
             const otherLocFilter = (document.getElementById("filterOtherLocationInput")?.value || "").trim().toLowerCase();
 
-            let list = [...createdJobs].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            let list = [...createdJobs]
+                .filter(j => !isJobExpired(j))
+                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
             if (currentTab === "saved") {
                 list = list.filter(j => savedIds.includes(j.id));
@@ -1098,6 +1169,7 @@
             list.forEach((job, idx) => {
                 const jobSerial = idx + 1;
                 const isSaved = savedIds.includes(job.id);
+                const cleanSalary = String(job.salary || "").replace(/\D/g, "");
                 const applyMsg = encodeURIComponent(
                     `నమస్తే, ARUDHRA JOBS లోని "${job.role}" (${job.company}) Ref: ${job.refId} ఉద్యోగం కోసం సంప్రదిస్తున్నాను.`
                 );
@@ -1132,7 +1204,7 @@
 
                             <div class="text-xs font-semibold text-stone-600 flex flex-wrap gap-x-4 gap-y-1 pt-1">
                                 <span><i class="fa-solid fa-location-dot text-amber-700 mr-1"></i>${escapeHtml(job.location)}</span>
-                                <span><i class="fa-solid fa-indian-rupee-sign text-emerald-700 mr-1"></i>${escapeHtml(job.salary)}</span>
+                                <span><i class="fa-solid fa-indian-rupee-sign text-emerald-700 mr-1"></i>${escapeHtml(cleanSalary)}</span>
                             </div>
 
                             <p class="text-xs sm:text-sm text-stone-700 whitespace-pre-line pt-1">${escapeHtml(job.desc)}</p>
@@ -1166,9 +1238,9 @@
                 alert("ఎగుమతి చేయడానికి జాబ్స్ లేవు.");
                 return;
             }
-            const headers = ["Ref ID", "Role", "Company", "Location", "Salary", "Phone", "Description"];
+            const headers = ["Ref ID", "Role", "Company", "Location", "Salary", "Phone", "Auto Delete Days", "Description"];
             const rows = createdJobs.map(j => [
-                j.refId || "", j.role || "", j.company || "", j.location || "", j.salary || "", j.phone || "", j.desc || ""
+                j.refId || "", j.role || "", j.company || "", j.location || "", j.salary || "", j.phone || "", j.expiryDays ?? 30, j.desc || ""
             ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
             const csv = [headers.join(","), ...rows].join("\n");
             const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
@@ -1182,6 +1254,7 @@
 
         // Init
         loadLocalCache();
+        cleanupExpiredJobs(false);
         updateSavedBadge();
         renderScrollingAds();
         renderJobs();
@@ -1202,7 +1275,7 @@
             onSnapshot(collection(db, "arudhra_jobs"), (snap) => {
                 const items = [];
                 snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-                createdJobs = items;
+                createdJobs = items.filter(j => !isJobExpired(j));
                 saveLocalCache();
                 renderJobs();
             });

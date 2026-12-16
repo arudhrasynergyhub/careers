@@ -461,15 +461,16 @@
         } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
         // =========================================================================
-        // FIREBASE CONFIG (అందరి ఫోన్లలో లైవ్‌గా కనిపించడానికి పూర్తి వివరాలు వేయండి)
+        // FIREBASE CONFIG (arudhrasynergyhubcareers / arudhra-jobs)
         // =========================================================================
         const firebaseConfig = {
-            apiKey: "AIzaSyD9Lps1D2DUlmlngcP6uW60zhgfpzMdCpQ",
-            // authDomain: "your-project.firebaseapp.com",
-            // projectId: "your-project-id",
-            // storageBucket: "your-project.appspot.com",
-            // messagingSenderId: "1234567890",
-            // appId: "1:1234567890:web:abcdef"
+            apiKey: "AIzaSyCiR3EQZ2MJ0yMiGZHWhQFcf7m3Vh5LC4c",
+            authDomain: "arudhrasynergyhubcareers.firebaseapp.com",
+            projectId: "arudhrasynergyhubcareers",
+            storageBucket: "arudhrasynergyhubcareers.firebasestorage.app",
+            messagingSenderId: "562328651148",
+            appId: "1:562328651148:web:ff8b9389b810eb621b02a9",
+            measurementId: "G-S5RVCGSRXX"
         };
 
         const WHATSAPP_NUMBER = "919493331677";
@@ -478,12 +479,12 @@
         const MAX_FAILED_ATTEMPTS = 5;
         const LOCK_DURATION_MS = 60 * 60 * 1000; // 1 hour (60 minutes)
 
-        const STORAGE_KEY = "arudhra_created_jobs_v6";
-        const SAVED_KEY = "arudhra_saved_jobs_v6";
-        const ADS_KEY = "arudhra_jobs_ads_v6";
-        const MAINT_KEY = "arudhra_jobs_maint_v6";
-        const FAILED_ATTEMPTS_KEY = "arudhra_login_failed_attempts_v6";
-        const LOCK_UNTIL_KEY = "arudhra_login_lock_until_v6";
+        const STORAGE_KEY = "arudhra_created_jobs_v8";
+        const SAVED_KEY = "arudhra_saved_jobs_v8";
+        const ADS_KEY = "arudhra_jobs_ads_v8";
+        const MAINT_KEY = "arudhra_jobs_maint_v8";
+        const FAILED_ATTEMPTS_KEY = "arudhra_login_failed_attempts_v8";
+        const LOCK_UNTIL_KEY = "arudhra_login_lock_until_v8";
 
         let createdJobs = [];
         let savedIds = [];
@@ -499,7 +500,7 @@
         let useFirebase = false;
 
         try {
-            if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId) {
+            if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId) {
                 const app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);

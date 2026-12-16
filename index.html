@@ -241,8 +241,12 @@
                         <option value="OTHER">Other Location (ఇతర ప్రాంతం రాయండి)</option>
                     </select>
                     <input type="text" id="adminJobOtherLoc" placeholder="Other Location Name *" class="hidden px-3 py-2 text-sm border border-amber-400 bg-amber-50/40 rounded-xl">
-                    <input type="number" id="adminJobSalary" min="1" step="1" placeholder="Monthly Salary Numbers Only (e.g. 15000) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
-                    <input type="tel" id="adminJobPhone" maxlength="10" placeholder="10 Digit Phone (e.g. 9493331677) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <div>
+                        <input type="text" id="adminJobSalary" inputmode="numeric" oninput="enforceNumericSalary(this)" placeholder="Min Salary 10000 (5+ digits) *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    </div>
+                    <div>
+                        <input type="text" id="adminJobPhone" inputmode="numeric" maxlength="10" oninput="enforce10DigitPhone(this)" placeholder="Enter mobile number" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    </div>
                     <select id="adminJobExpiryDays" class="px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
                         <option value="15">Auto Delete: 15 Days</option>
                         <option value="30" selected>Auto Delete: 30 Days</option>
@@ -250,7 +254,10 @@
                         <option value="0">Never Auto Delete</option>
                     </select>
                 </div>
-                <textarea id="adminJobDesc" rows="3" placeholder="Job Details, Timings & Lines..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
+                <div>
+                    <textarea id="adminJobDesc" rows="3" oninput="updateCharCounter('adminJobDesc', 'adminDescCounter')" placeholder="Job Details, Timings & Lines (Minimum 50 characters) *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
+                    <p id="adminDescCounter" class="text-[11px] font-semibold text-stone-500 mt-0.5">0 / 50 characters minimum</p>
+                </div>
                 <div class="flex gap-2 flex-wrap">
                     <button type="button" onclick="saveAdminJob()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
                         Save Job
@@ -409,12 +416,14 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Monthly Salary (Numbers Only) *</label>
-                        <input type="number" id="jobSalaryInput" required min="1" step="1" placeholder="e.g., 15000" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Monthly Salary (Min 10000 - Numbers Only) *</label>
+                        <input type="text" id="jobSalaryInput" required inputmode="numeric" oninput="enforceNumericSalary(this)" placeholder="e.g., 10000" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                        <p class="text-[11px] text-stone-500 mt-0.5">కనీసం 10000 (5 అంకెలు) ఉండాలి</p>
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Contact Phone (10 Digits) *</label>
-                        <input type="tel" id="jobPhoneInput" required maxlength="10" placeholder="9493331677" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Contact Phone (10 Digits Only) *</label>
+                        <input type="text" id="jobPhoneInput" required inputmode="numeric" maxlength="10" oninput="enforce10DigitPhone(this)" placeholder="Enter mobile number" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                        <p class="text-[11px] text-stone-500 mt-0.5">తప్పనిసరిగా 10 అంకెలు మాత్రమే</p>
                     </div>
                 </div>
                 <div>
@@ -427,8 +436,9 @@
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Job Details, Timings & Lines *</label>
-                    <textarea id="jobDescInput" rows="4" required placeholder="పని వేళలు, అనుభవం, అర్హతలు మరియు ఇతర వివరాలు వరుసగా రాయండి..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Job Details, Timings & Lines (Min 50 Characters) *</label>
+                    <textarea id="jobDescInput" rows="4" required oninput="updateCharCounter('jobDescInput', 'postDescCounter')" placeholder="పని వేళలు, అనుభవం, అర్హతలు మరియు పూర్తి వివరాలు కనీసం 50 అక్షరాలకు తక్కువ కాకుండా రాయండి..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
+                    <p id="postDescCounter" class="text-[11px] font-semibold text-stone-500 mt-0.5">0 / 50 characters minimum</p>
                 </div>
                 <div class="flex gap-2 pt-2">
                     <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
@@ -462,10 +472,12 @@
         };
 
         const WHATSAPP_NUMBER = "919493331677";
-        const STORAGE_KEY = "arudhra_created_jobs_v4";
-        const SAVED_KEY = "arudhra_saved_jobs_v4";
-        const ADS_KEY = "arudhra_jobs_ads_v4";
-        const MAINT_KEY = "arudhra_jobs_maint_v4";
+        const MIN_SALARY = 10000;
+        const MIN_DESC_CHARS = 50;
+        const STORAGE_KEY = "arudhra_created_jobs_v5";
+        const SAVED_KEY = "arudhra_saved_jobs_v5";
+        const ADS_KEY = "arudhra_jobs_ads_v5";
+        const MAINT_KEY = "arudhra_jobs_maint_v5";
 
         let createdJobs = [];
         let savedIds = [];
@@ -496,6 +508,36 @@
             console.warn("Firebase init skipped, using local storage:", err);
             useFirebase = false;
         }
+
+        // Live input sanitizers
+        window.enforceNumericSalary = function (el) {
+            if (!el) return;
+            const digitsOnly = String(el.value || "").replace(/\D/g, "");
+            if (el.value !== digitsOnly) {
+                el.value = digitsOnly;
+            }
+        };
+
+        window.enforce10DigitPhone = function (el) {
+            if (!el) return;
+            const digitsOnly = String(el.value || "").replace(/\D/g, "").slice(0, 10);
+            if (el.value !== digitsOnly) {
+                el.value = digitsOnly;
+            }
+        };
+
+        window.updateCharCounter = function (textareaId, counterId) {
+            const ta = document.getElementById(textareaId);
+            const counter = document.getElementById(counterId);
+            if (!ta || !counter) return;
+            const len = String(ta.value || "").trim().length;
+            counter.textContent = `${len} / ${MIN_DESC_CHARS} characters minimum`;
+            if (len >= MIN_DESC_CHARS) {
+                counter.className = "text-[11px] font-bold text-emerald-700 mt-0.5";
+            } else {
+                counter.className = "text-[11px] font-semibold text-stone-500 mt-0.5";
+            }
+        };
 
         function escapeHtml(str) {
             return String(str || "")
@@ -555,8 +597,11 @@
 
         function validateSalaryNumber(rawVal) {
             const digits = String(rawVal || "").replace(/\D/g, "");
-            if (!digits || Number(digits) <= 0) {
-                return { ok: false, error: "జీతం (Salary) వద్ద సరైన నంబర్ మాత్రమే ఎంటర్ చేయండి (ఉదా: 15000)." };
+            if (!digits || digits.length < 5 || Number(digits) < MIN_SALARY) {
+                return {
+                    ok: false,
+                    error: "జీతం (Salary) వద్ద అంకెలు మాత్రమే ఉండాలి మరియు కనీసం 10000 (5 అంకెలు) ఉండాలి. 100-1000 వంటి తక్కువ మొత్తాలు తీసుకోబడవు."
+                };
             }
             return { ok: true, salaryNum: digits };
         }
@@ -564,7 +609,7 @@
         function validateStrict10DigitPhone(rawInput) {
             const digits = String(rawInput || "").replace(/\D/g, "");
             if (digits.length !== 10) {
-                return { ok: false, error: "ఫోన్ నంబర్ తప్పనిసరిగా 10 అంకెలు ఉండాలి." };
+                return { ok: false, error: "మొబైల్ నంబర్ తప్పనిసరిగా 10 అంకెలు ఉండాలి (తక్కువ గానీ, ఎక్కువ గానీ ఉండకూడదు)." };
             }
             if (!/^[6-9]\d{9}$/.test(digits)) {
                 return { ok: false, error: "దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ (6, 7, 8 లేదా 9 తో మొదలయ్యేది) ఎంటర్ చేయండి." };
@@ -576,6 +621,17 @@
                 return { ok: false, error: "వరుస నంబర్లు (1234567890 / 9876543210) అనుమతించబడవు." };
             }
             return { ok: true, phone: digits };
+        }
+
+        function validateJobDescription(rawDesc) {
+            const text = String(rawDesc || "").trim();
+            if (text.length < MIN_DESC_CHARS) {
+                return {
+                    ok: false,
+                    error: `Job Details లో కనీసం ${MIN_DESC_CHARS} అక్షరాలు (characters) తప్పనిసరిగా రాయాలి. ప్రస్తుతం ${text.length} అక్షరాలు మాత్రమే ఉన్నాయి.`
+                };
+            }
+            return { ok: true, desc: text };
         }
 
         function loadLocalCache() {
@@ -661,6 +717,7 @@
             const m = document.getElementById("postJobModal");
             m.classList.remove("hidden");
             m.classList.add("flex");
+            updateCharCounter("jobDescInput", "postDescCounter");
             setTimeout(() => document.getElementById("jobRoleInput")?.focus(), 50);
         };
 
@@ -793,8 +850,12 @@
                 alert(phoneCheck.error);
                 return;
             }
+            const descCheck = validateJobDescription(document.getElementById("jobDescInput").value);
+            if (!descCheck.ok) {
+                alert(descCheck.error);
+                return;
+            }
             const expiryDays = parseInt(document.getElementById("jobExpiryDays").value, 10);
-            const desc = document.getElementById("jobDescInput").value.trim();
 
             const nextNum = getNextRefNumber();
             const newJob = {
@@ -806,13 +867,14 @@
                 salary: salaryCheck.salaryNum,
                 phone: phoneCheck.phone,
                 expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
-                desc,
+                desc: descCheck.desc,
                 createdAt: Date.now()
             };
 
             await persistJobRecord(newJob);
             document.getElementById("postJobModal").querySelector("form").reset();
             document.getElementById("postOtherLocationWrap").classList.add("hidden");
+            updateCharCounter("jobDescInput", "postDescCounter");
             closePostModal();
             const expMsg = newJob.expiryDays > 0 ? ` (${newJob.expiryDays} రోజుల తర్వాత ఆటోమేటిక్‌గా తొలగిపోతుంది)` : "";
             alert("జాబ్ పోస్ట్ అయింది! Ref ID: " + newJob.refId + expMsg);
@@ -842,10 +904,14 @@
                 alert(phoneCheck.error);
                 return;
             }
+            const descCheck = validateJobDescription(document.getElementById("adminJobDesc").value);
+            if (!descCheck.ok) {
+                alert(descCheck.error);
+                return;
+            }
             const expiryDays = parseInt(document.getElementById("adminJobExpiryDays").value, 10);
-            const desc = document.getElementById("adminJobDesc").value.trim();
 
-            if (!role || !company || !desc) {
+            if (!role || !company) {
                 alert("దయచేసి అన్ని * వివరాలు నింపండి.");
                 return;
             }
@@ -862,7 +928,7 @@
                     salary: salaryCheck.salaryNum,
                     phone: phoneCheck.phone,
                     expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
-                    desc
+                    desc: descCheck.desc
                 };
                 await persistJobRecord(updated);
                 alert("జాబ్ అప్‌డేట్ అయింది!");
@@ -876,7 +942,7 @@
                     salary: salaryCheck.salaryNum,
                     phone: phoneCheck.phone,
                     expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
-                    desc,
+                    desc: descCheck.desc,
                     createdAt: Date.now()
                 };
                 await persistJobRecord(newJob);
@@ -907,9 +973,10 @@
             }
 
             document.getElementById("adminJobSalary").value = String(job.salary || "").replace(/\D/g, "");
-            document.getElementById("adminJobPhone").value = job.phone || "";
+            document.getElementById("adminJobPhone").value = String(job.phone || "").replace(/\D/g, "").slice(0, 10);
             document.getElementById("adminJobExpiryDays").value = String(job.expiryDays ?? 30);
             document.getElementById("adminJobDesc").value = job.desc || "";
+            updateCharCounter("adminJobDesc", "adminDescCounter");
             document.getElementById("adminDashboardPanel").scrollIntoView({ behavior: "smooth" });
         };
 
@@ -936,6 +1003,7 @@
             document.getElementById("adminJobPhone").value = "";
             document.getElementById("adminJobExpiryDays").value = "30";
             document.getElementById("adminJobDesc").value = "";
+            updateCharCounter("adminJobDesc", "adminDescCounter");
         };
 
         window.toggleSaveJob = function (id) {
@@ -1259,6 +1327,8 @@
         renderScrollingAds();
         renderJobs();
         updateAdminUI();
+        updateCharCounter("jobDescInput", "postDescCounter");
+        updateCharCounter("adminJobDesc", "adminDescCounter");
 
         if (useFirebase && db && auth) {
             onAuthStateChanged(auth, (user) => {

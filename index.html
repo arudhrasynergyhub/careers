@@ -19,58 +19,14 @@
             color: #1c1917;
             overflow-x: hidden;
         }
-        .ad-ticker-wrap {
-            width: 100%;
-            overflow: hidden;
-            background: linear-gradient(90deg, #78350f, #1e293b, #92400e);
-            color: #ffffff;
-            border-bottom: 1px solid #b45309;
-        }
-        .ad-ticker-track {
-            display: inline-flex;
-            white-space: nowrap;
-            padding: 9px 0;
-            animation: scrollAdTicker 24s linear infinite;
-        }
-        .ad-ticker-wrap:hover .ad-ticker-track {
-            animation-play-state: paused;
-        }
-        @keyframes scrollAdTicker {
-            0% { transform: translateX(100vw); }
-            100% { transform: translateX(-100%); }
-        }
-        .banner-ad-card {
-            background: linear-gradient(120deg, #1e293b, #78350f);
-            color: #ffffff;
-            border-left: 6px solid #fbbf24;
-            border-radius: 16px;
-            padding: 16px 20px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-        }
-        @media (min-width: 640px) {
-            .banner-ad-card {
-                flex-direction: row;
-                align-items: center;
-                justify-content: space-between;
-            }
-        }
-        .banner-ad-img {
-            width: 100%;
-            height: 170px;
-            object-fit: cover;
-            border-radius: 12px;
-            border: 2px solid #fbbf24;
-            flex-shrink: 0;
-        }
-        @media (min-width: 640px) {
-            .banner-ad-img {
-                width: 190px;
-                height: 115px;
-            }
-        }
+        .ad-ticker-wrap { width: 100%; overflow: hidden; background: linear-gradient(90deg, #78350f, #1e293b, #92400e); color: #ffffff; border-bottom: 1px solid #b45309; }
+        .ad-ticker-track { display: inline-flex; white-space: nowrap; padding: 9px 0; animation: scrollAdTicker 24s linear infinite; }
+        .ad-ticker-wrap:hover .ad-ticker-track { animation-play-state: paused; }
+        @keyframes scrollAdTicker { 0% { transform: translateX(100vw); } 100% { transform: translateX(-100%); } }
+        .banner-ad-card { background: linear-gradient(120deg, #1e293b, #78350f); color: #ffffff; border-left: 6px solid #fbbf24; border-radius: 16px; padding: 16px 20px; display: flex; flex-direction: column; gap: 14px; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12); }
+        @media (min-width: 640px) { .banner-ad-card { flex-direction: row; align-items: center; justify-content: space-between; } }
+        .banner-ad-img { width: 100%; height: 170px; object-fit: cover; border-radius: 12px; border: 2px solid #fbbf24; flex-shrink: 0; }
+        @media (min-width: 640px) { .banner-ad-img { width: 190px; height: 115px; } }
     </style>
 </head>
 <body class="min-h-screen flex flex-col text-stone-900">
@@ -80,20 +36,16 @@
         <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 font-medium min-w-0">
                 <i class="fa-solid fa-shield-halved text-amber-700 shrink-0"></i>
-                <span class="break-words">
-                    <strong>భద్రతా సూచన:</strong> ఏ ఉద్యోగానికైనా రిజిస్ట్రేషన్ లేదా ఇంటర్వ్యూ పేరుతో ఎవరికీ డబ్బులు చెల్లించవద్దు.
-                </span>
+                <span class="break-words"><strong>భద్రతా సూచన:</strong> ఏ ఉద్యోగానికైనా రిజిస్ట్రేషన్ లేదా ఇంటర్వ్యూ పేరుతో ఎవరికీ డబ్బులు చెల్లించవద్దు.</span>
             </div>
-            <button type="button" onclick="document.getElementById('safety-section').scrollIntoView({ behavior: 'smooth' })" class="underline font-semibold text-amber-900 hover:text-stone-950 shrink-0 cursor-pointer">
-                మరిన్ని సూచనలు
-            </button>
+            <button type="button" onclick="document.getElementById('safety-section').scrollIntoView({ behavior: 'smooth' })" class="underline font-semibold text-amber-900 hover:text-stone-950 shrink-0">మరిన్ని సూచనలు</button>
         </div>
     </div>
 
-    <!-- Scrolling Ad Ticker (Direct WhatsApp on click) -->
+    <!-- Scrolling Ad Ticker -->
     <div class="ad-ticker-wrap">
         <a id="scrollingTickerLink" href="https://wa.me/919493331677?text=%E0%B0%A8%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%87%2C%20ARUDHRA%20JOBS%20%E0%B0%B8%E0%B1%88%E0%B0%9F%E0%B1%8D%E2%80%8C%E0%B0%B2%E0%B1%8B%20%E0%B0%AE%E0%B0%BE%20%E0%B0%AF%E0%B0%BE%E0%B0%A1%E0%B1%8D%20%E0%B0%AA%E0%B1%8B%E0%B0%B8%E0%B1%8D%E0%B0%9F%E0%B1%8D%20%E0%B0%9A%E0%B1%87%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B0%BF." target="_blank" rel="noopener noreferrer" class="ad-ticker-track items-center text-xs sm:text-sm font-bold tracking-wide hover:text-amber-300 transition">
-            <span id="scrollingTickerText">మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి • WhatsApp: 9493331677</span>
+            <span id="scrollingTickerText">మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి</span>
         </a>
     </div>
 
@@ -102,8 +54,6 @@
         <div class="w-full px-3 sm:px-6 py-3 sm:py-4">
             <div class="flex items-start justify-between gap-2">
                 <div class="hidden sm:block w-28"></div>
-
-                <!-- Centered Brand & Action Buttons -->
                 <div class="flex-1 flex flex-col items-center text-center gap-3">
                     <div class="flex flex-col items-center cursor-pointer" onclick="resetAllFilters()">
                         <div class="px-4 py-2 sm:px-5 sm:py-2.5 rounded-2xl bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-stone-950 shadow-md">
@@ -112,19 +62,15 @@
                         <div class="mt-2">
                             <div class="flex items-center justify-center gap-2 flex-wrap">
                                 <span class="text-xl sm:text-3xl font-extrabold text-amber-300 tracking-tight leading-none">ARUDHRA JOBS</span>
-                                <span id="syncStatusBadge" class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Local Mode</span>
+                                <span class="hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Local Portal</span>
                                 <span id="adminBadge" class="hidden text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-rose-600 text-white">Admin Mode</span>
                             </div>
-                            <p class="text-xs sm:text-base font-bold text-amber-100 mt-1 leading-snug">
-                                కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు
-                            </p>
+                            <p class="text-xs sm:text-base font-bold text-amber-100 mt-1 leading-snug">కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు</p>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-center gap-2 sm:gap-2.5 flex-wrap">
-                        <button type="button" onclick="switchTab('all')" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-stone-800/90 hover:bg-stone-700 text-amber-200 text-xs sm:text-sm font-semibold transition cursor-pointer">
-                            All Jobs
-                        </button>
+                        <button type="button" onclick="switchTab('all')" class="px-3 py-2 rounded-xl border border-amber-500/40 bg-stone-800/90 hover:bg-stone-700 text-amber-200 text-xs sm:text-sm font-semibold transition cursor-pointer">All Jobs</button>
                         <button type="button" onclick="switchTab('saved')" class="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-stone-600 bg-stone-800/90 hover:bg-stone-700 text-stone-100 text-xs sm:text-sm font-semibold transition cursor-pointer">
                             <i class="fa-regular fa-bookmark text-amber-400"></i>
                             <span>Saved</span>
@@ -138,7 +84,6 @@
                     </div>
                 </div>
 
-                <!-- Extreme Right Corner Small Admin Login / Logout -->
                 <div class="shrink-0 flex justify-end">
                     <button type="button" id="adminLoginBtn" onclick="openLoginModal()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-amber-500/60 bg-stone-800 hover:bg-stone-700 text-amber-200 text-[11px] font-bold transition cursor-pointer">
                         <i class="fa-solid fa-user-shield text-amber-400"></i>
@@ -161,25 +106,27 @@
             <div class="flex items-center justify-between gap-3 flex-wrap border-b border-stone-200 pb-3">
                 <div>
                     <h2 class="text-lg font-extrabold text-stone-900">Admin Control Panel</h2>
-                    <p id="adminLoggedEmailText" class="text-xs font-bold text-emerald-700">Admin Logged In</p>
+                    <p class="text-xs font-bold text-emerald-700">Admin Logged In</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
-                    <button type="button" onclick="cleanupExpiredJobs(true)" class="px-3 py-1.5 rounded-xl bg-stone-800 hover:bg-stone-700 text-amber-200 text-xs font-bold cursor-pointer">
-                        Remove Expired
-                    </button>
-                    <button type="button" id="maintenanceToggleBtn" onclick="toggleMaintenanceMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs font-extrabold cursor-pointer">
-                        Maintenance Mode: OFF
-                    </button>
-                    <button type="button" onclick="exportJobsToExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">
-                        Export CSV
-                    </button>
+                    <button type="button" id="maintenanceToggleBtn" onclick="toggleMaintenanceMode()" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 text-xs font-extrabold cursor-pointer">Maintenance Mode: OFF</button>
+                    <button type="button" onclick="exportJobsToExcel()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer">Export CSV</button>
                 </div>
+            </div>
+
+            <!-- Change Password Box -->
+            <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2">
+                <h3 class="text-sm font-extrabold text-sky-900">🔑 Admin Password మార్చుకోండి (Change Password)</h3>
+                <div class="flex gap-2 flex-wrap items-center">
+                    <input type="password" id="newJobsAdminPass" autocomplete="new-password" placeholder="కొత్త Password (కనీసం 6 అక్షరాలు)" class="flex-1 min-w-[200px] px-3 py-2 text-sm border border-sky-300 rounded-xl bg-white">
+                    <button type="button" onclick="window.changeJobsAdminPassword()" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs sm:text-sm font-bold cursor-pointer">Update Password</button>
+                </div>
+                <div id="jobsPassChangeMsg" class="text-xs font-semibold"></div>
             </div>
 
             <!-- Ads Manager -->
             <div class="bg-stone-50 border border-stone-300 rounded-xl p-4 space-y-4">
                 <h3 class="text-sm font-extrabold text-stone-900">Ads Manager (Scrolling Ad & Image + Matter Banner Ad)</h3>
-
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                     <div>
                         <label class="block text-xs font-bold text-stone-700 mb-1">Ad Type</label>
@@ -188,7 +135,6 @@
                             <option value="banner">Banner Ad (Image + Matter)</option>
                         </select>
                     </div>
-
                     <div id="bannerPosWrap" class="hidden">
                         <label class="block text-xs font-bold text-stone-700 mb-1">Position (స్థానం)</label>
                         <select id="bannerPosSelect" onchange="handleBannerPosChange()" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
@@ -197,32 +143,25 @@
                             <option value="number">number</option>
                         </select>
                     </div>
-
                     <div id="bannerNumWrap" class="hidden">
                         <label class="block text-xs font-bold text-stone-700 mb-1">Job Number (నెంబర్)</label>
                         <input type="number" id="bannerNumInput" min="1" placeholder="ఉదా: 2, 4" class="w-full px-3 py-2 text-sm border border-amber-400 rounded-xl bg-white">
                     </div>
-
                     <div class="sm:col-span-2 lg:col-span-2">
                         <label class="block text-xs font-bold text-stone-700 mb-1">Ad Matter / Heading *</label>
                         <input type="text" id="adMatterInput" placeholder="ప్రకటన మేటర్ లేదా హెడ్డింగ్ రాయండి..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
                     </div>
                 </div>
-
                 <div id="bannerImageUploadWrap" class="hidden bg-amber-50/70 border border-dashed border-amber-400 rounded-xl p-3 space-y-2">
                     <label class="block text-xs font-bold text-amber-950">Banner Photo (ఫోటో ఎంచుకోండి - Optional)</label>
                     <input type="file" id="adPhotoInput" accept="image/*" onchange="handleAdPhotoUpload(event)" class="w-full text-xs bg-white p-2 rounded-lg border border-stone-300">
                     <img id="adPhotoPreview" src="" alt="Preview" class="hidden w-36 h-24 object-cover rounded-lg border border-amber-500">
                 </div>
-
-                <button type="button" onclick="saveAdItem()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                    Save Ad
-                </button>
-
+                <button type="button" onclick="saveAdItem()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">Save Ad</button>
                 <div id="savedAdsList" class="space-y-2 pt-2"></div>
             </div>
 
-            <!-- Add / Edit Job Form inside Admin -->
+            <!-- Add / Edit Job Form -->
             <div class="space-y-3">
                 <h3 class="text-sm font-extrabold text-stone-800" id="adminJobFormTitle">Add New Job (Ref: amar-0001+)</h3>
                 <input type="hidden" id="editingJobId">
@@ -241,30 +180,13 @@
                         <option value="OTHER">Other Location (ఇతర ప్రాంతం రాయండి)</option>
                     </select>
                     <input type="text" id="adminJobOtherLoc" placeholder="Other Location Name *" class="hidden px-3 py-2 text-sm border border-amber-400 bg-amber-50/40 rounded-xl">
-                    <div>
-                        <input type="text" id="adminJobSalary" inputmode="numeric" oninput="enforceNumericSalary(this)" placeholder="Min Salary 10000 (5+ digits) *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
-                    </div>
-                    <div>
-                        <input type="text" id="adminJobPhone" inputmode="numeric" maxlength="10" oninput="enforce10DigitPhone(this)" placeholder="Enter mobile number" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
-                    </div>
-                    <select id="adminJobExpiryDays" class="px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
-                        <option value="15">Auto Delete: 15 Days</option>
-                        <option value="30" selected>Auto Delete: 30 Days</option>
-                        <option value="60">Auto Delete: 60 Days</option>
-                        <option value="0">Never Auto Delete</option>
-                    </select>
+                    <input type="text" id="adminJobSalary" placeholder="Monthly Salary *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <input type="tel" id="adminJobPhone" maxlength="10" placeholder="10 Digit Phone (e.g. 9493331677) *" class="px-3 py-2 text-sm border border-stone-300 rounded-xl">
                 </div>
-                <div>
-                    <textarea id="adminJobDesc" rows="3" oninput="updateCharCounter('adminJobDesc', 'adminDescCounter')" placeholder="Job Details, Timings & Lines (Minimum 50 characters) *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
-                    <p id="adminDescCounter" class="text-[11px] font-semibold text-stone-500 mt-0.5">0 / 50 characters minimum</p>
-                </div>
+                <textarea id="adminJobDesc" rows="2" placeholder="Job Details & Timings *" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
                 <div class="flex gap-2 flex-wrap">
-                    <button type="button" onclick="saveAdminJob()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">
-                        Save Job
-                    </button>
-                    <button type="button" onclick="clearAdminJobForm()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs sm:text-sm font-semibold cursor-pointer">
-                        Clear
-                    </button>
+                    <button type="button" onclick="saveAdminJob()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs sm:text-sm font-bold cursor-pointer">Save Job</button>
+                    <button type="button" onclick="clearAdminJobForm()" class="px-4 py-2 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 text-xs sm:text-sm font-semibold cursor-pointer">Clear</button>
                 </div>
             </div>
         </section>
@@ -278,13 +200,11 @@
                 <h1 class="text-xl sm:text-2xl font-extrabold text-stone-900">Find direct your local job</h1>
                 <p class="text-xs sm:text-sm font-bold text-amber-800 mt-0.5">కోట రామచంద్రపురం - రాజమహేంద్రవరం - కాకినాడ ఉద్యోగాలు</p>
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 <div class="relative">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
                     <input type="text" id="searchInput" oninput="renderJobs()" placeholder="Job role, company or Ref ID..." class="w-full pl-10 pr-3 py-2.5 text-sm border border-stone-300 bg-white rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
-
                 <div class="relative">
                     <i class="fa-solid fa-location-dot absolute left-3.5 top-1/2 -translate-y-1/2 text-amber-700 text-sm"></i>
                     <select id="locationFilter" onchange="handleFilterLocationChange()" class="w-full pl-9 pr-8 py-2.5 text-sm border border-stone-300 rounded-xl bg-white focus:outline-none focus:ring-2 focus:ring-amber-500">
@@ -300,7 +220,6 @@
                         <option value="OTHER">Other Location (ఇతర ప్రాంతం రాయండి)</option>
                     </select>
                 </div>
-
                 <div id="filterOtherLocationWrap" class="hidden">
                     <input type="text" id="filterOtherLocationInput" oninput="renderJobs()" placeholder="ఇతర ప్రాంతం పేరు రాయండి..." class="w-full px-3.5 py-2.5 text-sm border border-amber-400 bg-amber-50/40 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
@@ -319,15 +238,14 @@
         <!-- Bottom Banner Ads -->
         <div id="bottomBannerAds" class="space-y-3"></div>
 
-        <!-- Safety & Guidelines Section -->
+        <!-- Safety Section -->
         <section id="safety-section" class="bg-[#fffdf9] rounded-2xl border border-[#e6dcc8] p-5 text-sm text-stone-700 space-y-2">
             <h3 class="font-extrabold text-stone-900 text-base">ఉద్యోగార్థులకు ముఖ్య గమనిక</h3>
             <p>• ఇంటర్వ్యూ లేదా జాయినింగ్ కోసం ఎవరికీ డబ్బులు చెల్లించవద్దు.</p>
-            <p>• తప్పుడు లేదా అనుమానాస్పద ప్రకటన కనిపిస్తే Ref నంబర్‌తో WhatsApp (9493331677) ద్వారా తెలియజేయండి.</p>
+            <p>• తప్పుడు లేదా అనుమానాస్పద ప్రకటన కనిపిస్తే Ref నంబర్‌తో WhatsApp ద్వారా తెలియజేయండి.</p>
             <p>• ఇంటర్వ్యూకు వెళ్లే ముందు షాపు లేదా ఆఫీస్ చిరునామా స్పష్టంగా నిర్ధారించుకోండి.</p>
             <p>• జీతం, పని వేళలు, సెలవులు మరియు ఇతర నిబంధనల గురించి ముందుగానే స్పష్టంగా అడిగి తెలుసుకోండి.</p>
             <p>• తొలి దశ ఇంటర్వ్యూలో ఒరిజినల్ సర్టిఫికెట్లు లేదా వ్యక్తిగత డాక్యుమెంట్ల అసలు కాపీలు ఎవరికీ ఇవ్వవద్దు.</p>
-            <p>• ప్రతి ఉద్యోగ ప్రకటన నిర్ణీత గడువు తర్వాత ఆటోమేటిక్‌గా తొలగిపోతుంది; తాజా పోస్ట్‌లనే పరిశీలించండి.</p>
         </section>
     </main>
 
@@ -341,39 +259,29 @@
 
     <!-- Footer -->
     <footer class="bg-stone-950 text-stone-200 border-t-4 border-amber-500 py-5 px-4 text-center">
-        <p class="text-xs sm:text-sm font-bold text-amber-300">
-            All rights reserved © arudhrajob 2026
-        </p>
+        <p class="text-xs sm:text-sm font-bold text-amber-300">All rights reserved © arudhrajob 2026</p>
     </footer>
 
-    <!-- Admin Login Modal (Label shows ENTER 4 DIGIT USER ID only; login works ONLY with Email ID + Password) -->
+    <!-- Admin Login Modal (Secure Firebase Auth - No Hardcoded Email/Password) -->
     <div id="loginModal" class="fixed inset-0 z-50 hidden bg-black/65 items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 sm:p-7 shadow-2xl border border-stone-200">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
                 <h3 class="text-xl font-extrabold text-stone-900">Admin Login</h3>
-                <button type="button" onclick="closeLoginModal()" class="text-stone-500 hover:text-stone-900 text-xl font-bold px-2 cursor-pointer">&times;</button>
+                <button type="button" onclick="closeLoginModal()" class="text-stone-500 hover:text-stone-900 text-xl font-bold px-2">&times;</button>
             </div>
-            <form onsubmit="event.preventDefault(); loginOwner();" autocomplete="on" class="space-y-4">
+            <form onsubmit="event.preventDefault(); loginOwner();" autocomplete="off" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">
-                        ENTER 4 DIGIT USER ID
-                    </label>
-                    <input type="text" id="ownerEmailInput" required autocomplete="username" placeholder="Enter 4 digit user ID" class="w-full px-3.5 py-2.5 text-sm border-2 border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">ADMIN EMAIL ID</label>
+                    <input type="email" id="ownerEmailInput" autocomplete="off" required placeholder="మీ Admin Email ID ఎంటర్ చేయండి" class="w-full px-3.5 py-2.5 text-sm border-2 border-amber-400 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">
-                        PASSWORD
-                    </label>
-                    <input type="password" id="ownerPasswordInput" required autocomplete="current-password" placeholder="Enter password" class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <label class="block text-xs font-extrabold uppercase tracking-wider text-stone-700 mb-1.5">PASSWORD</label>
+                    <input type="password" id="ownerPasswordInput" autocomplete="new-password" required placeholder="మీ Password ఎంటర్ చేయండి" class="w-full px-3.5 py-2.5 text-sm border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500">
                 </div>
-                <p id="loginLockNotice" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+                <div id="ownerLoginMsg" class="text-xs font-semibold text-rose-600 min-h-[16px]"></div>
                 <div class="flex gap-2 pt-2">
-                    <button type="submit" id="loginSubmitBtn" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm cursor-pointer">
-                        Login
-                    </button>
-                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-sm cursor-pointer">
-                        Cancel
-                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-bold text-sm cursor-pointer">Login</button>
+                    <button type="button" onclick="closeLoginModal()" class="px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-sm cursor-pointer">Cancel</button>
                 </div>
             </form>
         </div>
@@ -384,12 +292,12 @@
         <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-stone-200">
                 <h3 class="text-lg font-extrabold text-stone-900">Post a Local Job</h3>
-                <button type="button" onclick="closePostModal()" class="text-stone-500 hover:text-stone-900 text-xl font-bold px-2 cursor-pointer">&times;</button>
+                <button type="button" onclick="closePostModal()" class="text-stone-500 hover:text-stone-900 text-xl font-bold px-2">&times;</button>
             </div>
             <form onsubmit="event.preventDefault(); createNewJob();" class="space-y-3">
                 <div>
                     <label class="block text-xs font-bold text-stone-700 mb-1">Job Role / Title *</label>
-                    <input type="text" id="jobRoleInput" required placeholder="e.g., Billing Executive, Catering Supervisor" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
+                    <input type="text" id="jobRoleInput" required placeholder="e.g., Billing Executive, Delivery Boy" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
@@ -417,326 +325,71 @@
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Monthly Salary (Min 10000 - Numbers Only) *</label>
-                        <input type="text" id="jobSalaryInput" required inputmode="numeric" oninput="enforceNumericSalary(this)" placeholder="e.g., 10000" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
-                        <p class="text-[11px] text-stone-500 mt-0.5">కనీసం 10000 (5 అంకెలు) ఉండాలి</p>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Monthly Salary *</label>
+                        <input type="text" id="jobSalaryInput" required placeholder="e.g., ₹12,000 - ₹15,000 / month" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-stone-700 mb-1">Contact Phone (10 Digits Only) *</label>
-                        <input type="text" id="jobPhoneInput" required inputmode="numeric" maxlength="10" oninput="enforce10DigitPhone(this)" placeholder="Enter mobile number" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
-                        <p class="text-[11px] text-stone-500 mt-0.5">తప్పనిసరిగా 10 అంకెలు మాత్రమే</p>
+                        <label class="block text-xs font-bold text-stone-700 mb-1">Contact Phone (10 Digits) *</label>
+                        <input type="tel" id="jobPhoneInput" required maxlength="10" placeholder="9493331677" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Auto Delete After (రోజులు)</label>
-                    <select id="jobExpiryDays" class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl bg-white">
-                        <option value="15">15 రోజుల తర్వాత డిలీట్ అవుతుంది</option>
-                        <option value="30" selected>30 రోజుల తర్వాత డిలీట్ అవుతుంది</option>
-                        <option value="60">60 రోజుల తర్వాత డిలీట్ అవుతుంది</option>
-                        <option value="0">ఎప్పటికీ డిలీట్ అవ్వద్దు</option>
-                    </select>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-stone-700 mb-1">Job Details, Timings & Lines (Min 50 Characters) *</label>
-                    <textarea id="jobDescInput" rows="4" required oninput="updateCharCounter('jobDescInput', 'postDescCounter')" placeholder="పని వేళలు, అనుభవం, అర్హతలు మరియు పూర్తి వివరాలు కనీసం 50 అక్షరాలకు తక్కువ కాకుండా రాయండి..." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
-                    <p id="postDescCounter" class="text-[11px] font-semibold text-stone-500 mt-0.5">0 / 50 characters minimum</p>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">Job Details & Timings *</label>
+                    <textarea id="jobDescInput" rows="3" required placeholder="Working hours, experience, qualification etc." class="w-full px-3 py-2 text-sm border border-stone-300 rounded-xl"></textarea>
                 </div>
                 <div class="flex gap-2 pt-2">
-                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">
-                        Publish Job
-                    </button>
-                    <button type="button" onclick="closePostModal()" class="px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-sm cursor-pointer">
-                        Cancel
-                    </button>
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm cursor-pointer">Publish Job</button>
+                    <button type="button" onclick="closePostModal()" class="px-4 py-2.5 rounded-xl bg-stone-200 hover:bg-stone-300 text-stone-800 font-semibold text-sm cursor-pointer">Cancel</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-        import {
-            getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-        // =========================================================================
-        // FIREBASE CONFIG (arudhrasynergyhubcareers / arudhra-jobs)
-        // =========================================================================
-        const firebaseConfig = {
-            apiKey: "AIzaSyCiR3EQZ2MJ0yMiGZHWhQFcf7m3Vh5LC4c",
-            authDomain: "arudhrasynergyhubcareers.firebaseapp.com",
-            projectId: "arudhrasynergyhubcareers",
-            storageBucket: "arudhrasynergyhubcareers.firebasestorage.app",
-            messagingSenderId: "562328651148",
-            appId: "1:562328651148:web:ff8b9389b810eb621b02a9",
-            measurementId: "G-S5RVCGSRXX"
-        };
-
-        const WHATSAPP_NUMBER = "919493331677";
-        const MIN_SALARY = 10000;
-        const MIN_DESC_CHARS = 50;
-        const MAX_FAILED_ATTEMPTS = 5;
-        const LOCK_DURATION_MS = 60 * 60 * 1000; // 1 hour (60 minutes)
-
-        const STORAGE_KEY = "arudhra_created_jobs_v8";
-        const SAVED_KEY = "arudhra_saved_jobs_v8";
-        const ADS_KEY = "arudhra_jobs_ads_v8";
-        const MAINT_KEY = "arudhra_jobs_maint_v8";
-        const FAILED_ATTEMPTS_KEY = "arudhra_login_failed_attempts_v8";
-        const LOCK_UNTIL_KEY = "arudhra_login_lock_until_v8";
+    <script>
+        const STORAGE_KEY = "arudhra_created_jobs_v3";
+        const SAVED_KEY = "arudhra_saved_jobs_v3";
+        const ADS_KEY = "arudhra_jobs_ads_v3";
+        const MAINT_KEY = "arudhra_jobs_maint_v3";
 
         let createdJobs = [];
         let savedIds = [];
         let adsList = [];
         let currentTab = "all";
         let isOwner = false;
-        let currentAdminEmail = "";
         let isMaintenance = false;
         let uploadedAdPhotoData = "";
 
-        let db = null;
-        let auth = null;
-        let useFirebase = false;
-
-        try {
-            if (firebaseConfig && firebaseConfig.apiKey && firebaseConfig.projectId && firebaseConfig.appId) {
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-                useFirebase = true;
-                const badge = document.getElementById("syncStatusBadge");
-                if (badge) {
-                    badge.textContent = "Firebase Live";
-                    badge.className = "hidden sm:inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/30";
-                }
-            }
-        } catch (err) {
-            console.warn("Firebase init skipped, using local storage:", err);
-            useFirebase = false;
-        }
-
-        // Device-only 5-failed-attempt 1-hour lock helpers
-        function getRemainingLockMs() {
-            const lockUntil = Number(localStorage.getItem(LOCK_UNTIL_KEY) || "0");
-            if (!lockUntil) return 0;
-            const rem = lockUntil - Date.now();
-            if (rem <= 0) {
-                localStorage.removeItem(LOCK_UNTIL_KEY);
-                localStorage.removeItem(FAILED_ATTEMPTS_KEY);
-                return 0;
-            }
-            return rem;
-        }
-
-        function formatRemainingTime(ms) {
-            const totalSec = Math.ceil(ms / 1000);
-            const mins = Math.floor(totalSec / 60);
-            const secs = totalSec % 60;
-            if (mins > 0) {
-                return `${mins} నిమిషాలు ${secs} సెకన్లు`;
-            }
-            return `${secs} సెకన్లు`;
-        }
-
-        function showLoginNotice(msg, isError = true) {
-            const el = document.getElementById("loginLockNotice");
-            if (!el) return;
-            if (!msg) {
-                el.textContent = "";
-                el.classList.add("hidden");
-                return;
-            }
-            el.textContent = msg;
-            el.className = isError
-                ? "text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"
-                : "text-xs font-bold text-amber-900 bg-amber-50 border border-amber-300 rounded-xl px-3 py-2";
-            el.classList.remove("hidden");
-        }
-
-        function refreshLockStateUI() {
-            const remMs = getRemainingLockMs();
-            const submitBtn = document.getElementById("loginSubmitBtn");
-            if (remMs > 0) {
-                if (submitBtn) submitBtn.disabled = true;
-                showLoginNotice(`5 సార్లు తప్పుగా టైప్ చేసినందువల్ల ఈ సిస్టమ్‌లో లాగిన్ 1 గంట పాటు నిలిపివేయబడింది. మిగిలిన సమయం: ${formatRemainingTime(remMs)}.`, true);
-            } else {
-                if (submitBtn) submitBtn.disabled = false;
-            }
-        }
-
-        function recordFailedAttempt() {
-            const currentAttempts = Number(localStorage.getItem(FAILED_ATTEMPTS_KEY) || "0") + 1;
-            if (currentAttempts >= MAX_FAILED_ATTEMPTS) {
-                const lockUntil = Date.now() + LOCK_DURATION_MS;
-                localStorage.setItem(LOCK_UNTIL_KEY, String(lockUntil));
-                localStorage.setItem(FAILED_ATTEMPTS_KEY, String(MAX_FAILED_ATTEMPTS));
-                refreshLockStateUI();
-            } else {
-                localStorage.setItem(FAILED_ATTEMPTS_KEY, String(currentAttempts));
-                const left = MAX_FAILED_ATTEMPTS - currentAttempts;
-                showLoginNotice(`సరైన Email ID మరియు Password ఎంటర్ చేయండి. ఇంకా ${left} తప్పు ప్రయత్నాల తర్వాత ఈ సిస్టమ్‌లో 1 గంట లాక్ అవుతుంది.`, true);
-            }
-        }
-
-        function clearFailedAttempts() {
-            localStorage.removeItem(FAILED_ATTEMPTS_KEY);
-            localStorage.removeItem(LOCK_UNTIL_KEY);
-            showLoginNotice("", false);
-            const submitBtn = document.getElementById("loginSubmitBtn");
-            if (submitBtn) submitBtn.disabled = false;
-        }
-
-        setInterval(() => {
-            const modal = document.getElementById("loginModal");
-            if (modal && !modal.classList.contains("hidden")) {
-                refreshLockStateUI();
-            }
-        }, 1000);
-
-        // Live input sanitizers
-        window.enforceNumericSalary = function (el) {
-            if (!el) return;
-            const digitsOnly = String(el.value || "").replace(/\D/g, "");
-            if (el.value !== digitsOnly) {
-                el.value = digitsOnly;
-            }
-        };
-
-        window.enforce10DigitPhone = function (el) {
-            if (!el) return;
-            const digitsOnly = String(el.value || "").replace(/\D/g, "").slice(0, 10);
-            if (el.value !== digitsOnly) {
-                el.value = digitsOnly;
-            }
-        };
-
-        window.updateCharCounter = function (textareaId, counterId) {
-            const ta = document.getElementById(textareaId);
-            const counter = document.getElementById(counterId);
-            if (!ta || !counter) return;
-            const len = String(ta.value || "").trim().length;
-            counter.textContent = `${len} / ${MIN_DESC_CHARS} characters minimum`;
-            if (len >= MIN_DESC_CHARS) {
-                counter.className = "text-[11px] font-bold text-emerald-700 mt-0.5";
-            } else {
-                counter.className = "text-[11px] font-semibold text-stone-500 mt-0.5";
-            }
-        };
-
-        function escapeHtml(str) {
-            return String(str || "")
-                .replace(/&/g, "&amp;")
-                .replace(/</g, "&lt;")
-                .replace(/>/g, "&gt;")
-                .replace(/"/g, "&quot;")
-                .replace(/'/g, "&#39;");
-        }
-
-        function formatAmarRef(num) {
-            const n = Math.max(1, Number(num) || 1);
-            return "amar-" + String(n).padStart(4, "0");
-        }
-
-        function getNextRefNumber() {
-            let maxNum = 0;
-            for (const j of createdJobs) {
-                const refStr = String(j.refId || "");
-                const match = refStr.match(/^amar-(\d+)$/i);
-                if (match) {
-                    const val = parseInt(match[1], 10);
-                    if (val > maxNum) maxNum = val;
-                }
-            }
-            return maxNum + 1;
-        }
-
-        function isJobExpired(job) {
-            const days = Number(job.expiryDays);
-            if (!days || days <= 0) return false;
-            const created = Number(job.createdAt) || 0;
-            if (!created) return false;
-            const expiryTime = created + days * 24 * 60 * 60 * 1000;
-            return Date.now() > expiryTime;
-        }
-
-        window.cleanupExpiredJobs = async function (showAlert = false) {
-            const beforeCount = createdJobs.length;
-            const expired = createdJobs.filter(isJobExpired);
-            if (expired.length === 0) {
-                if (showAlert) alert("గడువు ముగిసిన జాబ్స్ ఏవీ లేవు.");
-                return;
-            }
-            createdJobs = createdJobs.filter(j => !isJobExpired(j));
-            saveLocalCache();
-            renderJobs();
-            if (useFirebase && db && isOwner) {
-                for (const ex of expired) {
-                    try { await deleteDoc(doc(db, "arudhra_jobs", ex.id)); } catch (e) {}
-                }
-            }
-            if (showAlert) {
-                alert(`${beforeCount - createdJobs.length} గడువు ముగిసిన జాబ్స్ తొలగించబడ్డాయి.`);
-            }
-        };
-
-        function validateSalaryNumber(rawVal) {
-            const digits = String(rawVal || "").replace(/\D/g, "");
-            if (!digits || digits.length < 5 || Number(digits) < MIN_SALARY) {
-                return {
-                    ok: false,
-                    error: "జీతం (Salary) వద్ద అంకెలు మాత్రమే ఉండాలి మరియు కనీసం 10000 (5 అంకెలు) ఉండాలి. 100-1000 వంటి తక్కువ మొత్తాలు తీసుకోబడవు."
-                };
-            }
-            return { ok: true, salaryNum: digits };
-        }
+        window.__jobsAuthSignIn = null;
+        window.__jobsAuthSignOut = null;
+        window.__jobsUpdatePassword = null;
 
         function validateStrict10DigitPhone(rawInput) {
             const digits = String(rawInput || "").replace(/\D/g, "");
-            if (digits.length !== 10) {
-                return { ok: false, error: "మొబైల్ నంబర్ తప్పనిసరిగా 10 అంకెలు ఉండాలి (తక్కువ గానీ, ఎక్కువ గానీ ఉండకూడదు)." };
-            }
-            if (!/^[6-9]\d{9}$/.test(digits)) {
-                return { ok: false, error: "దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ (6, 7, 8 లేదా 9 తో మొదలయ్యేది) ఎంటర్ చేయండి." };
-            }
-            if (/^(\d)\1{9}$/.test(digits)) {
-                return { ok: false, error: "0000000000 లేదా 9999999999 వంటి ఒకే అంకె రిపీట్ అయ్యే నంబర్లు అనుమతించబడవు." };
-            }
-            if (digits === "1234567890" || digits === "0123456789" || digits === "9876543210") {
-                return { ok: false, error: "వరుస నంబర్లు (1234567890 / 9876543210) అనుమతించబడవు." };
-            }
+            if (digits.length !== 10) return { ok: false, error: "ఫోన్ నంబర్ తప్పనిసరిగా 10 అంకెలు ఉండాలి." };
+            if (!/^[6-9]\d{9}$/.test(digits)) return { ok: false, error: "దయచేసి సరైన 10 అంకెల మొబైల్ నంబర్ ఎంటర్ చేయండి." };
+            if (/^(\d)\1{9}$/.test(digits)) return { ok: false, error: "ఒకే అంకె రిపీట్ అయ్యే నంబర్లు అనుమతించబడవు." };
+            if (digits === "1234567890" || digits === "0123456789" || digits === "9876543210") return { ok: false, error: "వరుస నంబర్లు అనుమతించబడవు." };
             return { ok: true, phone: digits };
         }
 
-        function validateJobDescription(rawDesc) {
-            const text = String(rawDesc || "").trim();
-            if (text.length < MIN_DESC_CHARS) {
-                return {
-                    ok: false,
-                    error: `Job Details లో కనీసం ${MIN_DESC_CHARS} అక్షరాలు (characters) తప్పనిసరిగా రాయాలి. ప్రస్తుతం ${text.length} అక్షరాలు మాత్రమే ఉన్నాయి.`
-                };
-            }
-            return { ok: true, desc: text };
-        }
-
-        function loadLocalCache() {
+        function loadStorage() {
             try {
                 createdJobs = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
                 savedIds = JSON.parse(localStorage.getItem(SAVED_KEY) || "[]");
                 adsList = JSON.parse(localStorage.getItem(ADS_KEY) || "[]");
                 isMaintenance = localStorage.getItem(MAINT_KEY) === "true";
-            } catch (e) {
-                createdJobs = [];
-                savedIds = [];
-                adsList = [];
-            }
+            } catch (e) { createdJobs = []; savedIds = []; adsList = []; }
+            updateSavedBadge();
+            applyMaintenance();
+            renderScrollingAds();
+            renderSavedAdsList();
         }
 
-        function saveLocalCache() {
+        function saveStorage() {
             localStorage.setItem(STORAGE_KEY, JSON.stringify(createdJobs));
             localStorage.setItem(SAVED_KEY, JSON.stringify(savedIds));
             localStorage.setItem(ADS_KEY, JSON.stringify(adsList));
-            localStorage.setItem(MAINT_KEY, String(isMaintenance));
+            updateSavedBadge();
         }
 
         function updateSavedBadge() {
@@ -748,719 +401,353 @@
             const mainEl = document.getElementById("publicMainContainer");
             const maintEl = document.getElementById("maintenanceScreen");
             const btnText = document.getElementById("maintenanceToggleBtn");
-            if (btnText) {
-                btnText.textContent = isMaintenance ? "Maintenance Mode: ON" : "Maintenance Mode: OFF";
-            }
-            if (isMaintenance && !isOwner) {
-                mainEl.classList.add("hidden");
-                maintEl.classList.remove("hidden");
-            } else {
-                mainEl.classList.remove("hidden");
-                maintEl.classList.add("hidden");
-            }
+            if (btnText) btnText.textContent = isMaintenance ? "Maintenance Mode: ON" : "Maintenance Mode: OFF";
+            if (isMaintenance && !isOwner) { mainEl.classList.add("hidden"); maintEl.classList.remove("hidden"); }
+            else { mainEl.classList.remove("hidden"); maintEl.classList.add("hidden"); }
         }
 
-        function updateAdminUI() {
-            const loginBtn = document.getElementById("adminLoginBtn");
-            const logoutBtn = document.getElementById("adminLogoutBtn");
-            const badge = document.getElementById("adminBadge");
-            const panel = document.getElementById("adminDashboardPanel");
-            const emailText = document.getElementById("adminLoggedEmailText");
-
-            if (isOwner) {
-                loginBtn.classList.add("hidden");
-                logoutBtn.classList.remove("hidden");
-                badge.classList.remove("hidden");
-                panel.classList.remove("hidden");
-                if (emailText) emailText.textContent = "Admin Logged In: " + (currentAdminEmail || "Admin");
-            } else {
-                loginBtn.classList.remove("hidden");
-                logoutBtn.classList.add("hidden");
-                badge.classList.add("hidden");
-                panel.classList.add("hidden");
-            }
-            applyMaintenance();
-            renderJobs();
-            renderSavedAdsList();
-        }
-
-        // Modals
-        window.openLoginModal = function () {
-            const m = document.getElementById("loginModal");
-            m.classList.remove("hidden");
-            m.classList.add("flex");
-            refreshLockStateUI();
-            setTimeout(() => document.getElementById("ownerEmailInput")?.focus(), 50);
-        };
-
-        window.closeLoginModal = function () {
-            const m = document.getElementById("loginModal");
-            m.classList.add("hidden");
-            m.classList.remove("flex");
-        };
-
-        window.openPostModal = function () {
-            const m = document.getElementById("postJobModal");
-            m.classList.remove("hidden");
-            m.classList.add("flex");
-            updateCharCounter("jobDescInput", "postDescCounter");
-            setTimeout(() => document.getElementById("jobRoleInput")?.focus(), 50);
-        };
-
-        window.closePostModal = function () {
-            const m = document.getElementById("postJobModal");
-            m.classList.add("hidden");
-            m.classList.remove("flex");
-        };
-
-        // Strict Email ID + Password Login (4-digit ID will NOT open; 5 wrong attempts lock THIS device for 1 hour)
-        window.loginOwner = async function () {
-            const remMs = getRemainingLockMs();
-            if (remMs > 0) {
-                refreshLockStateUI();
-                return;
-            }
-
-            const email = (document.getElementById("ownerEmailInput")?.value || "").trim();
-            const password = document.getElementById("ownerPasswordInput")?.value || "";
-
-            if (!email || !password) {
-                showLoginNotice("దయచేసి Email ID మరియు Password ఎంటర్ చేయండి.", true);
-                return;
-            }
-
-            if (!email.includes("@") || !email.includes(".")) {
-                recordFailedAttempt();
-                return;
-            }
-
-            if (useFirebase && auth) {
-                try {
-                    const cred = await signInWithEmailAndPassword(auth, email, password);
-                    clearFailedAttempts();
-                    isOwner = true;
-                    currentAdminEmail = cred.user.email || email;
-                    document.getElementById("ownerPasswordInput").value = "";
-                    closeLoginModal();
-                    updateAdminUI();
-                } catch (err) {
-                    recordFailedAttempt();
-                }
-            } else {
-                recordFailedAttempt();
-            }
-        };
-
-        window.logoutOwner = async function () {
-            if (useFirebase && auth) {
-                try { await signOut(auth); } catch (e) {}
-            }
-            isOwner = false;
-            currentAdminEmail = "";
-            updateAdminUI();
-        };
-
-        window.toggleMaintenanceMode = async function () {
+        function toggleMaintenanceMode() {
             if (!isOwner) return;
             isMaintenance = !isMaintenance;
-            saveLocalCache();
+            localStorage.setItem(MAINT_KEY, String(isMaintenance));
             applyMaintenance();
-            if (useFirebase && db) {
-                try {
-                    await setDoc(doc(db, "arudhra_jobs_meta", "settings"), { maintenance: isMaintenance }, { merge: true });
-                } catch (e) {
-                    console.error(e);
-                }
-            }
-        };
-
-        // Location helpers
-        window.handlePostLocationChange = function () {
-            const val = document.getElementById("jobLocationSelect").value;
-            document.getElementById("postOtherLocationWrap").classList.toggle("hidden", val !== "OTHER");
-        };
-
-        window.handleAdminJobLocChange = function () {
-            const val = document.getElementById("adminJobLocation").value;
-            document.getElementById("adminJobOtherLoc").classList.toggle("hidden", val !== "OTHER");
-        };
-
-        window.handleFilterLocationChange = function () {
-            const val = document.getElementById("locationFilter").value;
-            document.getElementById("filterOtherLocationWrap").classList.toggle("hidden", val !== "OTHER");
-            renderJobs();
-        };
-
-        window.resetAllFilters = function () {
-            currentTab = "all";
-            document.getElementById("searchInput").value = "";
-            document.getElementById("locationFilter").value = "";
-            document.getElementById("filterOtherLocationInput").value = "";
-            document.getElementById("filterOtherLocationWrap").classList.add("hidden");
-            renderJobs();
-        };
-
-        window.switchTab = function (tab) {
-            currentTab = tab;
-            renderJobs();
-        };
-
-        async function persistJobRecord(jobObj) {
-            const idx = createdJobs.findIndex(j => j.id === jobObj.id);
-            if (idx >= 0) createdJobs[idx] = jobObj;
-            else createdJobs.unshift(jobObj);
-            saveLocalCache();
-            renderJobs();
-
-            if (useFirebase && db) {
-                try {
-                    await setDoc(doc(db, "arudhra_jobs", jobObj.id), jobObj);
-                } catch (err) {
-                    alert("Firebase లో సేవ్ చేయడంలో సమస్య వచ్చింది: " + err.message);
-                }
-            }
         }
 
-        // Public Post Job
-        window.createNewJob = async function () {
-            const role = document.getElementById("jobRoleInput").value.trim();
-            const company = document.getElementById("jobCompanyInput").value.trim();
-            let loc = document.getElementById("jobLocationSelect").value;
-            if (loc === "OTHER") {
-                loc = document.getElementById("postOtherLocationInput").value.trim();
-                if (!loc) {
-                    alert("దయచేసి ఇతర ప్రాంతం పేరు రాయండి.");
-                    return;
-                }
-            }
-            const salaryCheck = validateSalaryNumber(document.getElementById("jobSalaryInput").value);
-            if (!salaryCheck.ok) {
-                alert(salaryCheck.error);
-                return;
-            }
-            const phoneCheck = validateStrict10DigitPhone(document.getElementById("jobPhoneInput").value);
-            if (!phoneCheck.ok) {
-                alert(phoneCheck.error);
-                return;
-            }
-            const descCheck = validateJobDescription(document.getElementById("jobDescInput").value);
-            if (!descCheck.ok) {
-                alert(descCheck.error);
-                return;
-            }
-            const expiryDays = parseInt(document.getElementById("jobExpiryDays").value, 10);
-
-            const nextNum = getNextRefNumber();
-            const newJob = {
-                id: "job_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                refId: formatAmarRef(nextNum),
-                role,
-                company,
-                location: loc,
-                salary: salaryCheck.salaryNum,
-                phone: phoneCheck.phone,
-                expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
-                desc: descCheck.desc,
-                createdAt: Date.now()
-            };
-
-            await persistJobRecord(newJob);
-            document.getElementById("postJobModal").querySelector("form").reset();
-            document.getElementById("postOtherLocationWrap").classList.add("hidden");
-            updateCharCounter("jobDescInput", "postDescCounter");
-            closePostModal();
-            const expMsg = newJob.expiryDays > 0 ? ` (${newJob.expiryDays} రోజుల తర్వాత ఆటోమేటిక్‌గా తొలగిపోతుంది)` : "";
-            alert("జాబ్ పోస్ట్ అయింది! Ref ID: " + newJob.refId + expMsg);
-        };
-
-        // Admin Save / Edit Job
-        window.saveAdminJob = async function () {
-            if (!isOwner) return;
-            const editId = document.getElementById("editingJobId").value.trim();
-            const role = document.getElementById("adminJobRole").value.trim();
-            const company = document.getElementById("adminJobCompany").value.trim();
-            let loc = document.getElementById("adminJobLocation").value;
-            if (loc === "OTHER") {
-                loc = document.getElementById("adminJobOtherLoc").value.trim();
-                if (!loc) {
-                    alert("దయచేసి ఇతర ప్రాంతం పేరు రాయండి.");
-                    return;
-                }
-            }
-            const salaryCheck = validateSalaryNumber(document.getElementById("adminJobSalary").value);
-            if (!salaryCheck.ok) {
-                alert(salaryCheck.error);
-                return;
-            }
-            const phoneCheck = validateStrict10DigitPhone(document.getElementById("adminJobPhone").value);
-            if (!phoneCheck.ok) {
-                alert(phoneCheck.error);
-                return;
-            }
-            const descCheck = validateJobDescription(document.getElementById("adminJobDesc").value);
-            if (!descCheck.ok) {
-                alert(descCheck.error);
-                return;
-            }
-            const expiryDays = parseInt(document.getElementById("adminJobExpiryDays").value, 10);
-
-            if (!role || !company) {
-                alert("దయచేసి అన్ని * వివరాలు నింపండి.");
-                return;
-            }
-
-            if (editId) {
-                const existing = createdJobs.find(j => j.id === editId);
-                const updated = {
-                    ...(existing || {}),
-                    id: editId,
-                    refId: existing?.refId || formatAmarRef(getNextRefNumber()),
-                    role,
-                    company,
-                    location: loc,
-                    salary: salaryCheck.salaryNum,
-                    phone: phoneCheck.phone,
-                    expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
-                    desc: descCheck.desc
-                };
-                await persistJobRecord(updated);
-                alert("జాబ్ అప్‌డేట్ అయింది!");
-            } else {
-                const newJob = {
-                    id: "job_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                    refId: formatAmarRef(getNextRefNumber()),
-                    role,
-                    company,
-                    location: loc,
-                    salary: salaryCheck.salaryNum,
-                    phone: phoneCheck.phone,
-                    expiryDays: isNaN(expiryDays) ? 30 : expiryDays,
-                    desc: descCheck.desc,
-                    createdAt: Date.now()
-                };
-                await persistJobRecord(newJob);
-                alert("కొత్త జాబ్ యాడ్ అయింది! Ref ID: " + newJob.refId);
-            }
-            clearAdminJobForm();
-        };
-
-        window.editJobItem = function (id) {
-            if (!isOwner) return;
-            const job = createdJobs.find(j => j.id === id);
-            if (!job) return;
-            document.getElementById("editingJobId").value = job.id;
-            document.getElementById("adminJobFormTitle").textContent = "Edit Job (" + job.refId + ")";
-            document.getElementById("adminJobRole").value = job.role || "";
-            document.getElementById("adminJobCompany").value = job.company || "";
-
-            const locSel = document.getElementById("adminJobLocation");
-            const hasOpt = Array.from(locSel.options).some(o => o.value === job.location);
-            if (hasOpt) {
-                locSel.value = job.location;
-                document.getElementById("adminJobOtherLoc").classList.add("hidden");
-                document.getElementById("adminJobOtherLoc").value = "";
-            } else {
-                locSel.value = "OTHER";
-                document.getElementById("adminJobOtherLoc").classList.remove("hidden");
-                document.getElementById("adminJobOtherLoc").value = job.location || "";
-            }
-
-            document.getElementById("adminJobSalary").value = String(job.salary || "").replace(/\D/g, "");
-            document.getElementById("adminJobPhone").value = String(job.phone || "").replace(/\D/g, "").slice(0, 10);
-            document.getElementById("adminJobExpiryDays").value = String(job.expiryDays ?? 30);
-            document.getElementById("adminJobDesc").value = job.desc || "";
-            updateCharCounter("adminJobDesc", "adminDescCounter");
-            document.getElementById("adminDashboardPanel").scrollIntoView({ behavior: "smooth" });
-        };
-
-        window.deleteJobItem = async function (id) {
-            if (!isOwner) return;
-            if (!confirm("ఈ జాబ్‌ను తొలగించాలా?")) return;
-            createdJobs = createdJobs.filter(j => j.id !== id);
-            saveLocalCache();
-            renderJobs();
-            if (useFirebase && db) {
-                try { await deleteDoc(doc(db, "arudhra_jobs", id)); } catch (e) {}
-            }
-        };
-
-        window.clearAdminJobForm = function () {
-            document.getElementById("editingJobId").value = "";
-            document.getElementById("adminJobFormTitle").textContent = "Add New Job (Ref: amar-0001+)";
-            document.getElementById("adminJobRole").value = "";
-            document.getElementById("adminJobCompany").value = "";
-            document.getElementById("adminJobLocation").selectedIndex = 0;
-            document.getElementById("adminJobOtherLoc").value = "";
-            document.getElementById("adminJobOtherLoc").classList.add("hidden");
-            document.getElementById("adminJobSalary").value = "";
-            document.getElementById("adminJobPhone").value = "";
-            document.getElementById("adminJobExpiryDays").value = "30";
-            document.getElementById("adminJobDesc").value = "";
-            updateCharCounter("adminJobDesc", "adminDescCounter");
-        };
-
-        window.toggleSaveJob = function (id) {
-            if (savedIds.includes(id)) {
-                savedIds = savedIds.filter(x => x !== id);
-            } else {
-                savedIds.push(id);
-            }
-            saveLocalCache();
-            updateSavedBadge();
-            renderJobs();
-        };
-
-        // Ads Manager
-        window.handleAdTypeChange = function () {
+        function handleAdTypeChange() {
             const type = document.getElementById("adTypeChoice").value;
-            const isBanner = type === "banner";
-            document.getElementById("bannerPosWrap").classList.toggle("hidden", !isBanner);
-            document.getElementById("bannerImageUploadWrap").classList.toggle("hidden", !isBanner);
-            handleBannerPosChange();
-        };
+            const posWrap = document.getElementById("bannerPosWrap");
+            const imgWrap = document.getElementById("bannerImageUploadWrap");
+            if (type === "banner") { posWrap.classList.remove("hidden"); imgWrap.classList.remove("hidden"); handleBannerPosChange(); }
+            else { posWrap.classList.add("hidden"); imgWrap.classList.add("hidden"); document.getElementById("bannerNumWrap").classList.add("hidden"); }
+        }
 
-        window.handleBannerPosChange = function () {
-            const type = document.getElementById("adTypeChoice").value;
+        function handleBannerPosChange() {
             const pos = document.getElementById("bannerPosSelect").value;
-            document.getElementById("bannerNumWrap").classList.toggle("hidden", !(type === "banner" && pos === "number"));
-        };
+            const numWrap = document.getElementById("bannerNumWrap");
+            if (pos === "number") { numWrap.classList.remove("hidden"); setTimeout(() => document.getElementById("bannerNumInput").focus(), 50); }
+            else numWrap.classList.add("hidden");
+        }
 
-        window.handleAdPhotoUpload = function (event) {
-            const file = event.target.files?.[0];
+        function handleAdPhotoUpload(event) {
+            const file = event.target.files && event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function (e) {
-                uploadedAdPhotoData = String(e.target?.result || "");
-                const prev = document.getElementById("adPhotoPreview");
-                prev.src = uploadedAdPhotoData;
-                prev.classList.remove("hidden");
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const canvas = document.createElement("canvas");
+                    const maxW = 640;
+                    const scale = img.width > maxW ? (maxW / img.width) : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+                    uploadedAdPhotoData = canvas.toDataURL("image/jpeg", 0.72);
+                    const prev = document.getElementById("adPhotoPreview");
+                    prev.src = uploadedAdPhotoData;
+                    prev.classList.remove("hidden");
+                };
+                img.src = e.target.result;
             };
             reader.readAsDataURL(file);
-        };
+        }
 
-        window.saveAdItem = async function () {
+        function saveAdItem() {
             if (!isOwner) return;
             const type = document.getElementById("adTypeChoice").value;
             const matter = document.getElementById("adMatterInput").value.trim();
-            if (!matter) {
-                alert("దయచేసి యాడ్ మేటర్ / హెడ్డింగ్ రాయండి.");
-                return;
-            }
-
+            if (!matter) return alert("ప్రకటన మేటర్ లేదా హెడ్డింగ్ రాయండి.");
             let position = "scrolling";
-            let jobNumber = null;
             if (type === "banner") {
-                position = document.getElementById("bannerPosSelect").value;
-                if (position === "number") {
-                    jobNumber = parseInt(document.getElementById("bannerNumInput").value, 10);
-                    if (!jobNumber || jobNumber < 1) {
-                        alert("దయచేసి సరైన Job Number (1 లేదా అంతకంటే ఎక్కువ) ఎంటర్ చేయండి.");
-                        return;
-                    }
-                }
+                const posChoice = document.getElementById("bannerPosSelect").value;
+                if (posChoice === "number") {
+                    const num = parseInt(document.getElementById("bannerNumInput").value, 10);
+                    if (isNaN(num) || num < 1) return alert("సరైన నెంబర్ ఎంటర్ చేయండి.");
+                    position = String(num);
+                } else position = posChoice;
             }
-
-            const adObj = {
-                id: "ad_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-                type,
-                position,
-                jobNumber,
-                matter,
-                photo: type === "banner" ? uploadedAdPhotoData : "",
-                createdAt: Date.now()
-            };
-
-            adsList.unshift(adObj);
-            saveLocalCache();
-            renderScrollingAds();
-            renderJobs();
-            renderSavedAdsList();
-
-            if (useFirebase && db) {
-                try { await setDoc(doc(db, "arudhra_jobs_ads", adObj.id), adObj); } catch (e) {}
-            }
-
+            adsList.push({ id: "ad_" + Date.now(), type, position, matter, photo: type === "banner" ? uploadedAdPhotoData : "" });
+            saveStorage();
             document.getElementById("adMatterInput").value = "";
             document.getElementById("bannerNumInput").value = "";
             document.getElementById("adPhotoInput").value = "";
-            document.getElementById("adPhotoPreview").src = "";
-            document.getElementById("adPhotoPreview").classList.add("hidden");
             uploadedAdPhotoData = "";
-            alert("యాడ్ సేవ్ అయింది!");
-        };
-
-        window.deleteAdItem = async function (id) {
-            if (!isOwner) return;
-            adsList = adsList.filter(a => a.id !== id);
-            saveLocalCache();
+            document.getElementById("adPhotoPreview").classList.add("hidden");
             renderScrollingAds();
-            renderJobs();
             renderSavedAdsList();
-            if (useFirebase && db) {
-                try { await deleteDoc(doc(db, "arudhra_jobs_ads", id)); } catch (e) {}
-            }
-        };
-
-        function renderScrollingAds() {
-            const tickerTextEl = document.getElementById("scrollingTickerText");
-            const tickerLinkEl = document.getElementById("scrollingTickerLink");
-            const scrollingAds = adsList.filter(a => a.type === "scrolling");
-
-            if (scrollingAds.length > 0) {
-                const combined = scrollingAds.map(a => a.matter).join("   ★   ");
-                tickerTextEl.textContent = combined;
-                const msg = encodeURIComponent("నమస్తే, ARUDHRA JOBS లో ప్రకటన గురించి సంప్రదిస్తున్నాను: " + combined);
-                tickerLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
-            } else {
-                tickerTextEl.textContent = "మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి • WhatsApp: 9493331677";
-                tickerLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("నమస్తే, ARUDHRA JOBS సైట్‌లో మా యాడ్ పోస్ట్ చేయాలి.")}`;
-            }
+            renderJobs();
+            alert("యాడ్ సేవ్ అయింది!");
         }
 
-        function buildBannerCardHtml(ad) {
-            const waText = encodeURIComponent(`నమస్తే, ARUDHRA JOBS లోని ఈ ప్రకటన గురించి వివరాలు కావాలి: ${ad.matter}`);
-            const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`;
-            const imgHtml = ad.photo
-                ? `<img src="${escapeHtml(ad.photo)}" alt="Ad Banner" class="banner-ad-img">`
-                : "";
-            return `
-                <div class="banner-ad-card">
-                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 min-w-0">
-                        ${imgHtml}
-                        <div class="space-y-1 min-w-0">
-                            <span class="inline-block text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-400 text-stone-950">Sponsored Ad</span>
-                            <p class="text-sm sm:text-base font-extrabold text-white break-words">${escapeHtml(ad.matter)}</p>
-                        </div>
-                    </div>
-                    <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-stone-950 text-xs font-extrabold transition">
-                        <i class="fa-brands fa-whatsapp text-sm"></i>
-                        <span>WhatsApp</span>
-                    </a>
-                </div>
-            `;
+        function deleteAdItem(id) {
+            if (!isOwner) return;
+            adsList = adsList.filter(a => a.id !== id);
+            saveStorage();
+            renderScrollingAds();
+            renderSavedAdsList();
+            renderJobs();
+        }
+
+        function renderScrollingAds() {
+            const scrollingAds = adsList.filter(a => a.type === "scrolling");
+            const textEl = document.getElementById("scrollingTickerText");
+            if (!textEl) return;
+            textEl.textContent = scrollingAds.length > 0
+                ? scrollingAds.map(a => a.matter).join("   •   ")
+                : "మీకు ఈ సైట్‌లో ఎటువంటి యాడ్స్ (ప్రకటనలు) కావాలన్నా మమ్మల్ని సంప్రదించండి";
         }
 
         function renderSavedAdsList() {
             const box = document.getElementById("savedAdsList");
             if (!box) return;
-            if (!isOwner) {
-                box.innerHTML = "";
-                return;
-            }
-            if (adsList.length === 0) {
-                box.innerHTML = `<p class="text-xs text-stone-500">ఇంకా ఎలాంటి యాడ్స్ సేవ్ చేయలేదు.</p>`;
-                return;
-            }
-            box.innerHTML = adsList.map(a => {
-                const posLabel = a.type === "scrolling"
-                    ? "Scrolling"
-                    : (a.position === "number" ? `Banner #${a.jobNumber}` : `Banner (${a.position})`);
-                return `
-                    <div class="flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-xl px-3 py-2 text-xs">
-                        <div class="min-w-0">
-                            <span class="font-extrabold text-amber-800 mr-2">[${escapeHtml(posLabel)}]</span>
-                            <span class="font-semibold text-stone-800 break-words">${escapeHtml(a.matter)}</span>
-                        </div>
-                        <button type="button" onclick="deleteAdItem('${escapeHtml(a.id)}')" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold shrink-0 cursor-pointer">
-                            Delete
-                        </button>
-                    </div>
-                `;
-            }).join("");
+            box.innerHTML = "";
+            adsList.forEach(a => {
+                const row = document.createElement("div");
+                row.className = "flex items-center justify-between gap-2 bg-white border border-stone-200 rounded-lg px-3 py-2 text-xs";
+                row.innerHTML = `<span><strong>[${a.type === "scrolling" ? "Scrolling" : "Banner / " + a.position}]</strong> ${a.matter} ${a.photo ? "📷" : ""}</span>
+                    <button type="button" onclick="deleteAdItem('${a.id}')" class="px-2.5 py-1 rounded bg-rose-600 text-white font-bold cursor-pointer">Delete</button>`;
+                box.appendChild(row);
+            });
         }
 
-        window.renderJobs = function () {
-            const grid = document.getElementById("jobsGrid");
-            const countText = document.getElementById("jobCountText");
-            const heading = document.getElementById("jobsHeading");
-            const topAdsEl = document.getElementById("topBannerAds");
-            const bottomAdsEl = document.getElementById("bottomBannerAds");
+        function createBannerAdCard(ad) {
+            const div = document.createElement("div");
+            div.className = "banner-ad-card";
+            const imgHtml = ad.photo ? `<img src="${ad.photo}" alt="${ad.matter}" class="banner-ad-img">` : "";
+            const waMsg = encodeURIComponent("నమస్కారం, ప్రకటన వివరాలు కావాలి: " + ad.matter);
+            div.innerHTML = `
+                <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 min-w-0">
+                    ${imgHtml}
+                    <div class="min-w-0">
+                        <span class="inline-block text-[11px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 mb-1.5">Sponsored Ad</span>
+                        <h3 class="text-base sm:text-lg font-extrabold text-amber-200 break-words">${ad.matter}</h3>
+                    </div>
+                </div>
+                <a href="https://wa.me/919493331677?text=${waMsg}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-stone-950 text-xs sm:text-sm font-extrabold">
+                    <i class="fa-brands fa-whatsapp"></i><span>WhatsApp</span>
+                </a>`;
+            return div;
+        }
 
-            const topAds = adsList.filter(a => a.type === "banner" && a.position === "top");
-            const bottomAds = adsList.filter(a => a.type === "banner" && a.position === "bottom");
-            const numberedAds = adsList.filter(a => a.type === "banner" && a.position === "number");
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById("jobsHeading").textContent = tab === "saved" ? "Saved Jobs" : "Posted Jobs";
+            renderJobs();
+        }
 
-            topAdsEl.innerHTML = topAds.map(buildBannerCardHtml).join("");
-            bottomAdsEl.innerHTML = bottomAds.map(buildBannerCardHtml).join("");
+        function resetAllFilters() {
+            currentTab = "all";
+            document.getElementById("searchInput").value = "";
+            document.getElementById("locationFilter").value = "";
+            document.getElementById("filterOtherLocationInput").value = "";
+            document.getElementById("filterOtherLocationWrap").classList.add("hidden");
+            document.getElementById("jobsHeading").textContent = "Posted Jobs";
+            renderJobs();
+        }
 
-            const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
-            const locFilter = document.getElementById("locationFilter")?.value || "";
-            const otherLocFilter = (document.getElementById("filterOtherLocationInput")?.value || "").trim().toLowerCase();
+        function handleFilterLocationChange() {
+            const val = document.getElementById("locationFilter").value;
+            const wrap = document.getElementById("filterOtherLocationWrap");
+            if (val === "OTHER") { wrap.classList.remove("hidden"); setTimeout(() => document.getElementById("filterOtherLocationInput").focus(), 50); }
+            else { wrap.classList.add("hidden"); document.getElementById("filterOtherLocationInput").value = ""; }
+            renderJobs();
+        }
 
-            let list = [...createdJobs]
-                .filter(j => !isJobExpired(j))
-                .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        function handlePostLocationChange() {
+            const val = document.getElementById("jobLocationSelect").value;
+            const wrap = document.getElementById("postOtherLocationWrap");
+            const inp = document.getElementById("postOtherLocationInput");
+            if (val === "OTHER") { wrap.classList.remove("hidden"); inp.required = true; setTimeout(() => inp.focus(), 50); }
+            else { wrap.classList.add("hidden"); inp.required = false; inp.value = ""; }
+        }
 
-            if (currentTab === "saved") {
-                list = list.filter(j => savedIds.includes(j.id));
-                heading.textContent = "Saved Jobs";
+        function handleAdminJobLocChange() {
+            const val = document.getElementById("adminJobLocation").value;
+            const inp = document.getElementById("adminJobOtherLoc");
+            if (val === "OTHER") { inp.classList.remove("hidden"); setTimeout(() => inp.focus(), 50); }
+            else { inp.classList.add("hidden"); inp.value = ""; }
+        }
+
+        function updateJobsAdminUI(loggedIn) {
+            isOwner = !!loggedIn;
+            document.getElementById("adminDashboardPanel").classList.toggle("hidden", !isOwner);
+            document.getElementById("adminBadge").classList.toggle("hidden", !isOwner);
+            document.getElementById("adminLoginBtn").classList.toggle("hidden", isOwner);
+            document.getElementById("adminLogoutBtn").classList.toggle("hidden", !isOwner);
+            if (isOwner) handleAdTypeChange();
+            applyMaintenance();
+            renderJobs();
+        }
+        window.updateJobsAdminUI = updateJobsAdminUI;
+
+        function openLoginModal() {
+            document.getElementById("ownerEmailInput").value = "";
+            document.getElementById("ownerPasswordInput").value = "";
+            document.getElementById("ownerLoginMsg").textContent = "";
+            const modal = document.getElementById("loginModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => document.getElementById("ownerEmailInput").focus(), 50);
+        }
+
+        function closeLoginModal() {
+            const modal = document.getElementById("loginModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        async function loginOwner() {
+            const msgEl = document.getElementById("ownerLoginMsg");
+            const email = document.getElementById("ownerEmailInput").value.trim();
+            const pass = document.getElementById("ownerPasswordInput").value.trim();
+            if (!email || !pass) { msgEl.textContent = "Email ID మరియు Password ఎంటర్ చేయండి."; return; }
+            if (typeof window.__jobsAuthSignIn !== "function") { msgEl.textContent = "Firebase కనెక్ట్ అవుతోంది, కాసేపు ఆగి ప్రయత్నించండి."; return; }
+            const ok = await window.__jobsAuthSignIn(email, pass);
+            if (ok) {
+                msgEl.textContent = "";
+                closeLoginModal();
+                updateJobsAdminUI(true);
             } else {
-                heading.textContent = "Posted Jobs";
+                msgEl.textContent = "సరైన Email ID లేదా Password ఎంటర్ చేయండి.";
             }
-
-            if (q) {
-                list = list.filter(j =>
-                    String(j.role || "").toLowerCase().includes(q) ||
-                    String(j.company || "").toLowerCase().includes(q) ||
-                    String(j.refId || "").toLowerCase().includes(q) ||
-                    String(j.location || "").toLowerCase().includes(q)
-                );
-            }
-
-            if (locFilter === "OTHER") {
-                if (otherLocFilter) {
-                    list = list.filter(j => String(j.location || "").toLowerCase().includes(otherLocFilter));
-                }
-            } else if (locFilter) {
-                list = list.filter(j => String(j.location || "") === locFilter);
-            }
-
-            countText.textContent = `${list.length} ${list.length === 1 ? "job" : "jobs"}`;
-
-            if (list.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full bg-white rounded-2xl border border-stone-200 p-8 text-center text-stone-600 text-sm">
-                        ప్రస్తుతం జాబ్స్ ఏవీ అందుబాటులో లేవు. కొత్త జాబ్ వేయడానికి <strong>Post a Job</strong> బటన్ నొక్కండి.
-                    </div>
-                `;
-                return;
-            }
-
-            const htmlParts = [];
-            list.forEach((job, idx) => {
-                const jobSerial = idx + 1;
-                const isSaved = savedIds.includes(job.id);
-                const cleanSalary = String(job.salary || "").replace(/\D/g, "");
-                const applyMsg = encodeURIComponent(
-                    `నమస్తే, ARUDHRA JOBS లోని "${job.role}" (${job.company}) Ref: ${job.refId} ఉద్యోగం కోసం సంప్రదిస్తున్నాను.`
-                );
-                const applyUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${applyMsg}`;
-
-                const adminActions = isOwner ? `
-                    <div class="flex items-center gap-2 pt-3 mt-3 border-t border-stone-100">
-                        <button type="button" onclick="editJobItem('${escapeHtml(job.id)}')" class="px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs font-bold cursor-pointer">
-                            Edit
-                        </button>
-                        <button type="button" onclick="deleteJobItem('${escapeHtml(job.id)}')" class="px-3 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold cursor-pointer">
-                            Delete
-                        </button>
-                    </div>
-                ` : "";
-
-                htmlParts.push(`
-                    <article class="bg-white rounded-2xl border border-[#e6dcc8] p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-                        <div class="space-y-2">
-                            <div class="flex items-start justify-between gap-2">
-                                <div>
-                                    <span class="inline-block text-[11px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300">
-                                        ${escapeHtml(job.refId || "")}
-                                    </span>
-                                    <h3 class="text-base sm:text-lg font-extrabold text-stone-900 mt-1">${escapeHtml(job.role)}</h3>
-                                    <p class="text-sm font-bold text-stone-700">${escapeHtml(job.company)}</p>
-                                </div>
-                                <button type="button" onclick="toggleSaveJob('${escapeHtml(job.id)}')" class="p-2 rounded-xl border border-stone-200 hover:bg-amber-50 text-stone-700 cursor-pointer" title="Save Job">
-                                    <i class="${isSaved ? "fa-solid text-amber-500" : "fa-regular"} fa-bookmark"></i>
-                                </button>
-                            </div>
-
-                            <div class="text-xs font-semibold text-stone-600 flex flex-wrap gap-x-4 gap-y-1 pt-1">
-                                <span><i class="fa-solid fa-location-dot text-amber-700 mr-1"></i>${escapeHtml(job.location)}</span>
-                                <span><i class="fa-solid fa-indian-rupee-sign text-emerald-700 mr-1"></i>${escapeHtml(cleanSalary)}</span>
-                            </div>
-
-                            <p class="text-xs sm:text-sm text-stone-700 whitespace-pre-line pt-1">${escapeHtml(job.desc)}</p>
-                        </div>
-
-                        <div class="pt-4 mt-3 border-t border-stone-100 flex items-center justify-between gap-2 flex-wrap">
-                            <a href="tel:${escapeHtml(job.phone)}" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-900 text-xs font-bold">
-                                <i class="fa-solid fa-phone text-amber-700"></i>
-                                <span>${escapeHtml(job.phone)}</span>
-                            </a>
-                            <a href="${applyUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">
-                                <i class="fa-brands fa-whatsapp"></i>
-                                <span>WhatsApp Apply</span>
-                            </a>
-                        </div>
-                        ${adminActions}
-                    </article>
-                `);
-
-                const matchingNumberAds = numberedAds.filter(a => Number(a.jobNumber) === jobSerial);
-                for (const numAd of matchingNumberAds) {
-                    htmlParts.push(`<div class="col-span-full">${buildBannerCardHtml(numAd)}</div>`);
-                }
-            });
-
-            grid.innerHTML = htmlParts.join("");
-        };
-
-        window.exportJobsToExcel = function () {
-            if (createdJobs.length === 0) {
-                alert("ఎగుమతి చేయడానికి జాబ్స్ లేవు.");
-                return;
-            }
-            const headers = ["Ref ID", "Role", "Company", "Location", "Salary", "Phone", "Auto Delete Days", "Description"];
-            const rows = createdJobs.map(j => [
-                j.refId || "", j.role || "", j.company || "", j.location || "", j.salary || "", j.phone || "", j.expiryDays ?? 30, j.desc || ""
-            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(","));
-            const csv = [headers.join(","), ...rows].join("\n");
-            const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "arudhra_jobs.csv";
-            a.click();
-            URL.revokeObjectURL(url);
-        };
-
-        // Init
-        loadLocalCache();
-        cleanupExpiredJobs(false);
-        updateSavedBadge();
-        renderScrollingAds();
-        renderJobs();
-        updateAdminUI();
-        updateCharCounter("jobDescInput", "postDescCounter");
-        updateCharCounter("adminJobDesc", "adminDescCounter");
-
-        if (useFirebase && db && auth) {
-            onAuthStateChanged(auth, (user) => {
-                if (user) {
-                    isOwner = true;
-                    currentAdminEmail = user.email || "";
-                } else {
-                    isOwner = false;
-                    currentAdminEmail = "";
-                }
-                updateAdminUI();
-            });
-
-            onSnapshot(collection(db, "arudhra_jobs"), (snap) => {
-                const items = [];
-                snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-                createdJobs = items.filter(j => !isJobExpired(j));
-                saveLocalCache();
-                renderJobs();
-            });
-
-            onSnapshot(collection(db, "arudhra_jobs_ads"), (snap) => {
-                const items = [];
-                snap.forEach(d => items.push({ id: d.id, ...d.data() }));
-                adsList = items;
-                saveLocalCache();
-                renderScrollingAds();
-                renderJobs();
-                renderSavedAdsList();
-            });
-
-            onSnapshot(doc(db, "arudhra_jobs_meta", "settings"), (snap) => {
-                if (snap.exists()) {
-                    isMaintenance = Boolean(snap.data().maintenance);
-                    saveLocalCache();
-                    applyMaintenance();
-                }
-            });
         }
-    </script>
-</body>
-</html>
+
+        async function logoutOwner() {
+            if (typeof window.__jobsAuthSignOut === "function") await window.__jobsAuthSignOut();
+            updateJobsAdminUI(false);
+        }
+
+        window.changeJobsAdminPassword = async function() {
+            const msgEl = document.getElementById("jobsPassChangeMsg");
+            const newPass = (document.getElementById("newJobsAdminPass").value || "").trim();
+            if (newPass.length < 6) {
+                msgEl.className = "text-xs font-semibold text-rose-600";
+                msgEl.textContent = "కొత్త Password కనీసం 6 అక్షరాలు ఉండాలి.";
+                return;
+            }
+            if (typeof window.__jobsUpdatePassword !== "function") return;
+            const res = await window.__jobsUpdatePassword(newPass);
+            if (res.ok) {
+                document.getElementById("newJobsAdminPass").value = "";
+                msgEl.className = "text-xs font-semibold text-emerald-700";
+                msgEl.textContent = "✅ Password విజయవంతంగా మార్చబడింది!";
+            } else {
+                msgEl.className = "text-xs font-semibold text-rose-600";
+                msgEl.textContent = "❌ మార్చడం కుదరలేదు: " + res.error;
+            }
+        };
+
+        function nextRefNumber() {
+            return "amar-" + String(createdJobs.length + 1).padStart(4, "0");
+        }
+
+        function openPostModal() {
+            const modal = document.getElementById("postJobModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            handlePostLocationChange();
+        }
+
+        function closePostModal() {
+            const modal = document.getElementById("postJobModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function createNewJob() {
+            const role = document.getElementById("jobRoleInput").value.trim();
+            const company = document.getElementById("jobCompanyInput").value.trim();
+            const locChoice = document.getElementById("jobLocationSelect").value;
+            const otherLoc = document.getElementById("postOtherLocationInput").value.trim();
+            const location = locChoice === "OTHER" ? otherLoc : locChoice;
+            const salary = document.getElementById("jobSalaryInput").value.trim();
+            const phoneCheck = validateStrict10DigitPhone(document.getElementById("jobPhoneInput").value);
+            const desc = document.getElementById("jobDescInput").value.trim();
+            if (!role || !company || !location || !salary || !desc) return alert("దయచేసి అన్ని వివరాలు నింపండి.");
+            if (!phoneCheck.ok) return alert(phoneCheck.error);
+            createdJobs.unshift({ id: "job_" + Date.now(), refNo: nextRefNumber(), role, company, location, salary, phone: phoneCheck.phone, desc });
+            saveStorage();
+            closePostModal();
+            document.getElementById("jobRoleInput").value = "";
+            document.getElementById("jobCompanyInput").value = "";
+            document.getElementById("jobLocationSelect").value = "Kota Ramachandrapuram Town";
+            document.getElementById("postOtherLocationInput").value = "";
+            document.getElementById("postOtherLocationWrap").classList.add("hidden");
+            document.getElementById("jobSalaryInput").value = "";
+            document.getElementById("jobPhoneInput").value = "";
+            document.getElementById("jobDescInput").value = "";
+            renderJobs();
+            alert("జాబ్ పోస్ట్ అయింది!");
+        }
+
+        function saveAdminJob() {
+            if (!isOwner) return;
+            const editId = document.getElementById("editingJobId").value;
+            const role = document.getElementById("adminJobRole").value.trim();
+            const company = document.getElementById("adminJobCompany").value.trim();
+            const locChoice = document.getElementById("adminJobLocation").value;
+            const otherLoc = document.getElementById("adminJobOtherLoc").value.trim();
+            const location = locChoice === "OTHER" ? otherLoc : locChoice;
+            const salary = document.getElementById("adminJobSalary").value.trim();
+            const phoneCheck = validateStrict10DigitPhone(document.getElementById("adminJobPhone").value);
+            const desc = document.getElementById("adminJobDesc").value.trim();
+            if (!role || !company || !location || !salary || !desc) return alert("దయచేసి జాబ్ వివరాలన్నీ నింపండి.");
+            if (!phoneCheck.ok) return alert(phoneCheck.error);
+            if (editId) createdJobs = createdJobs.map(j => j.id === editId ? { ...j, role, company, location, salary, phone: phoneCheck.phone, desc } : j);
+            else createdJobs.unshift({ id: "job_" + Date.now(), refNo: nextRefNumber(), role, company, location, salary, phone: phoneCheck.phone, desc });
+            saveStorage();
+            clearAdminJobForm();
+            renderJobs();
+        }
+
+        function editJob(id) {
+            if (!isOwner) return;
+            const job = createdJobs.find(j => j.id === id);
+            if (!job) return;
+            document.getElementById("editingJobId").value = job.id;
+            document.getElementById("adminJobRole").value = job.role;
+            document.getElementById("adminJobCompany").value = job.company;
+            const sel = document.getElementById("adminJobLocation");
+            if (Array.from(sel.options).some(o => o.value === job.location)) { sel.value = job.location; handleAdminJobLocChange(); }
+            else { sel.value = "OTHER"; handleAdminJobLocChange(); document.getElementById("adminJobOtherLoc").value = job.location; }
+            document.getElementById("adminJobSalary").value = job.salary;
+            document.getElementById("adminJobPhone").value = job.phone;
+            document.getElementById("adminJobDesc").value = job.desc;
+            document.getElementById("adminJobFormTitle").textContent = "Edit Job (" + job.refNo + ")";
+            document.getElementById("adminDashboardPanel").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function clearAdminJobForm() {
+            document.getElementById("editingJobId").value = "";
+            document.getElementById("adminJobRole").value = "";
+            document.getElementById("adminJobCompany").value = "";
+            document.getElementById("adminJobLocation").value = "Kota Ramachandrapuram Town";
+            document.getElementById("adminJobOtherLoc").value = "";
+            document.getElementById("adminJobOtherLoc").classList.add("hidden");
+            document.getElementById("adminJobSalary").value = "";
+            document.getElementById("adminJobPhone").value = "";
+            document.getElementById("adminJobDesc").value = "";
+            document.getElementById("adminJobFormTitle").textContent = "Add New Job (" + nextRefNumber() + ")";
+        }
+
+        function deleteJob(id) {
+            if (!isOwner || !confirm("ఈ ఉద్యోగ ప్రకటన తొలగించాలా?")) return;
+            createdJobs = createdJobs.filter(j => j.id !== id);
+            savedIds = savedIds.filter(x => x !== id);
+            saveStorage();
+            renderJobs();
+        }
+
+        function toggleSaveJob(id) {
+            if (savedIds.includes(id)) savedIds = savedIds.filter(x => x !== id);
+            else savedIds.push(id);
+            saveStorage();
+            renderJobs();
+        }
+
+        function exportJobsToExcel() {
+            if (!isOwner) return;
+            const rows = [["Ref No", "Role", "Company", "Location", "Salary", "Phone", "Details"]];
+            createdJobs.forEach(j => rows.push([j.refNo, j.role, j.company, j.location, j.salary, j.phone, j.desc]));
+            const csv = rows.map(r => r.map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(",")).join("\n");
+            const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);

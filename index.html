@@ -468,6 +468,9 @@
         const SAVED_KEY = "arudhra_careers_saved_v4";
         const ADS_KEY = "arudhra_careers_ads_v4";
         const MAINT_KEY = "arudhra_careers_maint_v4";
+        const LOGIN_LOCK_KEY = "arudhra_admin_login_lock_v1";
+        const MAX_LOGIN_ATTEMPTS = 5;
+        const LOCK_DURATION_MS = 60 * 60 * 1000;
 
         let createdJobs = [];
         let savedIds = [];
@@ -477,6 +480,7 @@
         let isMaintenance = false;
         let uploadedAdPhotoData = "";
         let isPublishingJob = false;
+        let loginLockTimer = null;
 
         window.__fbSaveJob = null;
         window.__fbDeleteJob = null;
@@ -747,6 +751,53 @@
             else { inp.classList.add("hidden"); inp.value = ""; }
         }
 
+        function getLoginLockState() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(LOGIN_LOCK_KEY) || "{}");
+                const fails = Number(raw.fails || 0);
+                const lockedUntil = Number(raw.lockedUntil || 0);
+                if (lockedUntil && Date.now() >= lockedUntil) {
+                    localStorage.removeItem(LOGIN_LOCK_KEY);
+                    return { fails: 0, lockedUntil: 0 };
+                }
+                return { fails, lockedUntil };
+            } catch (e) {
+                return { fails: 0, lockedUntil: 0 };
+            }
+        }
+
+        function formatRemainingTime(ms) {
+            const totalSec = Math.max(1, Math.ceil(ms / 1000));
+            const mins = Math.floor(totalSec / 60);
+            const secs = totalSec % 60;
+            return mins + " నిమిషాలు " + String(secs).padStart(2, "0") + " సెకన్లు";
+        }
+
+        function syncLoginLockUI() {
+            const state = getLoginLockState();
+            const errEl = document.getElementById("loginErrorMsg");
+            const btn = document.getElementById("loginSubmitBtn");
+            const idInp = document.getElementById("ownerUserIdInput");
+            const passInp = document.getElementById("ownerPasswordInput");
+            if (!errEl || !btn || !idInp || !passInp) return;
+
+            if (state.lockedUntil && Date.now() < state.lockedUntil) {
+                const left = formatRemainingTime(state.lockedUntil - Date.now());
+                errEl.textContent = "5 సార్లు తప్పుగా ప్రయత్నించారు. " + left + " తర్వాత మళ్ళీ ప్రయత్నించండి.";
+                btn.disabled = true;
+                idInp.disabled = true;
+                passInp.disabled = true;
+            } else {
+                btn.disabled = false;
+                idInp.disabled = false;
+                passInp.disabled = false;
+                if (loginLockTimer) {
+                    clearInterval(loginLockTimer);
+                    loginLockTimer = null;
+                }
+            }
+        }
+
         function openLoginModal() {
             document.getElementById("ownerUserIdInput").value = "";
             document.getElementById("ownerPasswordInput").value = "";
@@ -754,16 +805,26 @@
             const modal = document.getElementById("loginModal");
             modal.classList.remove("hidden");
             modal.classList.add("flex");
-            setTimeout(() => document.getElementById("ownerUserIdInput").focus(), 50);
+            syncLoginLockUI();
+            if (loginLockTimer) clearInterval(loginLockTimer);
+            loginLockTimer = setInterval(syncLoginLockUI, 1000);
+            setTimeout(() => {
+                const idInp = document.getElementById("ownerUserIdInput");
+                if (idInp && !idInp.disabled) idInp.focus();
+            }, 50);
         }
 
         function closeLoginModal() {
+            if (loginLockTimer) {
+                clearInterval(loginLockTimer);
+                loginLockTimer = null;
+            }
             const modal = document.getElementById("loginModal");
             modal.classList.add("hidden");
             modal.classList.remove("flex");
         }
 
-        function setOwnerSessionUI(active, userLabel) {
+        function setOwnerSessionUI(active) {
             isOwner = !!active;
             if (isOwner) {
                 document.getElementById("adminDashboardPanel").classList.remove("hidden");
@@ -784,9 +845,13 @@
         }
 
         async function loginOwner() {
+            syncLoginLockUI();
+            const state = getLoginLockState();
+            const errEl = document.getElementById("loginErrorMsg");
+            if (state.lockedUntil && Date.now() < state.lockedUntil) return;
+
             const rawUserId = document.getElementById("ownerUserIdInput").value.trim();
             const pass = document.getElementById("ownerPasswordInput").value.trim();
-            const errEl = document.getElementById("loginErrorMsg");
             const btn = document.getElementById("loginSubmitBtn");
 
             if (!rawUserId || !pass) {
@@ -798,13 +863,25 @@
                 btn.disabled = true;
                 btn.textContent = "Logging in...";
                 const res = await window.__fbSignIn(rawUserId, pass);
-                btn.disabled = false;
                 btn.textContent = "Login";
+
                 if (res && res.ok) {
+                    localStorage.removeItem(LOGIN_LOCK_KEY);
+                    btn.disabled = false;
                     closeLoginModal();
                     setOwnerSessionUI(true);
                 } else {
-                    errEl.textContent = "సరైన User ID లేదా Password ఎంటర్ చేయండి.";
+                    const nextFails = state.fails + 1;
+                    if (nextFails >= MAX_LOGIN_ATTEMPTS) {
+                        const lockedUntil = Date.now() + LOCK_DURATION_MS;
+                        localStorage.setItem(LOGIN_LOCK_KEY, JSON.stringify({ fails: nextFails, lockedUntil }));
+                        syncLoginLockUI();
+                    } else {
+                        localStorage.setItem(LOGIN_LOCK_KEY, JSON.stringify({ fails: nextFails, lockedUntil: 0 }));
+                        btn.disabled = false;
+                        const leftTries = MAX_LOGIN_ATTEMPTS - nextFails;
+                        errEl.textContent = "సరైన User ID లేదా Password ఎంటర్ చేయండి. (మిగిలిన ప్రయత్నాలు: " + leftTries + ")";
+                    }
                 }
             }
         }
@@ -1158,3 +1235,4 @@
     </script>
 </body>
 </html>
+```[cite: 12, 14, 15, 16, 17]

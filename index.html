@@ -127,7 +127,6 @@
                             <span>Saved</span>
                             <span id="savedCountBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-300 text-stone-950">0</span>
                         </button>
-                        <!-- అందరూ (Companies / Users) కొత్త Job పోస్ట్ చేయవచ్చు -->
                         <button type="button" id="postJobHeaderBtn" onclick="openPostModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition cursor-pointer">
                             <i class="fa-solid fa-plus"></i>
                             <span>Post a Job</span>
@@ -465,10 +464,10 @@
     </div>
 
     <script>
-        const STORAGE_KEY = "arudhra_created_jobs_v3";
-        const SAVED_KEY = "arudhra_saved_jobs_v3";
-        const ADS_KEY = "arudhra_jobs_ads_v3";
-        const MAINT_KEY = "arudhra_jobs_maint_v3";
+        const STORAGE_KEY = "arudhra_careers_jobs_v4";
+        const SAVED_KEY = "arudhra_careers_saved_v4";
+        const ADS_KEY = "arudhra_careers_ads_v4";
+        const MAINT_KEY = "arudhra_careers_maint_v4";
 
         let createdJobs = [];
         let savedIds = [];
@@ -869,7 +868,7 @@
                 closePostModal();
                 setTimeout(() => alert("జాబ్ విజయవంతంగా పోస్ట్ అయింది! Ref No: " + newJob.refNo), 100);
             } catch (err) {
-                alert("జాబ్ పోస్ట్ కాలేదు: " + (err?.message || "Firebase Rules చెక్ చేయండి."));
+                alert("జాబ్ పోస్ట్ కాలేదు: " + (err?.message || "Firestore Rules చెక్ చేయండి."));
             } finally {
                 isPublishingJob = false; btn.disabled = false; btn.textContent = "Publish Job";
             }
@@ -1076,24 +1075,23 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import { getDatabase, ref, onValue, set, remove } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
         import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
         const firebaseConfig = {
-            apiKey: "AIzaSyArwJMuuVg14yKV51hQ5MZyzaTD7Go-qsI",
-            authDomain: "arudhrasynergyhub-e2650.firebaseapp.com",
-            databaseURL: "https://arudhrasynergyhub-e2650-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "arudhrasynergyhub-e2650",
-            storageBucket: "arudhrasynergyhub-e2650.firebasestorage.app",
-            messagingSenderId: "675502971762",
-            appId: "1:675502971762:web:96cbed7260e8dc5f5b5beb",
-            measurementId: "G-N3DBPCCR4H"
+            apiKey: "AIzaSyCiR3EQZ2MJ0yMiGZHWhQFcf7m3Vh5LC4c",
+            authDomain: "arudhrasynergyhubcareers.firebaseapp.com",
+            projectId: "arudhrasynergyhubcareers",
+            storageBucket: "arudhrasynergyhubcareers.firebasestorage.app",
+            messagingSenderId: "562328651148",
+            appId: "1:562328651148:web:ff8b9389b810eb621b02a9",
+            measurementId: "G-S5RVCGSRXX"
         };
 
         try {
             const app = initializeApp(firebaseConfig);
             const auth = getAuth(app);
-            const db = getDatabase(app);
+            const db = getFirestore(app);
 
             onAuthStateChanged(auth, (user) => {
                 if (user && typeof setOwnerSessionUI === "function") setOwnerSessionUI(true, user.email);
@@ -1111,17 +1109,16 @@
             };
 
             window.__fbSignOut = async () => { try { await signOut(auth); } catch (e) {} };
-            window.__fbSaveJob = async (jobObj) => { await set(ref(db, "portal_jobs/" + jobObj.id), jobObj); };
-            window.__fbDeleteJob = async (id) => { await remove(ref(db, "portal_jobs/" + id)); };
-            window.__fbSaveAd = async (adObj) => { await set(ref(db, "portal_ads/" + adObj.id), adObj); };
-            window.__fbDeleteAd = async (id) => { await remove(ref(db, "portal_ads/" + id)); };
-            window.__fbSetMaint = async (val) => { await set(ref(db, "portal_settings/maintenance"), !!val); };
+            window.__fbSaveJob = async (jobObj) => { await setDoc(doc(db, "portal_jobs", jobObj.id), jobObj); };
+            window.__fbDeleteJob = async (id) => { await deleteDoc(doc(db, "portal_jobs", id)); };
+            window.__fbSaveAd = async (adObj) => { await setDoc(doc(db, "portal_ads", adObj.id), adObj); };
+            window.__fbDeleteAd = async (id) => { await deleteDoc(doc(db, "portal_ads", id)); };
+            window.__fbSetMaint = async (val) => { await setDoc(doc(db, "portal_settings", "main"), { maintenance: !!val }, { merge: true }); };
 
-            onValue(ref(db, "portal_jobs"), (snap) => {
-                const val = snap.val();
-                createdJobs = (val && typeof val === "object")
-                    ? Object.values(val).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))
-                    : [];
+            onSnapshot(collection(db, "portal_jobs"), (snap) => {
+                const items = [];
+                snap.forEach((d) => items.push(d.data()));
+                createdJobs = items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                 saveStorage();
                 if (!document.getElementById("editingJobId").value) {
                     const nextRef = nextRefNumber();
@@ -1131,16 +1128,21 @@
                 renderJobs();
             });
 
-            onValue(ref(db, "portal_ads"), (snap) => {
-                const val = snap.val();
-                adsList = (val && typeof val === "object") ? Object.values(val) : [];
+            onSnapshot(collection(db, "portal_ads"), (snap) => {
+                const items = [];
+                snap.forEach((d) => items.push(d.data()));
+                adsList = items;
                 saveStorage(); renderScrollingAds(); renderSavedAdsList(); renderJobs();
             });
 
-            onValue(ref(db, "portal_settings/maintenance"), (snap) => {
-                if (typeof snap.val() === "boolean") { isMaintenance = snap.val(); applyMaintenance(); }
+            onSnapshot(doc(db, "portal_settings", "main"), (snap) => {
+                if (snap.exists() && typeof snap.data().maintenance === "boolean") {
+                    isMaintenance = snap.data().maintenance;
+                    applyMaintenance();
+                }
             });
         } catch (e) {}
     </script>
 </body>
 </html>
+```[cite: 12, 14, 15]
